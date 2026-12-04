@@ -207,7 +207,6 @@ public static class PortfolioData
 
     public static readonly IReadOnlyList<ResearchHighlight> Research =
     [
-        /* TEMP: MorphoCLIP hidden for now, restore later
         new ResearchHighlight
         {
             Title = "MorphoCLIP: Text-Supervised Cell Painting Retrieval",
@@ -219,9 +218,8 @@ public static class PortfolioData
                 "are trained, so one consumer GPU is enough. Tested on CPJUMP1 (51 plates, 3M+ images).",
             Tags = ["PyTorch", "DINOv3", "BioClinical ModernBERT", "Contrastive Learning"],
             RepoUrl = "https://github.com/suxrobgm/morphoclip",
-            PaperUrl = "https://arxiv.org/abs/2608.22690",
+            PaperUrl = "https://arxiv.org/pdf/2608.22690",
         },
-        */
         new ResearchHighlight
         {
             Title = "MelanomaNet: Explainable Skin Lesion Classification",
@@ -233,7 +231,7 @@ public static class PortfolioData
                 "use, so a clinician can see what the model was looking at.",
             Tags = ["PyTorch", "EfficientNet V2", "GradCAM++", "OpenCV"],
             RepoUrl = "https://github.com/suxrobgm/explainable-melanoma",
-            PaperUrl = "https://arxiv.org/abs/2512.09289",
+            PaperUrl = "https://arxiv.org/pdf/2512.09289",
         },
         new ResearchHighlight
         {
@@ -311,13 +309,13 @@ public static class PortfolioData
         {
             Title = "DepVault",
             Slug = "depvault",
-            Highlight = "8 package ecosystems scanned",
+            Highlight = "Git-style push and pull for secret files",
             Screenshot = "images/portfolio/depvault.jpg",
             Summary =
-                "Checks your dependencies against OSV.dev for known vulnerabilities in eight ecosystems, including " +
-                "npm, PyPI, NuGet, Cargo, and Maven, and gets through 1,000+ of them in seconds. It's also an " +
-                "encrypted secrets vault (AES-256-GCM) with one-time sharing and a .NET AOT CLI that injects tokens " +
-                "into CI/CD pipelines.",
+                "Keeps a team's .env files, configs, certificates, and keys in sync without committing them to the " +
+                "repo. A .NET AOT CLI pushes and pulls them much like git, with status, conflict checks, and version " +
+                "history per environment. Every file is encrypted (AES-256-GCM), and CI/CD pipelines pull secrets " +
+                "with short-lived tokens. It also scans dependencies for known vulnerabilities via OSV.dev.",
             Tags = ["Next.js", "ElysiaJS", "PostgreSQL", "Prisma", "Bun", ".NET AOT", "Docker"],
             RepoUrl = "https://github.com/suxrobGM/depvault",
             SiteUrl = "https://depvault.com",

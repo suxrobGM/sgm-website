@@ -57,7 +57,7 @@
       {
         <article class="rp-pub">
           <h3>
-            <a href="@pub.ArxivUrl" target="_blank" rel="noopener">@pub.Title</a>
+            <a href="@pub.PdfUrl" target="_blank" rel="noopener">@pub.Title</a>
           </h3>
           <p class="rp-authors">@BoldSelf(pub.Authors)</p>
           <p class="rp-venue">@pub.Venue &middot; arXiv:@pub.ArxivId</p>
@@ -65,7 +65,7 @@
           <TagList Tags="pub.Tags" />
 
           <p class="rp-actions">
-            <a href="@pub.ArxivUrl" target="_blank" rel="noopener">
+            <a href="@pub.PdfUrl" target="_blank" rel="noopener">
               <i class="fas fa-file-lines" aria-hidden="true"></i> Paper
             </a>
             @if (pub.RepoUrl is not null)

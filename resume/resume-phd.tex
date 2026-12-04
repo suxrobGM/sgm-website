@@ -132,14 +132,13 @@ Computer vision for medicine and biology, focused on models that experts can tru
 %----------PUBLICATIONS----------
 \section{Publications}
 \begin{enumerate}[leftmargin=1.4em, itemsep=2pt, label={[\arabic*]}]
-    % TEMP: MorphoCLIP hidden for now, restore later
-    % \item \textbf{S.\ Ilyosbekov}, S.\ Gajjar, and R.\ Jin, ``MorphoCLIP: Text-Supervised Contrastive Learning for Perturbation Matching in Cell Painting Images,'' \textit{under review, MELBA}, 2026. \href{https://arxiv.org/abs/2608.22690}{\color{linkcolor}[Paper]}
-    \item \textbf{S.\ Ilyosbekov}, ``Localize, Don't Beautify: Client-Side Control of Image-Editing APIs for Cosmetic Surgery Previews,'' \textit{arXiv preprint}, arXiv:2608.02841, 2026. \href{https://arxiv.org/abs/2608.02841}{\color{linkcolor}[Paper]}
+    \item \textbf{S.\ Ilyosbekov}, S.\ Gajjar, and R.\ Jin, ``MorphoCLIP: Text-Supervised Contrastive Learning for Perturbation Matching in Cell Painting Images,'' \textit{under review, MELBA}, 2026. \href{https://arxiv.org/pdf/2608.22690}{\color{linkcolor}[Paper]}
+    \item \textbf{S.\ Ilyosbekov}, ``Localize, Don't Beautify: Client-Side Control of Image-Editing APIs for Cosmetic Surgery Previews,'' \textit{arXiv preprint}, arXiv:2608.02841, 2026. \href{https://arxiv.org/pdf/2608.02841}{\color{linkcolor}[Paper]}
     % ON SUBMISSION: targets: CVPR/ICCV generative-eval workshop, WACV.
-    % \item \textbf{S.\ Ilyosbekov}, ``Localize, Don't Beautify: Client-Side Control of Image-Editing APIs for Cosmetic Surgery Previews,'' \textit{under review}, VENUE 2027. \href{https://arxiv.org/abs/2608.02841}{\color{linkcolor}[Paper]}
-    \item \textbf{S.\ Ilyosbekov}, ``MelanomaNet: Explainable Deep Learning for Multi-Class Skin Lesion Classification,'' \textit{arXiv preprint}, arXiv:2512.09289, 2025. \href{https://arxiv.org/abs/2512.09289}{\color{linkcolor}[Paper]}
+    % \item \textbf{S.\ Ilyosbekov}, ``Localize, Don't Beautify: Client-Side Control of Image-Editing APIs for Cosmetic Surgery Previews,'' \textit{under review}, VENUE 2027. \href{https://arxiv.org/pdf/2608.02841}{\color{linkcolor}[Paper]}
+    \item \textbf{S.\ Ilyosbekov}, ``MelanomaNet: Explainable Deep Learning for Multi-Class Skin Lesion Classification,'' \textit{arXiv preprint}, arXiv:2512.09289, 2025. \href{https://arxiv.org/pdf/2512.09289}{\color{linkcolor}[Paper]}
     % ON SUBMISSION: targets: ISBI, MIDL, ISIC @ MICCAI.
-    % \item \textbf{S.\ Ilyosbekov}, ``MelanomaNet: Explainable Deep Learning for Multi-Class Skin Lesion Classification,'' \textit{under review}, VENUE 2027. \href{https://arxiv.org/abs/2512.09289}{\color{linkcolor}[Paper]}
+    % \item \textbf{S.\ Ilyosbekov}, ``MelanomaNet: Explainable Deep Learning for Multi-Class Skin Lesion Classification,'' \textit{under review}, VENUE 2027. \href{https://arxiv.org/pdf/2512.09289}{\color{linkcolor}[Paper]}
 \end{enumerate}
 
 %----------AWARDS & HONORS----------
@@ -152,19 +151,18 @@ Computer vision for medicine and biology, focused on models that experts can tru
 %----------RESEARCH----------
 \section{Research}
 
-% TEMP: MorphoCLIP hidden for now, restore later
-% \projectEntryPaper{MorphoCLIP: Text-Supervised Cell Painting Retrieval}{PyTorch, DINOv3, BioClinical ModernBERT, contrastive learning, CPJUMP1}
-% {https://github.com/suxrobgm/morphoclip}
-% {https://arxiv.org/abs/2608.22690}
-% \begin{itemize}
-%     \item Learns a shared space for Cell Painting images and text, so a compound or gene perturbation can be retrieved from a written description of it, and the other way round.
-%     \item DINOv3 and BioClinical ModernBERT stay frozen and only the projection heads train, which fits on a single consumer GPU.
-%     \item Evaluated on CPJUMP1: 51 plates, 3M+ images, 303 compounds, and 160 genes. Batch correction in embedding space keeps the model from simply recognizing plates.
-%     \item Led model design, training, and evaluation.
-% \end{itemize}
+\projectEntryPaper{MorphoCLIP: Text-Supervised Cell Painting Retrieval}{PyTorch, DINOv3, BioClinical ModernBERT, contrastive learning, CPJUMP1}
+{https://github.com/suxrobgm/morphoclip}
+{https://arxiv.org/pdf/2608.22690}
+\begin{itemize}
+    \item Learns a shared space for Cell Painting images and text, so a compound or gene perturbation can be retrieved from a written description of it, and the other way round.
+    \item DINOv3 and BioClinical ModernBERT stay frozen and only the projection heads train, which fits on a single consumer GPU.
+    \item Evaluated on CPJUMP1: 51 plates, 3M+ images, 303 compounds, and 160 genes. Batch correction in embedding space keeps the model from simply recognizing plates.
+    \item Led model design, training, and evaluation.
+\end{itemize}
 
 \projectEntryPaperOnly{Localize, Don't Beautify: Client-Side Control of Image-Editing APIs}{Image-editing APIs, inpainting models, ArcFace, prompt engineering}
-{https://arxiv.org/abs/2608.02841}
+{https://arxiv.org/pdf/2608.02841}
 \begin{itemize}
     \item Studies how far a client can control a black-box editing API, using cosmetic-surgery previews as the test case.
     \item Ran prompt steering, masked compositing, and model-based inpainting through six commercial editors on 196 facelift and rhinoplasty edits.
@@ -173,7 +171,7 @@ Computer vision for medicine and biology, focused on models that experts can tru
 
 \projectEntryPaper{MelanomaNet: Explainable Deep Learning for Skin Lesion Classification}{PyTorch, EfficientNet V2, focal loss, GradCAM++, OpenCV, ISIC 2019}
 {https://github.com/suxrobgm/explainable-melanoma}
-{https://arxiv.org/abs/2512.09289}
+{https://arxiv.org/pdf/2512.09289}
 \begin{itemize}
     \item EfficientNet V2 (384$\times$384, focal loss) over all nine ISIC 2019 classes, reaching 0.86 weighted F1 on 25K dermoscopic images.
     \item Splits GradCAM++ attention along the ABCDE criteria. Asymmetry, border irregularity, color variation (K-means), and diameter come straight from the lesion mask, and the paper scores how closely the model's attention agrees with each one.
