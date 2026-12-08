@@ -3,146 +3,56 @@
 % Senior Full-Stack Developer / Game Developer / CV Researcher
 %-------------------------
 \documentclass[letterpaper,11pt]{article}
-
-\usepackage[utf8]{inputenc}
-\usepackage[T1]{fontenc}
-\usepackage{charter}
-\usepackage[margin=0.5in]{geometry}
-\usepackage{titlesec}
-\usepackage{enumitem}
-\usepackage{hyperref}
-\usepackage{fancyhdr}
-\usepackage{xcolor}
-\usepackage{fontawesome5}
-\usepackage{tabularx}
-\usepackage{multicol}
-
-% Colors
-\definecolor{accent}{HTML}{2B5797}
-\definecolor{darktext}{HTML}{1A1A1A}
-\definecolor{lighttext}{HTML}{444444}
-\definecolor{linkcolor}{HTML}{0563C1}
-\definecolor{rulecolor}{HTML}{2B5797}
-
-% Hyperlink setup
-\hypersetup{
-    colorlinks=true,
-    linkcolor=linkcolor,
-    urlcolor=linkcolor,
-    pdfborderstyle={/S/U/W 0},
-}
-
-% Page style
-\pagestyle{fancy}
-\fancyhf{}
-\renewcommand{\headrulewidth}{0pt}
-\renewcommand{\footrulewidth}{0pt}
-
-% Section formatting - colored rule
-\titleformat{\section}{
-    \color{darktext}\large\bfseries\scshape
-}{}{0em}{}[{\color{rulecolor}\vspace{2pt}\titlerule\vspace{1pt}}]
-\titlespacing*{\section}{0pt}{6pt}{4pt}
-
-% Tighter list spacing
-\setlist[itemize]{leftmargin=1.4em, itemsep=1pt, parsep=0pt, topsep=2pt}
-\setlist[description]{leftmargin=0pt, labelsep=0.5em, font=\bfseries\color{darktext}, style=unboxed, itemsep=1pt}
-
-% --- Education: single row - University, Degree, Location, Date ---
-\newcommand{\educationEntry}[4]{%
-    \vspace{2pt}\noindent
-    \begin{tabular*}{\textwidth}{@{}l@{\extracolsep{\fill}}r@{}}
-        \textbf{\color{accent}#1}, {\color{darktext}#2}, {\color{lighttext}#3} & \textit{\color{lighttext}#4} \\
-    \end{tabular*}\par\vspace{-1pt}
-}
-
-% --- Experience: single-line role | company | location, date right-aligned ---
-\newcommand{\experienceEntry}[4]{%
-    \vspace{3pt}\noindent
-    \begin{tabular*}{\textwidth}{@{}l@{\extracolsep{\fill}}r@{}}
-        \textbf{\color{darktext}#1} {\color{lighttext}\textbar} {\color{accent}#2} {\color{lighttext}\textbar} {\color{lighttext}#3} & \textit{\color{lighttext}#4} \\
-    \end{tabular*}\vspace{-4pt}
-}
-
-% --- Experience: no location variant ---
-\newcommand{\experienceEntryNoLoc}[3]{%
-    \vspace{5pt}\noindent
-    \begin{tabular*}{\textwidth}{@{}l@{\extracolsep{\fill}}r@{}}
-        \textbf{\color{darktext}#1} {\color{lighttext}\textbar} {\color{accent}#2} & \textit{\color{lighttext}#3} \\
-    \end{tabular*}\vspace{-4pt}
-}
-
-% --- Project: name + link on first line, tech stack on second ---
-\newcommand{\projectEntry}[3]{%
-    \vspace{2pt}\noindent
-    \begin{tabular*}{\textwidth}{@{}l@{\extracolsep{\fill}}r@{}}
-        {\textbf{\color{accent}#1}} & {\small\href{#3}{\color{linkcolor}#3}} \\
-    \end{tabular*}\vspace{-3pt}\\
-    {\small\color{lighttext}\textit{#2}}\vspace{-2pt}
-}
-
-% --- Project: dual links (site + repo, or repo + paper) ---
-\newcommand{\projectEntryDual}[4]{%
-    \vspace{2pt}\noindent
-    \begin{tabular*}{\textwidth}{@{}l@{\extracolsep{\fill}}r@{}}
-        {\textbf{\color{accent}#1}} & {\small\href{#3}{\color{linkcolor}#3} \enspace\color{lighttext}\textbar\enspace \href{#4}{\color{linkcolor}GitHub}} \\
-    \end{tabular*}\vspace{-3pt}\\
-    {\small\color{lighttext}\textit{#2}}\vspace{-2pt}
-}
-
-% --- Project: dual links with Paper label ---
-\newcommand{\projectEntryPaper}[4]{%
-    \vspace{2pt}\noindent
-    \begin{tabular*}{\textwidth}{@{}l@{\extracolsep{\fill}}r@{}}
-        {\textbf{\color{accent}#1}} & {\small\href{#3}{\color{linkcolor}GitHub} \enspace\color{lighttext}\textbar\enspace \href{#4}{\color{linkcolor}Paper}} \\
-    \end{tabular*}\vspace{-3pt}\\
-    {\small\color{lighttext}\textit{#2}}\vspace{-2pt}
-}
+\usepackage{resume}
+\hypersetup{pdftitle={Sukhrob Ilyosbekov - Resume}}
 
 \begin{document}
 
 %----------HEADING----------
-\begin{center}
-    {\Huge\bfseries\color{darktext} Sukhrob Ilyosbekov}\vspace{4pt}\\
-    {\large\color{accent} Senior Software Engineer \enspace\textperiodcentered\enspace Full-Stack}\vspace{8pt}\\
-    {\color{lighttext}
-    \faMapMarker*\enspace Portland, ME \quad
-    \faPhone\enspace(857) 867-1942 \quad
-    \faEnvelope\enspace\href{mailto:silyosbekov@gmail.com}{silyosbekov@gmail.com} \quad
-    \faGlobe\enspace\href{https://suxrobgm.net}{suxrobgm.net} \quad
-    \faLinkedin\enspace\href{https://www.linkedin.com/in/suxrobgm}{linkedin.com/in/suxrobgm} \quad
-    \faGithub\enspace\href{https://github.com/suxrobgm}{github.com/suxrobgm}
+\resumeheader{Sukhrob Ilyosbekov}
+    {Senior Software Engineer\taglinesep Full-Stack}
+    {%
+    \contact{\faMapMarker*}{Portland, ME}\contactsep
+    \contact{\faPhone}{(857) 867-1942}\contactsep
+    \contact{\faEnvelope}{\contactlink{mailto:silyosbekov@gmail.com}{silyosbekov@gmail.com}}\\[3pt]
+    \contact{\faGlobe}{\contactlink{https://suxrobgm.net}{suxrobgm.net}}\contactsep
+    \contact{\faLinkedin}{\contactlink{https://www.linkedin.com/in/suxrobgm}{linkedin.com/in/suxrobgm}}\contactsep
+    \contact{\faGithub}{\contactlink{https://github.com/suxrobgm}{github.com/suxrobgm}}%
     }
-\end{center}
 
 %----------PROFESSIONAL SUMMARY----------
 \section{Summary}
-Full-stack developer with 9+ years building web and SaaS products in .NET and TypeScript, including HIPAA-compliant healthcare software, logistics platforms, and real-time multiplayer games. Owns features from schema to UI and stays with them after launch. Several side projects now run as live products with real users, so the work also covers hosting, payments, and operations.
+Full-stack engineer who builds web and SaaS products in .NET and TypeScript, including HIPAA-compliant healthcare software, and more recently tools for testing image and language models. Works across the whole life of a product, from architecture to deployment and support after launch.
 
 %----------TECHNICAL SKILLS----------
 \section{Technical Skills}
-\begin{description}
-    \item[Languages:] C\#, TypeScript, Python, C++, Kotlin, JavaScript
-    \item[Backend:] ASP.NET Core, EF Core, SignalR, MediatR, Node.js, NestJS, ElysiaJS, Bun, FastAPI
-    \item[Frontend \& Mobile:] React, Next.js, Angular, Blazor, Tailwind CSS, Kotlin Multiplatform, .NET MAUI, React Native
-    \item[Data:] PostgreSQL, SQL Server, MongoDB, Redis, DynamoDB, Firebase, Prisma
-    \item[AI/ML:] PyTorch, TensorFlow, OpenCV, YOLO, Claude/GPT/DeepSeek APIs, MCP, tool-use agents
-    \item[Game Dev:] Unity, Godot, PhaserJS, Colyseus, Metamod:Source 2
-    \item[Cloud \& DevOps:] AWS (Amplify, S3, Lambda, Cognito), Azure, Cloudflare, Docker, Kubernetes, GitHub Actions
-\end{description}
+\begin{skills}
+    \skill{Languages}{C\#, TypeScript, Python, C++, Kotlin, JavaScript}
+    \skill{Backend}{ASP.NET Core, EF Core, SignalR, MediatR, Node.js, NestJS, ElysiaJS, Bun, FastAPI}
+    \skill{Frontend \& Mobile}{React, Next.js, Angular, Blazor, Tailwind CSS, Kotlin Multiplatform, .NET MAUI, React Native}
+    \skill{Data}{PostgreSQL, SQL Server, MongoDB, Redis, DynamoDB, Firebase, Prisma}
+    \skill{AI/ML}{PyTorch, TensorFlow, OpenCV, YOLO, Claude/GPT/DeepSeek APIs, MCP, tool-use agents}
+    \skill{Game Dev}{Unity, Godot, PhaserJS, Colyseus, Metamod:Source 2}
+    \skill{Cloud \& DevOps}{AWS (Amplify, S3, Lambda, Cognito), Azure, Cloudflare, Docker, Kubernetes, GitHub Actions}
+\end{skills}
 
 %----------PROFESSIONAL EXPERIENCE----------
 \section{Professional Experience}
 
-\experienceEntry{Generative AI Engineer}{Sidebench}{Los Angeles, CA}{Jun 2026 -- Present}
+\experienceEntry{Technical Advisor}{Anthropic}{San Francisco, CA (Remote)}{Dec 2026 -- Present}
 \begin{itemize}
-    \item Build proofs of concept that test whether off-the-shelf image and language models can do a client's job before the client commits to building it.
+    \item Contract through HireArt.
+\end{itemize}
+
+\experienceEntry{Generative AI Engineer}{Sidebench}{Los Angeles, CA (Remote)}{Jun 2026 -- Present}
+\begin{itemize}
+    \item Build proofs of concept that test whether existing image and language models can do a client's job before the client commits to building it.
     \item Cosmetic surgery previews: a pipeline that runs facelift, rhinoplasty, eyelid and BOTOX edits on face photos through hosted and self-hosted image models. Landmark masks keep each edit inside the treated area, and ArcFace checks the person still looks like themselves.
     \item Social stories for autistic children: compared image models and LLMs for illustrating and writing the stories, with automated checks against a draft content standard and a human rubric.
     \item Both are Python evaluation harnesses with resumable runs, per-call cost tracking, and reports that show every result, failures included.
 \end{itemize}
 
-\experienceEntry{Software Engineer}{EmTech Care Labs}{Portland, ME}{Jan 2025 -- Jun 2025}
+\experienceEntry{Software Engineer}{EmTech Care Labs}{Portland, ME (Hybrid)}{Jan 2025 -- Jun 2025}
 \begin{itemize}
     \item Lead engineer on a HIPAA-compliant Alzheimer's care app on AWS. More than 200 caregivers and patients use it for messaging, push notifications, and shared care plans.
     \item Merged three web and mobile codebases into one TypeScript monorepo with a shared component library.
@@ -150,29 +60,32 @@ Full-stack developer with 9+ years building web and SaaS products in .NET and Ty
     \item Planned features with clinicians, shipped the six-month roadmap solo, and mentored two junior engineers.
 \end{itemize}
 
-\experienceEntry{Software Engineer}{AllFactors}{Santa Clara, CA}{Oct 2021 -- Dec 2024}
+\experienceEntry{Software Engineer}{AllFactors}{Santa Clara, CA (Remote)}{Oct 2021 -- Dec 2023}
 \begin{itemize}
     \item Moved a legacy ASP.NET Web Forms real-estate analytics app to Blazor WebAssembly. Page loads got about twice as fast.
     \item Built the live market-data feed on SignalR and SQL Server change tracking, which pushed updates to hundreds of concurrent users in under a second.
     \item Wrote the Blazor component library behind every dashboard (grids, charts, filters) and the tests that cover it.
 \end{itemize}
 
-\experienceEntry{Software Engineer}{Smart Meal Service}{Russia}{Sep 2020 -- Jul 2021}
+\experienceEntry{Software Engineer}{Smart Meal Service}{Russia (Remote)}{Sep 2020 -- Jul 2021}
 \begin{itemize}
     \item Wrote the C\# software that ran a self-service food kiosk and a robotic cashier, including the payment-terminal and hardware protocols.
     \item Built the customer ordering app in Xamarin and the admin dashboard in ASP.NET Core and Angular.
     \item Added a hardware abstraction layer so one codebase covered all three machine models, and automated routing of orders to kitchen stations.
 \end{itemize}
 
-\experienceEntry{Game Developer}{Pentalight Technology}{Malaysia}{Mar 2020 -- Feb 2021}
+\experienceEntry{Game Developer}{Pentalight Technology}{Malaysia (Remote)}{Mar 2020 -- Feb 2021}
 \begin{itemize}
     \item Built multiplayer networking, spatial audio, and hand tracking for a VR smart-city simulation in Unity, plus a desktop client for spectators without a headset.
     \item Automated the art pipeline (model import, LOD generation, lighting bakes). Scene builds that took hours of hands-on work became jobs an artist could start and leave.
 \end{itemize}
 
-\vspace{5pt}\noindent
-{\color{lighttext}\textit{Before that:} freelance .NET and Python NLP work (2019 -- 2020), and three years as a game developer at EC Dev Team in Uzbekistan (2016 -- 2019), where I led an RTS mod on Paradox's Clausewitz engine.}
-
+\earlierRoles{Before that}
+\earlierEntry{Freelance Developer}{.NET and Python NLP work}{Remote}{Feb 2019 -- Feb 2020}
+\earlierEntry{Game Developer}{EC Dev Team}{Uzbekistan (Remote)}{Jul 2016 -- Jan 2019}
+\begin{itemize}
+    \item Led an RTS mod on Paradox's Clausewitz engine.
+\end{itemize}
 %----------EDUCATION----------
 \section{Education}
 \educationEntry{Northeastern University}{M.S.\ in Computer Science, GPA 4.0}{Boston, MA}{Jan 2024 -- May 2026}
@@ -181,9 +94,8 @@ Full-stack developer with 9+ years building web and SaaS products in .NET and Ty
 %----------FEATURED PROJECTS----------
 \section{Featured Projects}
 
-\projectEntryDual{LogisticsX}{.NET 10, EF Core, MediatR, SignalR, Angular 21, Kotlin Multiplatform, PostgreSQL, multi-provider LLMs, Stripe, Docker}
-{https://logisticsx.app}
-{https://github.com/suxrobgm/logistics-app}
+\projectEntry{LogisticsX}{.NET 10, EF Core, MediatR, SignalR, Angular 21, Kotlin Multiplatform, PostgreSQL, multi-provider LLMs, Stripe, Docker}
+{\reslink{https://logisticsx.app}{logisticsx.app}\linksep\reslink{https://github.com/suxrobgm/logistics-app}{GitHub}}
 \begin{itemize}
     \item Trucking management system with an AI dispatcher built on tool-calling LLMs from several providers. It matches loads to trucks, checks federal hours-of-service rules, and plans multi-stop routes.
     \item A multi-tenant .NET backend serves four web portals (admin, dispatcher, customer, broker) and an Android/iOS driver app.
@@ -191,23 +103,21 @@ Full-stack developer with 9+ years building web and SaaS products in .NET and Ty
 \end{itemize}
 
 \projectEntry{Meat.gg}{ElysiaJS, Next.js, PostgreSQL, Prisma, Bun, C++23, Metamod:Source 2, Docker, Stripe}
-{https://meat.gg}
+{\reslink{https://meat.gg}{meat.gg}}
 \begin{itemize}
     \item Community site for Counter-Strike 2 servers with 50K+ registered users. Players get profiles, friends, messaging, and a cosmetics shop on Stripe.
     \item Wrote a native C++ plugin (Metamod:Source 2) that connects live game servers to the web backend, so admins can ban, review reports, and moderate from inside the game.
 \end{itemize}
 
-\projectEntryDual{DepVault}{Next.js, ElysiaJS, PostgreSQL, Prisma, Bun, .NET AOT CLI, Docker}
-{https://depvault.com}
-{https://github.com/suxrobGM/depvault}
+\projectEntry{DepVault}{Next.js, ElysiaJS, PostgreSQL, Prisma, Bun, .NET AOT CLI, Docker}
+{\reslink{https://depvault.com}{depvault.com}\linksep\reslink{https://github.com/suxrobGM/depvault}{GitHub}}
 \begin{itemize}
     \item Keeps a team's .env files, configs, certificates, and keys in sync without committing them to the repo. A .NET AOT CLI pushes and pulls them like git, with conflict checks and per-environment version history.
     \item Files are encrypted with AES-256-GCM; CI/CD pipelines pull them with short-lived tokens. Also scans dependencies for known vulnerabilities via OSV.dev.
 \end{itemize}
 
-\projectEntryPaper{MelanomaNet}{PyTorch, EfficientNet V2, GradCAM++, OpenCV, ISIC 2019}
-{https://github.com/suxrobgm/explainable-melanoma}
-{https://arxiv.org/pdf/2512.09289}
+\projectEntry{MelanomaNet}{PyTorch, EfficientNet V2, GradCAM++, OpenCV, ISIC 2019}
+{\reslink{https://github.com/suxrobgm/explainable-melanoma}{GitHub}\linksep\reslink{https://arxiv.org/pdf/2512.09289}{Paper}}
 \begin{itemize}
     \item Skin-lesion classifier (EfficientNet V2, nine classes, 0.86 weighted F1) whose GradCAM++ heatmaps are tied to the ABCDE checklist dermatologists use. Preprint on arXiv.
 \end{itemize}

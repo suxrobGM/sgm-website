@@ -72,6 +72,9 @@ To add a theme, add a page that inherits `HomePageBase`, reads `PortfolioData`, 
 
 `resume/build.ps1` compiles the `.tex` resumes with latexmk and copies each PDF into
 `src/SGM.WebApp/wwwroot/`. Compiling without that copy leaves the site serving a stale PDF.
+All three share `resume/resume.sty` (fonts, colors, spacing, entry macros); the `.tex` files hold
+content only. It uses XCharter: if pdflatex reports "Font XCharter-... not found", run
+`initexmf --mkmaps` once to register the MiKTeX font maps.
 
 ```powershell
 ./resume/build.ps1              # all three resumes, then sync to wwwroot

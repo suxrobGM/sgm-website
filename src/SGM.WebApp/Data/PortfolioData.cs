@@ -102,7 +102,7 @@ public static class PortfolioData
             Slug = "sidebench",
             Current = true,
             Summary =
-                "I build the proofs of concept that tell a client whether off-the-shelf models can do the job " +
+                "I build the proofs of concept that tell a client whether existing models can do the job " +
                 "before they commit to building it. One previews cosmetic surgery on a face photo with several " +
                 "image-editing models, using landmark masks so the edit stays on the treated area and ArcFace to " +
                 "check the person still looks like themselves. Another compared image models and LLMs for " +
@@ -128,7 +128,7 @@ public static class PortfolioData
             Title = "Software Engineer",
             Company = "AllFactors",
             Location = "Santa Clara, CA",
-            Period = "Oct 2021 - Dec 2024",
+            Period = "Oct 2021 - Dec 2023",
             Slug = "allfactors",
             Summary =
                 "Moved an old ASP.NET Web Forms real-estate analytics app to Blazor WebAssembly, and pages got about " +
