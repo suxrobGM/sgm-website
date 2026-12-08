@@ -46,10 +46,10 @@ Full-stack engineer who builds web and SaaS products in .NET and TypeScript, inc
 
 \experienceEntry{Generative AI Engineer}{Sidebench}{Los Angeles, CA (Remote)}{Jun 2026 -- Present}
 \begin{itemize}
-    \item Build proofs of concept that test whether existing image and language models can do a client's job before the client commits to building it.
-    \item Cosmetic surgery previews: a pipeline that runs facelift, rhinoplasty, eyelid and BOTOX edits on face photos through hosted and self-hosted image models. Landmark masks keep each edit inside the treated area, and ArcFace checks the person still looks like themselves.
-    \item Social stories for autistic children: compared image models and LLMs for illustrating and writing the stories, with automated checks against a draft content standard and a human rubric.
-    \item Both are Python evaluation harnesses with resumable runs, per-call cost tracking, and reports that show every result, failures included.
+    \item Build proofs of concept that test whether existing image and language models are good enough for a planned product.
+    \item Cosmetic surgery previews: show patients a facelift, rhinoplasty, eyelid surgery or Botox result on their own photo. Face landmarks keep each change inside the treated area, and a face-recognition model (ArcFace) checks the person still looks like themselves.
+    \item Social stories for autistic children (short illustrated stories that explain everyday situations): compared image models and LLMs at writing and illustrating them, using automated checks and scores from human reviewers.
+    \item Both are Python tools that run the same examples through several models and report quality and cost for each, failures included.
 \end{itemize}
 
 \experienceEntry{Software Engineer}{EmTech Care Labs}{Portland, ME (Hybrid)}{Jan 2025 -- Jun 2025}
@@ -71,20 +71,20 @@ Full-stack engineer who builds web and SaaS products in .NET and TypeScript, inc
 \begin{itemize}
     \item Wrote the C\# software that ran a self-service food kiosk and a robotic cashier, including the payment-terminal and hardware protocols.
     \item Built the customer ordering app in Xamarin and the admin dashboard in ASP.NET Core and Angular.
-    \item Added a hardware abstraction layer so one codebase covered all three machine models, and automated routing of orders to kitchen stations.
+    \item Made one codebase run all three machine models by hiding their hardware differences behind a common layer, and sent each order to the right kitchen station automatically.
 \end{itemize}
 
 \experienceEntry{Game Developer}{Pentalight Technology}{Malaysia (Remote)}{Mar 2020 -- Feb 2021}
 \begin{itemize}
     \item Built multiplayer networking, spatial audio, and hand tracking for a VR smart-city simulation in Unity, plus a desktop client for spectators without a headset.
-    \item Automated the art pipeline (model import, LOD generation, lighting bakes). Scene builds that took hours of hands-on work became jobs an artist could start and leave.
+    \item Automated the steps that turn artists' 3D models into finished scenes (import, lower-detail versions for distant objects, lighting). Builds that took hours of hands-on work became jobs an artist could start and leave.
 \end{itemize}
 
 \earlierRoles{Before that}
 \earlierEntry{Freelance Developer}{.NET and Python NLP work}{Remote}{Feb 2019 -- Feb 2020}
 \earlierEntry{Game Developer}{EC Dev Team}{Uzbekistan (Remote)}{Jul 2016 -- Jan 2019}
 \begin{itemize}
-    \item Led an RTS mod on Paradox's Clausewitz engine.
+    \item Led a team building a fan-made expansion (mod) for a Paradox strategy game.
 \end{itemize}
 %----------EDUCATION----------
 \section{Education}
@@ -97,9 +97,9 @@ Full-stack engineer who builds web and SaaS products in .NET and TypeScript, inc
 \projectEntry{LogisticsX}{.NET 10, EF Core, MediatR, SignalR, Angular 21, Kotlin Multiplatform, PostgreSQL, multi-provider LLMs, Stripe, Docker}
 {\reslink{https://logisticsx.app}{logisticsx.app}\linksep\reslink{https://github.com/suxrobgm/logistics-app}{GitHub}}
 \begin{itemize}
-    \item Trucking management system with an AI dispatcher built on tool-calling LLMs from several providers. It matches loads to trucks, checks federal hours-of-service rules, and plans multi-stop routes.
+    \item Software for running a trucking company. Its AI dispatcher, an LLM agent, matches loads to trucks, checks federal limits on driver hours, and plans multi-stop routes.
     \item A multi-tenant .NET backend serves four web portals (admin, dispatcher, customer, broker) and an Android/iOS driver app.
-    \item Integrates with DAT, Truckstop, Samsara, and Motive; payouts go through Stripe.
+    \item Connects to freight marketplaces (DAT, Truckstop) and truck GPS trackers (Samsara, Motive); payouts go through Stripe.
 \end{itemize}
 
 \projectEntry{Meat.gg}{ElysiaJS, Next.js, PostgreSQL, Prisma, Bun, C++23, Metamod:Source 2, Docker, Stripe}
@@ -112,14 +112,14 @@ Full-stack engineer who builds web and SaaS products in .NET and TypeScript, inc
 \projectEntry{DepVault}{Next.js, ElysiaJS, PostgreSQL, Prisma, Bun, .NET AOT CLI, Docker}
 {\reslink{https://depvault.com}{depvault.com}\linksep\reslink{https://github.com/suxrobGM/depvault}{GitHub}}
 \begin{itemize}
-    \item Keeps a team's .env files, configs, certificates, and keys in sync without committing them to the repo. A .NET AOT CLI pushes and pulls them like git, with conflict checks and per-environment version history.
-    \item Files are encrypted with AES-256-GCM; CI/CD pipelines pull them with short-lived tokens. Also scans dependencies for known vulnerabilities via OSV.dev.
+    \item Keeps a team's .env files, configs, certificates, and keys in sync without committing them to the repo. A command-line tool (.NET) pushes and pulls them like git, warns about conflicts, and keeps version history for each environment.
+    \item Files are encrypted (AES-256), and build pipelines fetch them with short-lived tokens. It also checks a project's dependencies for known security holes.
 \end{itemize}
 
 \projectEntry{MelanomaNet}{PyTorch, EfficientNet V2, GradCAM++, OpenCV, ISIC 2019}
 {\reslink{https://github.com/suxrobgm/explainable-melanoma}{GitHub}\linksep\reslink{https://arxiv.org/pdf/2512.09289}{Paper}}
 \begin{itemize}
-    \item Skin-lesion classifier (EfficientNet V2, nine classes, 0.86 weighted F1) whose GradCAM++ heatmaps are tied to the ABCDE checklist dermatologists use. Preprint on arXiv.
+    \item Sorts skin-spot photos into nine types, including melanoma, and checks whether the parts of the image the model relies on match the checklist dermatologists use. Preprint on arXiv.
 \end{itemize}
 
 \end{document}

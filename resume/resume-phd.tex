@@ -66,7 +66,7 @@ Computer vision for medical images, especially models that still work on images 
 \begin{itemize}
     \item Learns a shared space for Cell Painting images and text, so a compound or gene perturbation can be retrieved from a written description of it, and the other way round.
     \item DINOv3 and BioClinical ModernBERT stay frozen and only the projection heads train, which fits on a single consumer GPU.
-    \item Evaluated on CPJUMP1: 51 plates, 3M+ images, 303 compounds, and 160 genes. Batch correction in embedding space keeps the model from simply recognizing plates.
+    \item Evaluated on CPJUMP1: 51 plates, 3M+ images, 303 compounds, and 160 genes. Correcting for plate-to-plate differences keeps the model from matching images by the plate they were imaged on.
     \item Led model design, training, and evaluation.
 \end{itemize}
 
@@ -74,15 +74,15 @@ Computer vision for medical images, especially models that still work on images 
 {\reslink{https://arxiv.org/pdf/2608.02841}{Paper}}
 \begin{itemize}
     \item Studies how far a client can control a black-box editing API, using cosmetic-surgery previews as the test case.
-    \item Ran prompt steering, masked compositing, and model-based inpainting through six commercial editors on 196 facelift and rhinoplasty edits.
-    \item Masked compositing, the simplest of the three, kept edits localized best, with identity preservation scored by ArcFace.
+    \item Compared three ways to keep an edit in place (careful prompting, pasting the edited region back through a mask, and inpainting) across six commercial editors and 196 facelift and rhinoplasty edits.
+    \item Pasting back through a mask, the simplest method, kept edits in place best. A face-recognition model (ArcFace) checked that the person still looked the same.
 \end{itemize}
 
 \projectEntry{MelanomaNet: Explainable Deep Learning for Skin Lesion Classification}{PyTorch, EfficientNet V2, focal loss, GradCAM++, OpenCV, ISIC 2019}
 {\reslink{https://github.com/suxrobgm/explainable-melanoma}{GitHub}\linksep\reslink{https://arxiv.org/pdf/2512.09289}{Paper}}
 \begin{itemize}
     \item EfficientNet V2 (384$\times$384, focal loss) over all nine ISIC 2019 classes, reaching 0.86 weighted F1 on 25K dermoscopic images.
-    \item Splits GradCAM++ attention along the ABCDE criteria. Asymmetry, border irregularity, color variation (K-means), and diameter come straight from the lesion mask, and the paper scores how closely the model's attention agrees with each one.
+    \item Measures asymmetry, border irregularity, color variation, and diameter from each lesion mask (the ABCDE criteria dermatologists use) and scores how closely the model's GradCAM++ attention agrees with each.
 \end{itemize}
 
 %----------PROJECTS----------
@@ -118,8 +118,8 @@ Computer vision for medical images, especially models that still work on images 
 
 \experienceEntry{Generative AI Engineer}{Sidebench}{Los Angeles, CA (Remote)}{Jun 2026 -- Present}
 \begin{itemize}
-    \item Test whether existing image and language models can do a client's job before the client builds anything.
-    \item Cosmetic surgery previews: edit face photos with image models, keep each edit inside the treated area with landmark masks, and use ArcFace to check the person still looks like themselves.
+    \item Test whether existing image and language models are good enough for a planned product.
+    \item Cosmetic surgery previews: show patients the planned result on their own photo, keep the change inside the treated area using face landmarks, and check with a face-recognition model (ArcFace) that they still look like themselves.
     \item Social stories for autistic children: compared models for writing and illustrating the stories, scored by automated checks and a human rubric.
 \end{itemize}
 
@@ -134,7 +134,7 @@ Computer vision for medical images, especially models that still work on images 
 % Removed the drafted, unmeasured figures (2M listings, 40+ metros, 9% -> 5% valuation error). Add real numbers back once confirmed.
 \begin{itemize}
     \item Built the property-valuation and market-forecast models that replaced the company's rules-based system.
-    \item Wrote the real-time feature pipeline that fed them (SignalR, SQL Server change tracking) and the Blazor dashboards where users saw the results.
+    \item Wrote the pipeline that fed them new property sales in real time, and the dashboards where users saw the results.
 \end{itemize}
 
 \earlierRoles{Earlier}

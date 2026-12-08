@@ -54,9 +54,9 @@ Machine learning engineer with a background in production software, who cares as
 
 \experienceEntry{Generative AI Engineer}{Sidebench}{Los Angeles, CA (Remote)}{Jun 2026 -- Present}
 \begin{itemize}
-    \item Build the evaluation harnesses that decide whether existing image and language models can do a client's job, with resumable runs, per-call costs, and reports that show every result.
-    \item Cosmetic surgery previews: runs facelift, rhinoplasty, eyelid and BOTOX edits through hosted and self-hosted image models. Landmark masks confine each edit to the treated area; ArcFace checks identity.
-    \item Social stories for autistic children: compared image models and LLMs (Claude, GPT, DeepSeek) to illustrate and write the stories, scored by automated checks on a draft content standard and a human rubric.
+    \item Test whether existing image and language models are good enough for a planned product. Wrote the Python tools that run the same examples through several models and compare quality and cost.
+    \item Cosmetic surgery previews: show patients a facelift, rhinoplasty, eyelid surgery or Botox result on their own photo. Face landmarks keep each change inside the treated area, and a face-recognition model (ArcFace) checks the person still looks like themselves.
+    \item Social stories for autistic children (short illustrated stories that explain everyday situations): compared Claude, GPT, DeepSeek and several image models at writing and illustrating them, using automated checks and scores from human reviewers.
 \end{itemize}
 
 \experienceEntry{Machine Learning Engineer}{EmTech Care Labs}{Portland, ME (Hybrid)}{Jan 2025 -- Jun 2025}
@@ -64,7 +64,7 @@ Machine learning engineer with a background in production software, who cares as
 \begin{itemize}
     \item Built a model that reads Alzheimer's residents' daily activity and caregiver logs and flags who is at risk of decline, so staff can step in before a crisis.
     \item Wrote an NLP pipeline that turns free-text clinical notes into structured records of symptoms, medications, and care events. It replaced manual chart review.
-    \item Both models run in production on de-identified data under HIPAA, with nightly retraining, drift alerts, encrypted PHI, and an audit trail on every prediction.
+    \item Both run in production on de-identified data under HIPAA. They retrain nightly, alert the team when incoming data stops looking like what they learned from, and log every prediction for audits.
     \item Also led engineering for the care platform itself, a TypeScript monorepo on AWS that passed an outside HIPAA readiness review with no critical findings.
 \end{itemize}
 
@@ -72,8 +72,8 @@ Machine learning engineer with a background in production software, who cares as
 % Removed the drafted, unmeasured figures (2M listings, 40+ metros, 9% -> 5% valuation error). Add real numbers back once confirmed.
 \begin{itemize}
     \item Built the property-valuation and market-forecast models that replaced the company's rules-based system.
-    \item Wrote the real-time feature pipeline behind them on SignalR and SQL Server change tracking. New transactions reached the models within seconds and fed a nightly retrain.
-    \item Users saw predictions in Blazor WebAssembly dashboards; automated tests covered the whole path from incoming data to prediction.
+    \item Wrote the data pipeline that fed them: new property sales reached the models within seconds (SignalR, SQL Server change tracking), and the models retrained nightly.
+    \item Built the dashboards where customers saw the predictions (Blazor), with automated tests covering every step from incoming data to prediction.
 \end{itemize}
 
 \earlierRoles{Earlier}
@@ -87,30 +87,30 @@ Machine learning engineer with a background in production software, who cares as
 \projectEntry{MorphoCLIP}{PyTorch, DINOv3, BioClinical ModernBERT, contrastive learning, CPJUMP1}
 {\reslink{https://github.com/suxrobgm/morphoclip}{GitHub}\linksep\reslink{https://arxiv.org/pdf/2608.22690}{Paper}}
 \begin{itemize}
-    \item Matches Cell Painting microscopy of cells treated with drugs or genetic perturbations to plain-language descriptions of the treatment, using contrastive image-text training.
-    \item The DINOv3 and BioClinical ModernBERT backbones stay frozen and only the projection heads train, so it fits on one consumer GPU.
-    \item Evaluated on CPJUMP1 (51 plates, 3M+ images). First author; led design, training, and evaluation.
+    \item Lets a scientist search microscope images of cells by describing the drug or gene change applied to them, and the other way round. Trained CLIP-style on image and text pairs.
+    \item Reuses pretrained image and text models (DINOv3, BioClinical ModernBERT) unchanged and trains only small layers on top, so it runs on one consumer GPU.
+    \item Tested on a public dataset of over 3 million images (CPJUMP1). First author; led design, training, and evaluation.
 \end{itemize}
 
 \projectEntry{MelanomaNet}{PyTorch, EfficientNet V2, focal loss, GradCAM++, OpenCV, ISIC 2019}
 {\reslink{https://github.com/suxrobgm/explainable-melanoma}{GitHub}\linksep\reslink{https://arxiv.org/pdf/2512.09289}{Paper}}
 \begin{itemize}
-    \item Nine-class skin-lesion classifier on ISIC 2019 (25K images). EfficientNet V2 with focal loss to handle the class imbalance; 0.86 weighted F1.
-    \item Scores the model's GradCAM++ attention against the ABCDE criteria dermatologists use, each measured from the lesion mask.
+    \item Sorts skin-spot photos into nine types, including melanoma, trained on 25K dermoscopy images (ISIC 2019); 0.86 weighted F1. Focal loss gives rare types more weight.
+    \item Checks whether the parts of the image the model relies on (GradCAM++ heatmaps) match the warning signs dermatologists look for: asymmetry, border, color, and diameter.
 \end{itemize}
 
 \projectEntry{Med Image Scanner}{FastAPI, PyTorch, OpenCV, OHIF Viewer, DICOM, Next.js}
 {\reslink{https://github.com/suxrobgm/med-image-scanner}{GitHub}}
 \begin{itemize}
-    \item Pulls X-ray, CT, and MRI studies from hospital imaging systems over DICOM and runs PyTorch detectors on them, such as pneumonia on chest X-rays and hemorrhage on head CTs.
-    \item Results show up as overlays in OHIF. Studies are de-identified on the fly, and access is role-based and logged.
+    \item Pulls X-ray, CT, and MRI scans from hospital imaging systems (DICOM) and runs detection models on them, for example pneumonia on chest X-rays and bleeding on head CTs.
+    \item Findings are drawn on the scan in a web viewer (OHIF). Patient details are stripped before processing, and every access is permission-checked and logged.
 \end{itemize}
 
 \projectEntry{LogisticsX}{Multi-provider LLMs, MCP, .NET 10, EF Core, SignalR, Angular 21, Kotlin Multiplatform, PostgreSQL}
 {\reslink{https://logisticsx.app}{logisticsx.app}\linksep\reslink{https://github.com/suxrobgm/logistics-app}{GitHub}}
 \begin{itemize}
-    \item A multi-provider LLM agent with custom tools does the dispatcher's job: it assigns freight to trucks, checks federal hours-of-service rules, and plans multi-stop routes.
-    \item Built the rest of the product as well: a multi-tenant .NET backend, Angular portals, a Kotlin Multiplatform driver app, and load-board and telematics integrations.
+    \item An AI dispatcher for trucking companies: an LLM agent that assigns loads to trucks, checks federal limits on driver hours, and plans multi-stop routes.
+    \item Built the rest of the product too: a .NET backend shared by many companies, web portals, a driver phone app, and connections to freight marketplaces and truck GPS trackers.
 \end{itemize}
 
 \projectEntry{Bookshelf Scanner}{YOLO, Moondream2 VLM, llama.cpp, FastAPI, Angular}
