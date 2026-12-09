@@ -1,0 +1,5 @@
+[submodule "phd-applications"]
+	path = phd-applications
+	url = https://github.com/suxrobGM/phd-applications.git
+	update = none
+	ignore = all

@@ -38,7 +38,11 @@ src/SGM.WebApp/
 resume/                       LaTeX resumes and build script
 gh-profile/                   mirror of the suxrobGM/suxrobGM profile repo
 deploy/, docs/                docker-compose and deployment notes
+phd-applications/             private submodule with PhD application materials (see its README)
 ```
+
+`phd-applications/` is optional (`update = none`, `ignore = all`), so clones and CI skip it. To
+fetch it: `git submodule update --init --checkout phd-applications`. Commit inside it, not here.
 
 ## Pages and themes
 
