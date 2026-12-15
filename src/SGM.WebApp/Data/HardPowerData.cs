@@ -2,7 +2,7 @@ namespace SGM.WebApp.Data;
 
 public sealed record GameFeature
 {
-    /// <summary>Font Awesome class list, e.g. "fas fa-flag".</summary>
+    /// <summary>Path under wwwroot of the feature's steel emblem, from the game's order icons.</summary>
     public required string Icon { get; init; }
     public required string Title { get; init; }
     public required string Text { get; init; }
@@ -15,8 +15,20 @@ public sealed record GameFaction
     public required string Signature { get; init; }
     public required string[] Traits { get; init; }
 
+    /// <summary>Path under wwwroot of the faction's flag.</summary>
+    public required string Flag { get; init; }
+
     /// <summary>Path under wwwroot, or null for a faction with no footage yet.</summary>
     public string? Image { get; init; }
+}
+
+public sealed record GameUnit
+{
+    public required string Name { get; init; }
+    public required string Role { get; init; }
+
+    /// <summary>Path under wwwroot of the unit's studio card, the icon the game shows.</summary>
+    public required string Image { get; init; }
 }
 
 public sealed record GameShot
@@ -63,50 +75,49 @@ public static class HardPowerData
     public const string Tagline = "Build the base. Hold the line. Break theirs.";
 
     public const string Pitch =
-        "A multiplayer RTS for today's battlefield. Generals-style bases, superweapons and support powers meet " +
-        "Company of Heroes-style front lines and strategic points. FPV drones, electronic warfare, layered air " +
-        "defense and armor decide every fight.";
+        "A multiplayer RTS for today's battlefield. Build a base, keep your supply trucks alive and push a front " +
+        "line you can read on the map. Drones, electronic warfare, air defense and armor decide every fight.";
 
     public static readonly GameFeature[] Features =
     [
         new()
         {
-            Icon = "fas fa-industry",
+            Icon = "images/hardpower/icons/build.webp",
             Title = "Build and expand",
             Text = "Raise a full base, run supply trucks to the fields and fight over every crate. " +
                    "Killing the enemy's supply line is always a valid plan.",
         },
         new()
         {
-            Icon = "fas fa-wave-square",
+            Icon = "images/hardpower/icons/front.webp",
             Title = "A living front line",
             Text = "The map draws where your influence ends and theirs begins, built only from what your " +
                    "team has seen. Push it, hold it and read the whole match at a glance.",
         },
         new()
         {
-            Icon = "fas fa-flag",
+            Icon = "images/hardpower/icons/points.webp",
             Title = "Take strategic points",
             Text = "Infantry capture fuel depots, observation posts, comms towers and repair yards. " +
                    "In Sector Control, holding more of them bleeds the enemy team out.",
         },
         new()
         {
-            Icon = "fas fa-satellite-dish",
+            Icon = "images/hardpower/icons/ew.webp",
             Title = "Drones, EW and air defense",
             Text = "FPV and recon drones, jamming fields and layered air defense are core, not extras. " +
                    "Every threat has a counter any faction can field.",
         },
         new()
         {
-            Icon = "fas fa-meteor",
+            Icon = "images/hardpower/icons/strike.webp",
             Title = "Support powers and strategic strikes",
             Text = "Call artillery, air strikes and ballistic missiles. Strategic strikes break stalemates, " +
                    "and every player sees the warning for the whole flight.",
         },
         new()
         {
-            Icon = "fas fa-trophy",
+            Icon = "images/hardpower/icons/compete.webp",
             Title = "Built for competition",
             Text = "Server-authoritative matches, ranked 1v1 and 2v2, team games up to 4v4, FFA and AI bots " +
                    "in any slot. No hit chance and no random damage: skill decides.",
@@ -118,6 +129,7 @@ public static class HardPowerData
         new()
         {
             Name = "United States",
+            Flag = "images/hardpower/icons/flag-usa.webp",
             Tagline = "Quality over quantity",
             Signature = "Target designation",
             Traits = ["The best sensors and precision weapons", "Strikes first and from range", "Air power"],
@@ -126,6 +138,7 @@ public static class HardPowerData
         new()
         {
             Name = "Russia",
+            Flag = "images/hardpower/icons/flag-russia.webp",
             Tagline = "Heavy armor behind an EW umbrella",
             Signature = "EW dominance and reactive armor",
             Traits = ["Tanks that survive the unsurvivable", "Massed artillery", "Makes drones and guided weapons unreliable"],
@@ -134,6 +147,7 @@ public static class HardPowerData
         new()
         {
             Name = "China",
+            Flag = "images/hardpower/icons/flag-china.webp",
             Tagline = "An army that fights as one network",
             Signature = "Battle network",
             Traits = ["Fast, numerous production", "Drone swarms", "The heaviest rocket artillery"],
@@ -141,6 +155,7 @@ public static class HardPowerData
         new()
         {
             Name = "Ukraine",
+            Flag = "images/hardpower/icons/flag-ukraine.webp",
             Tagline = "The drone army",
             Signature = "FPV warfare",
             Traits = ["Recon and strike drones at scale", "Trenches, mines and dug-in vehicles", "Foreign aid at key moments"],
@@ -148,6 +163,7 @@ public static class HardPowerData
         new()
         {
             Name = "Iran",
+            Flag = "images/hardpower/icons/flag-iran.webp",
             Tagline = "Missiles, drones and hidden bases",
             Signature = "Hidden sites",
             Traits = ["Underground launchers", "One-way drone saturation", "Fast, light ground forces"],
@@ -155,10 +171,27 @@ public static class HardPowerData
         new()
         {
             Name = "North Korea",
+            Flag = "images/hardpower/icons/flag-northkorea.webp",
             Tagline = "The fortress state",
             Signature = "Tunnel network",
             Traits = ["Mass conscript infantry", "The largest artillery park", "Hardened bunkers"],
             },
+    ];
+
+    public static readonly GameUnit[] Units =
+    [
+        new() { Name = "M1A2 Abrams", Role = "Main battle tank", Image = "images/hardpower/units/m1a2.webp" },
+        new() { Name = "M2A3 Bradley", Role = "Infantry fighting vehicle", Image = "images/hardpower/units/m2a3.webp" },
+        new() { Name = "M142 HIMARS", Role = "Rocket artillery", Image = "images/hardpower/units/himars.webp" },
+        new() { Name = "Patriot", Role = "Long-range air defense", Image = "images/hardpower/units/patriot.webp" },
+        new() { Name = "AH-64E Apache", Role = "Attack helicopter", Image = "images/hardpower/units/ah64e.webp" },
+        new() { Name = "M-SHORAD", Role = "Short-range air defense", Image = "images/hardpower/units/mshorad.webp" },
+        new() { Name = "Rifle Squad", Role = "Line infantry", Image = "images/hardpower/units/rifle-squad.webp" },
+        new() { Name = "JLTV", Role = "Scout car", Image = "images/hardpower/units/jltv.webp" },
+        new() { Name = "Iskander-M", Role = "Tactical missile launcher", Image = "images/hardpower/units/iskander.webp" },
+        new() { Name = "Motor Rifle Squad", Role = "Line infantry", Image = "images/hardpower/units/motor-rifle-squad.webp" },
+        new() { Name = "Kornet Team", Role = "Anti-tank missile team", Image = "images/hardpower/units/kornet.webp" },
+        new() { Name = "Dug-in Tank", Role = "Anti-tank defense", Image = "images/hardpower/units/dug-in-tank.webp" },
     ];
 
     public static readonly GameVideo[] Videos =

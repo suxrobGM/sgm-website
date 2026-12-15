@@ -13,7 +13,7 @@
   <link rel="icon" href="images/hardpower/favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" href="images/hardpower/favicon-32.png" sizes="32x32" />
   <link rel="apple-touch-icon" href="images/hardpower/apple-touch-icon.png" />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@600;700&family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" />
   <link rel="stylesheet" href="@AssetVersion.Url("css/hardpower.css")" />
 </HeadContent>
 
@@ -25,6 +25,7 @@
     </a>
     <nav aria-label="Sections">
       <a href="hardpower#features">Features</a>
+      <a href="hardpower#arsenal">Arsenal</a>
       <a href="hardpower#media">Media</a>
       <a href="hardpower#factions">Factions</a>
       <a href="hardpower#roadmap">Roadmap</a>
@@ -46,27 +47,28 @@
         <a class="hp-btn" href="hardpower#media"><i class="fas fa-play" aria-hidden="true"></i> Watch the teaser</a>
         <a class="hp-btn hp-btn-ghost" href="hardpower#follow">Follow development</a>
       </div>
-      <ul class="hp-facts" aria-label="At a glance">
-        <li><strong>1v1 to 4v4</strong> ranked, unranked and FFA</li>
-        <li><strong>Ranked</strong> on dedicated servers</li>
-        <li><strong>6 nations</strong> at 1.0</li>
-      </ul>
     </div>
+    <ul class="hp-facts" aria-label="At a glance">
+      <li><strong>1v1 to 4v4</strong> ranked, unranked and FFA</li>
+      <li><strong>Ranked</strong> on dedicated servers</li>
+      <li><strong>6 nations</strong> at 1.0</li>
+      <li><strong>PC</strong> on Steam</li>
+    </ul>
   </section>
 
   <section id="features" class="hp-section">
     <div class="hp-wrap">
-      <p class="hp-eyebrow">Generals meets Company of Heroes</p>
+      <p class="hp-eyebrow">How a match plays</p>
       <h2>Base building with a front line</h2>
       <p class="hp-lead">
-        Build a full base and call down support powers, then win the map one point at a time.
-        Every fight shows on the front line, and every lost fight shows why.
+        Base building and support powers in the Generals tradition, front lines and strategic points in the
+        Company of Heroes tradition. Every fight moves the line, and every lost fight shows why.
       </p>
       <div class="hp-features">
         @foreach (var f in HardPowerData.Features)
         {
-          <article class="hp-feature">
-            <i class="@f.Icon" aria-hidden="true"></i>
+          <article class="hp-feature hp-plate">
+            <img src="@f.Icon" alt="" width="64" height="64" loading="lazy" />
             <h3>@f.Title</h3>
             <p>@f.Text</p>
           </article>
@@ -75,7 +77,29 @@
     </div>
   </section>
 
-  <section id="media" class="hp-section hp-section-dark">
+  <section id="arsenal" class="hp-section hp-section-dark">
+    <div class="hp-wrap">
+      <p class="hp-eyebrow">Real equipment, true proportions</p>
+      <h2>The arsenal</h2>
+      <p class="hp-lead">
+        Every unit is modeled on real equipment at true proportions.
+      </p>
+    </div>
+    <div class="hp-units" tabindex="0" aria-label="Units">
+      @foreach (var u in HardPowerData.Units)
+      {
+        <figure class="hp-unit">
+          <img src="@u.Image" alt="@u.Name" width="200" height="200" loading="lazy" />
+          <figcaption>
+            <strong>@u.Name</strong>
+            <span>@u.Role</span>
+          </figcaption>
+        </figure>
+      }
+    </div>
+  </section>
+
+  <section id="media" class="hp-section">
     <div class="hp-wrap">
       <p class="hp-eyebrow">Work-in-progress footage</p>
       <h2>See it in action</h2>
@@ -114,7 +138,7 @@
     </div>
   </section>
 
-  <section id="factions" class="hp-section">
+  <section id="factions" class="hp-section hp-section-dark">
     <div class="hp-wrap">
       <p class="hp-eyebrow">Asymmetric but fair</p>
       <h2>Six nations, six ways to fight</h2>
@@ -125,13 +149,13 @@
       <div class="hp-factions">
         @foreach (var f in HardPowerData.Factions)
         {
-          <article class="hp-faction @(f.Image is null ? "is-locked" : "")">
+          <article class="hp-faction hp-plate @(f.Image is null ? "is-locked" : "")">
             @if (f.Image is not null)
             {
               <img src="@f.Image" alt="@f.Name forces in Hard Power" loading="lazy" />
             }
             <div class="hp-faction-body">
-              <h3>@f.Name</h3>
+              <h3><img class="hp-flag" src="@f.Flag" alt="" width="36" loading="lazy" /> @f.Name</h3>
               <p class="hp-faction-tag">@f.Tagline</p>
               <p class="hp-faction-sig"><span>Signature</span> @f.Signature</p>
               <ul>
@@ -147,7 +171,7 @@
     </div>
   </section>
 
-  <section id="roadmap" class="hp-section hp-section-dark">
+  <section id="roadmap" class="hp-section">
     <div class="hp-wrap">
       <p class="hp-eyebrow">Built in the open</p>
       <h2>Road to Early Access</h2>
@@ -165,7 +189,7 @@
     </div>
   </section>
 
-  <section id="follow" class="hp-section hp-follow">
+  <section id="follow" class="hp-section hp-section-dark hp-follow">
     <div class="hp-wrap">
       <h2>Follow the build</h2>
       <p class="hp-lead">The Steam page, devlogs and community open soon.</p>
