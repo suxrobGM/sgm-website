@@ -1,0 +1,196 @@
+@page "/hardpower"
+@inject StaticAssetVersion AssetVersion
+
+<PageTitle>@HardPowerData.Title</PageTitle>
+
+<HeadContent>
+  <meta name="description" content="@HardPowerData.Description" />
+  <meta property="og:url" content="https://suxrobgm.net/hardpower" />
+  <meta property="og:title" content="@HardPowerData.Title" />
+  <meta property="og:description" content="@HardPowerData.Description" />
+  <OgImage Path="images/og/hardpower.jpg" Alt="The Hard Power logo over a US base" />
+  <link rel="canonical" href="https://suxrobgm.net/hardpower" />
+  <link rel="icon" href="images/hardpower/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" href="images/hardpower/favicon-32.png" sizes="32x32" />
+  <link rel="apple-touch-icon" href="images/hardpower/apple-touch-icon.png" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="@AssetVersion.Url("css/hardpower.css")" />
+</HeadContent>
+
+<div class="hp">
+
+  <header class="hp-nav">
+    <a class="hp-studio" href="hardpower" aria-label="Volty Games">
+      <img src="images/hardpower/logo-voltygames.webp" alt="Volty Games" height="28" />
+    </a>
+    <nav aria-label="Sections">
+      <a href="hardpower#features">Features</a>
+      <a href="hardpower#media">Media</a>
+      <a href="hardpower#factions">Factions</a>
+      <a href="hardpower#roadmap">Roadmap</a>
+    </nav>
+    <a class="hp-btn hp-btn-small" href="hardpower#follow">
+      <i class="fab fa-steam" aria-hidden="true"></i> Wishlist soon
+    </a>
+  </header>
+
+  <section class="hp-hero" style="--hero: url('/@AssetVersion.Url("images/hardpower/hero.webp")')">
+    <div class="hp-hero-inner">
+      <p class="hp-kicker">Modern warfare RTS &middot; PC &middot; In development</p>
+      <h1>
+        <img class="hp-logo" src="images/hardpower/logo-hardpower.webp" alt="Hard Power" width="560" />
+      </h1>
+      <p class="hp-tagline">@HardPowerData.Tagline</p>
+      <p class="hp-pitch">@HardPowerData.Pitch</p>
+      <div class="hp-cta">
+        <a class="hp-btn" href="hardpower#media"><i class="fas fa-play" aria-hidden="true"></i> Watch the teaser</a>
+        <a class="hp-btn hp-btn-ghost" href="hardpower#follow">Follow development</a>
+      </div>
+      <ul class="hp-facts" aria-label="At a glance">
+        <li><strong>1v1 to 4v4</strong> ranked, unranked and FFA</li>
+        <li><strong>Ranked</strong> on dedicated servers</li>
+        <li><strong>6 nations</strong> at 1.0</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="features" class="hp-section">
+    <div class="hp-wrap">
+      <p class="hp-eyebrow">Generals meets Company of Heroes</p>
+      <h2>Base building with a front line</h2>
+      <p class="hp-lead">
+        Build a full base and call down support powers, then win the map one point at a time.
+        Every fight shows on the front line, and every lost fight shows why.
+      </p>
+      <div class="hp-features">
+        @foreach (var f in HardPowerData.Features)
+        {
+          <article class="hp-feature">
+            <i class="@f.Icon" aria-hidden="true"></i>
+            <h3>@f.Title</h3>
+            <p>@f.Text</p>
+          </article>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section id="media" class="hp-section hp-section-dark">
+    <div class="hp-wrap">
+      <p class="hp-eyebrow">Work-in-progress footage</p>
+      <h2>See it in action</h2>
+      <div class="hp-videos">
+        @foreach (var v in HardPowerData.Videos)
+        {
+          <figure class="hp-video">
+            <video controls preload="none" playsinline poster="@v.Poster">
+              <source src="@v.Video" type="video/mp4" />
+            </video>
+            <figcaption>
+              <strong>@v.Title</strong>
+              <span>Music: @v.MusicCredit</span>
+            </figcaption>
+          </figure>
+        }
+      </div>
+
+      <div class="hp-gallery">
+        @for (var i = 0; i < HardPowerData.Shots.Length; i++)
+        {
+          var shot = HardPowerData.Shots[i];
+          var id = $"hp-shot-{i}";
+          <button type="button" class="hp-thumb" popovertarget="@id" aria-label="Enlarge: @shot.Caption">
+            <img src="@shot.Image" alt="@shot.Caption" loading="lazy" />
+          </button>
+          <div id="@id" popover class="hp-lightbox">
+            <img src="@shot.Image" alt="@shot.Caption" loading="lazy" />
+            <p>@shot.Caption</p>
+            <button type="button" class="hp-close" popovertarget="@id" popovertargetaction="hide" aria-label="Close">
+              <i class="fas fa-xmark" aria-hidden="true"></i>
+            </button>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section id="factions" class="hp-section">
+    <div class="hp-wrap">
+      <p class="hp-eyebrow">Asymmetric but fair</p>
+      <h2>Six nations, six ways to fight</h2>
+      <p class="hp-lead">
+        Each faction has a signature mechanic, not reskinned stats, and every mechanic has a counter.
+        Factions are militaries, never peoples: no side is the villain.
+      </p>
+      <div class="hp-factions">
+        @foreach (var f in HardPowerData.Factions)
+        {
+          <article class="hp-faction @(f.Image is null ? "is-locked" : "")">
+            @if (f.Image is not null)
+            {
+              <img src="@f.Image" alt="@f.Name forces in Hard Power" loading="lazy" />
+            }
+            <div class="hp-faction-body">
+              <h3>@f.Name</h3>
+              <p class="hp-faction-tag">@f.Tagline</p>
+              <p class="hp-faction-sig"><span>Signature</span> @f.Signature</p>
+              <ul>
+                @foreach (var t in f.Traits)
+                {
+                  <li>@t</li>
+                }
+              </ul>
+            </div>
+          </article>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section id="roadmap" class="hp-section hp-section-dark">
+    <div class="hp-wrap">
+      <p class="hp-eyebrow">Built in the open</p>
+      <h2>Road to Early Access</h2>
+      <ol class="hp-roadmap">
+        @foreach (var m in HardPowerData.Roadmap)
+        {
+          <li class="is-@m.State">
+            <span class="hp-dot" aria-hidden="true"></span>
+            <h3>@m.Name</h3>
+            <p>@m.Goal</p>
+            <span class="hp-state">@(m.State switch { "done" => "Done", "now" => "In progress", _ => "Next" })</span>
+          </li>
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section id="follow" class="hp-section hp-follow">
+    <div class="hp-wrap">
+      <h2>Follow the build</h2>
+      <p class="hp-lead">The Steam page, devlogs and community open soon.</p>
+      <div class="hp-links">
+        @foreach (var l in HardPowerData.Links)
+        {
+          if (l.Url is null)
+          {
+            <span class="hp-link is-soon"><i class="@l.Icon" aria-hidden="true"></i> @l.Label <em>Soon</em></span>
+          }
+          else
+          {
+            <a class="hp-link" href="@l.Url" target="_blank" rel="noopener"><i class="@l.Icon" aria-hidden="true"></i> @l.Label</a>
+          }
+        }
+      </div>
+    </div>
+  </section>
+
+  <footer class="hp-footer">
+    <img src="images/hardpower/logo-voltygames.webp" alt="Volty Games" height="22" />
+    <p>
+      &copy; 2026 Volty Games. All footage is from the game in development and may change.
+    </p>
+    <a href="/">Made by Sukhrob Ilyosbekov</a>
+  </footer>
+
+</div>
