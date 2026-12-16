@@ -10,7 +10,7 @@ public sealed class FreeKassaController(
     IFreeKassaService freeKassa,
     ILogger<FreeKassaController> logger) : ControllerBase
 {
-    /// <summary>Answering "YES" marks the order paid. The HTTP method is set in the FreeKassa dashboard.</summary>
+    /// <summary>FreeKassa resends until it gets "YES". The HTTP method is set in its dashboard.</summary>
     [HttpGet("notify")]
     [HttpPost("notify")]
     public async Task<IActionResult> Notify()
@@ -34,9 +34,9 @@ public sealed class FreeKassaController(
         {
             logger.LogInformation("FreeKassa notify: generic link paid (order {Order})", orderId);
         }
-        else
+        else if (!await freeKassa.RelayToMeatAsync(orderId, amount, externalId))
         {
-            await freeKassa.RelayToMeatAsync(orderId, amount, externalId);
+            return Content("NO");
         }
 
         return Content("YES");
