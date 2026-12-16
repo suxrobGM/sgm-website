@@ -30,8 +30,9 @@ Non-secret config stays in `appsettings.json`. Secrets override it via ASP.NET C
 ## One-time host setup
 
 1. Install docker + docker compose.
+2. Install the nginx site from [`deploy/sgm-main.conf`](../deploy/sgm-main.conf), following the steps at its top.
 
-Existing nginx config keeps working unchanged.
+The workflow doesn't deploy the nginx config, so apply later changes to it on the VPS by hand.
 
 ## Adding another service
 
