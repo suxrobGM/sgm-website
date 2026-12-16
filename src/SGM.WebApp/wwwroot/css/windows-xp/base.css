@@ -41,16 +41,16 @@ img {
 
 ::-webkit-scrollbar-track {
   background: #f1efe2;
-  border: 1px solid #d4d0c8;
+  border: 1px solid var(--xp-gray-dark);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(90deg, #ece9d8, #d4d0c8);
-  border: 1px solid #aca899;
+  background: linear-gradient(90deg, var(--xp-gray), var(--xp-gray-dark));
+  border: 1px solid var(--xp-btn-shadow);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(90deg, #d4d0c8, #bcb8ae);
+  background: linear-gradient(90deg, var(--xp-gray-dark), #bcb8ae);
 }
 
 ::-webkit-scrollbar-button {
@@ -62,5 +62,5 @@ img {
 
 ::selection {
   background: var(--xp-selection);
-  color: white;
+  color: var(--xp-white);
 }

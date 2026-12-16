@@ -30,12 +30,12 @@
 }
 
 .xp-desktop-icon:hover {
-  background: rgba(49, 106, 197, 0.3);
+  background: color-mix(in srgb, var(--xp-selection) 30%, transparent);
   border: 1px dotted rgba(255, 255, 255, 0.5);
 }
 
 .xp-desktop-icon:focus {
-  background: rgba(49, 106, 197, 0.5);
+  background: color-mix(in srgb, var(--xp-selection) 50%, transparent);
   border: 1px dotted rgba(255, 255, 255, 0.7);
 }
 
@@ -50,12 +50,12 @@
 
 .xp-icon-graphic {
   font-size: 40px;
-  color: #ffffff;
+  color: var(--xp-white);
   margin-bottom: 4px;
   filter: drop-shadow(1px 1px 2px rgba(0, 0, 0, 0.5));
 }
 
-.xp-icon-gold { color: #f0c040; }
+.xp-icon-gold { color: var(--xp-folder); }
 .xp-icon-sky { color: #a0d0f0; }
 .xp-icon-blue { color: var(--xp-selection); }
 .xp-icon-red { color: #e74c3c; }
@@ -63,7 +63,7 @@
 
 .xp-icon-label {
   font-size: 11px;
-  color: #ffffff;
+  color: var(--xp-white);
   text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
   word-wrap: break-word;
   max-width: 75px;

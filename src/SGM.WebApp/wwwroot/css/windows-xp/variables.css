@@ -1,13 +1,29 @@
 :root {
+  /* Surfaces */
+  --xp-white: #ffffff;
+  --xp-gray: #ece9d8;
+  --xp-gray-dark: #d4d0c8;
+  --xp-hover: #f0ede4;
+  --xp-selection: #316ac5;
   --xp-title-blue-dark: #0a246a;
   --xp-title-blue-light: #3a6ea5;
   --xp-start-green: #3c8a3f;
-  --xp-gray: #ece9d8;
-  --xp-white: #ffffff;
-  --xp-btn-face: #ece9d8;
+  --xp-folder: #f0c040;
+
+  /* Text */
+  --xp-text: #000000;
+  --xp-text-soft: #333333;
+  --xp-text-muted: #666666;
+  --xp-link: #0000ff;
+
+  /* Status */
+  --xp-error: #cc0000;
+  --xp-online: #4caf50;
+
+  /* 3D edges. The bevels are border-color values (top right bottom left). */
   --xp-btn-highlight: #ffffff;
   --xp-btn-shadow: #aca899;
-  --xp-text: #000000;
-  --xp-link: #0000ff;
-  --xp-selection: #316ac5;
+  --xp-edge-dark: #808080;
+  --xp-bevel-raised: var(--xp-btn-highlight) var(--xp-edge-dark) var(--xp-edge-dark) var(--xp-btn-highlight);
+  --xp-bevel-sunken: var(--xp-edge-dark) var(--xp-btn-highlight) var(--xp-btn-highlight) var(--xp-edge-dark);
 }

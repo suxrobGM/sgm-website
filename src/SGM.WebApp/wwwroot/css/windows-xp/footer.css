@@ -27,24 +27,24 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: var(--xp-btn-face);
+  background: var(--xp-gray);
   border: 2px solid;
-  border-color: var(--xp-btn-highlight) #808080 #808080 var(--xp-btn-highlight);
+  border-color: var(--xp-bevel-raised);
   color: var(--xp-title-blue-light);
   font-size: 16px;
   text-decoration: none;
 }
 
 .xp-social-links a:hover {
-  background: #f0ede4;
+  background: var(--xp-hover);
   color: var(--xp-title-blue-dark);
 }
 
 .xp-social-links a:active {
-  border-color: #808080 var(--xp-btn-highlight) var(--xp-btn-highlight) #808080;
+  border-color: var(--xp-bevel-sunken);
 }
 
 .xp-footer-copyright {
   font-size: 11px;
-  color: #666;
+  color: var(--xp-text-muted);
 }

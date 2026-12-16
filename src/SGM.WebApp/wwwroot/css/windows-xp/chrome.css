@@ -15,8 +15,8 @@
 
 .xp-titlebar {
   background: linear-gradient(180deg,
-      #0a246a 0%, #3a6ea5 8%, #4a86c8 18%,
-      #a6caf0 24%, #3a6ea5 32%, #0a246a 100%);
+      var(--xp-title-blue-dark) 0%, var(--xp-title-blue-light) 8%, #4a86c8 18%,
+      #a6caf0 24%, var(--xp-title-blue-light) 32%, var(--xp-title-blue-dark) 100%);
   padding: 4px 8px;
   display: flex;
   justify-content: space-between;
@@ -34,13 +34,13 @@
 }
 
 .xp-titlebar-icon {
-  color: white;
+  color: var(--xp-white);
   font-size: 14px;
   flex-shrink: 0;
 }
 
 .xp-titlebar-text {
-  color: white;
+  color: var(--xp-white);
   font-weight: bold;
   font-size: 13px;
   text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.5);
@@ -66,7 +66,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: white;
+  color: var(--xp-white);
   cursor: default;
   line-height: 1;
   font-family: 'Segoe UI', Tahoma, sans-serif;
@@ -82,7 +82,7 @@
 
 .xp-btn-minimize,
 .xp-btn-maximize {
-  background: linear-gradient(180deg, #6eb0f0, #3a6ea5);
+  background: linear-gradient(180deg, #6eb0f0, var(--xp-title-blue-light));
 }
 
 .xp-btn-minimize:hover,
@@ -93,7 +93,7 @@
 .xp-window-body {
   padding: 16px;
   background: var(--xp-white);
-  border-top: 1px solid #0a246a;
+  border-top: 1px solid var(--xp-title-blue-dark);
 }
 
 .xp-window-body.xp-window-body-flush {
@@ -118,7 +118,7 @@
 
 .xp-menu-item:hover {
   background: var(--xp-selection);
-  color: white;
+  color: var(--xp-white);
   border-color: #1a4a8a;
 }
 
@@ -139,9 +139,9 @@
 
 .xp-addressbar-input {
   flex: 1;
-  background: white;
+  background: var(--xp-white);
   border: 1px solid;
-  border-color: #808080 #ffffff #ffffff #808080;
+  border-color: var(--xp-bevel-sunken);
   padding: 2px 4px;
   font-size: 12px;
   color: var(--xp-text);
@@ -261,7 +261,7 @@
 
 .xp-welcome-banner {
   background: linear-gradient(180deg, #4080d0, #2060b0);
-  color: white;
+  color: var(--xp-white);
   padding: 12px 20px;
   display: flex;
   align-items: center;
@@ -289,7 +289,7 @@
   border-top: 1px solid var(--xp-btn-shadow);
   padding: 2px 8px;
   font-size: 11px;
-  color: #666;
+  color: var(--xp-text-muted);
   display: flex;
   justify-content: space-between;
 }
@@ -303,16 +303,16 @@
 .xp-progress-bar {
   width: 120px;
   height: 16px;
-  background: white;
+  background: var(--xp-white);
   border: 1px solid;
-  border-color: #808080 #ffffff #ffffff #808080;
+  border-color: var(--xp-bevel-sunken);
   padding: 2px;
   flex-shrink: 0;
 }
 
 .xp-progress-fill {
   height: 100%;
-  background: linear-gradient(180deg, #3a6ea5, #2a5a8f);
+  background: linear-gradient(180deg, var(--xp-title-blue-light), #2a5a8f);
   border-radius: 1px;
   position: relative;
   overflow: hidden;

@@ -34,7 +34,7 @@
   display: flex;
   padding: 3px 0;
   font-size: 12px;
-  border-bottom: 1px dotted #d4d0c8;
+  border-bottom: 1px dotted var(--xp-gray-dark);
 }
 
 .xp-system-info-label {
@@ -71,20 +71,20 @@
 
 .xp-stat-label {
   font-size: 11px;
-  color: #666;
+  color: var(--xp-text-muted);
   margin-top: 2px;
 }
 
 .xp-program-list {
   border: 1px solid var(--xp-btn-shadow);
-  background: white;
+  background: var(--xp-white);
 }
 
 .xp-program-item {
   display: flex;
   align-items: center;
   padding: 8px 12px;
-  border-bottom: 1px solid #f0ede4;
+  border-bottom: 1px solid var(--xp-hover);
   gap: 12px;
   cursor: default;
 }
@@ -95,13 +95,13 @@
 
 .xp-program-item:hover {
   background: var(--xp-selection);
-  color: white;
+  color: var(--xp-white);
 }
 
 .xp-program-item:hover .xp-program-name,
 .xp-program-item:hover .xp-program-icon,
 .xp-program-item:hover .xp-tags li {
-  color: white;
+  color: var(--xp-white);
 }
 
 .xp-program-icon {
@@ -155,7 +155,7 @@
 }
 
 .xp-project-detail .xp-tags li {
-  background: white;
+  background: var(--xp-white);
 }
 
 .xp-program-item:hover .xp-tags li {
@@ -171,14 +171,14 @@
 }
 
 .xp-explorer-sidebar {
-  background: white;
+  background: var(--xp-white);
   border-right: 1px solid var(--xp-btn-shadow);
   padding: 8px;
   overflow-y: auto;
 }
 
 .xp-explorer-main {
-  background: white;
+  background: var(--xp-white);
   padding: 12px;
   overflow-y: auto;
 }
@@ -212,15 +212,15 @@
 
 .xp-tree-item.selected {
   background: var(--xp-selection);
-  color: white;
+  color: var(--xp-white);
   border: 1px dotted #8ab5e0;
 }
 
 .xp-tree-toggle {
   width: 9px;
   height: 9px;
-  border: 1px solid #808080;
-  background: white;
+  border: 1px solid var(--xp-edge-dark);
+  background: var(--xp-white);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -231,7 +231,7 @@
 }
 
 .xp-tree-icon {
-  color: #f0c040;
+  color: var(--xp-folder);
   font-size: 14px;
   flex-shrink: 0;
 }
@@ -277,7 +277,7 @@
 
 .xp-job-date {
   font-size: 11px;
-  color: white;
+  color: var(--xp-white);
   background: var(--xp-title-blue-light);
   padding: 2px 8px;
   border-radius: 2px;
@@ -287,7 +287,7 @@
 .xp-job-description {
   font-size: 12px;
   line-height: 1.6;
-  color: #333;
+  color: var(--xp-text-soft);
   margin-top: 8px;
   padding: 8px;
   background: var(--xp-gray);
@@ -299,7 +299,7 @@
   grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
   gap: 16px;
   padding: 20px;
-  background: white;
+  background: var(--xp-white);
 }
 
 .xp-folder-item {
@@ -315,19 +315,19 @@
 }
 
 .xp-folder-item:hover {
-  background: rgba(49, 106, 197, 0.15);
-  border-color: rgba(49, 106, 197, 0.3);
+  background: color-mix(in srgb, var(--xp-selection) 15%, transparent);
+  border-color: color-mix(in srgb, var(--xp-selection) 30%, transparent);
 }
 
 .xp-folder-item:hover .xp-folder-label {
   background: var(--xp-selection);
-  color: white;
+  color: var(--xp-white);
 }
 
 .xp-folder-icon {
   font-size: 48px;
   margin-bottom: 6px;
-  color: #f0c040;
+  color: var(--xp-folder);
   filter: drop-shadow(1px 1px 2px rgba(0, 0, 0, 0.2));
 }
 
@@ -367,7 +367,7 @@
   min-width: 200px;
   height: 120px;
   object-fit: cover;
-  border: 2px solid #aca899;
+  border: 2px solid var(--xp-btn-shadow);
   border-radius: 2px;
   box-shadow: inset 0 0 0 1px rgba(0,0,0,0.1);
   flex-shrink: 0;
@@ -389,7 +389,7 @@
   font-size: 12px;
   line-height: 1.5;
   margin-bottom: 6px;
-  color: #333;
+  color: var(--xp-text-soft);
 }
 
 .xp-research-list {
@@ -430,7 +430,7 @@
 .xp-research-desc {
   font-size: 12px;
   line-height: 1.6;
-  color: #333;
+  color: var(--xp-text-soft);
   margin-bottom: 6px;
 }
 
@@ -474,13 +474,13 @@
 
 .xp-education-school {
   font-size: 12px;
-  color: #333;
+  color: var(--xp-text-soft);
   margin-bottom: 2px;
 }
 
 .xp-education-date {
   font-size: 11px;
-  color: #666;
+  color: var(--xp-text-muted);
   margin-bottom: 4px;
 }
 
@@ -498,8 +498,8 @@
   display: flex;
   align-items: center;
   gap: 4px;
-  background: #ece9d8;
-  border: 1px solid #aca899;
+  background: var(--xp-gray);
+  border: 1px solid var(--xp-btn-shadow);
   padding: 3px 8px;
   box-shadow: 1px 1px 3px rgba(0,0,0,0.2);
 }
@@ -512,7 +512,7 @@
 
 .theme-switcher-link {
   font-size: 0.7rem;
-  color: #316ac5;
+  color: var(--xp-selection);
   text-decoration: none;
   padding: 2px 6px;
   border: 1px solid transparent;
@@ -522,7 +522,7 @@
 .theme-switcher-link:hover,
 .theme-switcher-link.active {
   background: #c1d2ee;
-  border-color: #316ac5;
+  border-color: var(--xp-selection);
 }
 
 .theme-switcher-link.active {
@@ -560,7 +560,7 @@
   align-items: center;
   gap: 6px;
   background: #e8f5e9;
-  border: 1px solid #4caf50;
+  border: 1px solid var(--xp-online);
   color: #2e7d32;
   padding: 4px 12px;
   border-radius: 3px;
@@ -572,7 +572,7 @@
 .xp-status-dot {
   width: 8px;
   height: 8px;
-  background: #4caf50;
+  background: var(--xp-online);
   border-radius: 50%;
   animation: xpPulse 2s ease-in-out infinite;
 }
@@ -597,7 +597,7 @@
 
 .xp-service-item {
   font-size: 0.85rem;
-  color: #333;
+  color: var(--xp-text-soft);
   background: #f0f0f0;
   padding: 4px 10px;
   border: 1px solid #ccc;
@@ -620,8 +620,8 @@
 }
 
 .xp-hire-buttons .xp-btn-primary {
-  background: linear-gradient(to bottom, #4a90d9, #316ac5);
-  color: white;
+  background: linear-gradient(to bottom, #4a90d9, var(--xp-selection));
+  color: var(--xp-white);
   border: 1px solid #245dab;
 }
 
@@ -630,9 +630,9 @@
 }
 
 .xp-hire-buttons .xp-btn-default {
-  background: linear-gradient(to bottom, #fff, #e8e8e8);
-  color: #333;
-  border: 1px solid #aca899;
+  background: linear-gradient(to bottom, var(--xp-white), #e8e8e8);
+  color: var(--xp-text-soft);
+  border: 1px solid var(--xp-btn-shadow);
 }
 
 .xp-hire-buttons .xp-btn-default:hover {

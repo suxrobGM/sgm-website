@@ -16,7 +16,7 @@
 .xp-start-btn {
   background: linear-gradient(180deg,
       #408d40 0%,
-      #3c8a3f 2%,
+      var(--xp-start-green) 2%,
       #2d8e32 8%,
       #2a7d2e 20%,
       #237a26 40%,
@@ -25,8 +25,8 @@
       #2d8e32 65%,
       #3c9a3f 80%,
       #4aad4e 95%,
-      #3c8a3f 100%);
-  color: white;
+      var(--xp-start-green) 100%);
+  color: var(--xp-white);
   font-family: 'Trebuchet MS', 'Franklin Gothic Medium', Tahoma, sans-serif;
   font-weight: bold;
   font-size: 15px;
@@ -123,7 +123,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: white;
+  color: var(--xp-white);
   font-size: 14px;
   border-radius: 2px;
   text-decoration: none;
@@ -145,7 +145,7 @@
 
 .xp-task-btn {
   background: linear-gradient(180deg, #3e7ad1, #2a5ba3);
-  color: white;
+  color: var(--xp-white);
   font-size: 11px;
   padding: 2px 12px;
   border: 1px solid rgba(255, 255, 255, 0.2);
@@ -169,7 +169,7 @@
 /* Taskbar links stay white; the global a:hover would turn them link blue. */
 .xp-start-btn:hover,
 .xp-task-btn:hover {
-  color: white;
+  color: var(--xp-white);
 }
 
 .xp-task-btn i {
@@ -197,11 +197,11 @@
 }
 
 .xp-system-tray a:hover {
-  color: white;
+  color: var(--xp-white);
 }
 
 .xp-clock {
-  color: white;
+  color: var(--xp-white);
   font-size: 11px;
   white-space: nowrap;
   padding-left: 8px;
