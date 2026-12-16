@@ -1,52 +1,50 @@
-/* Strip that scrolls sideways */
 .hp-units {
-  display: flex;
-  gap: 14px;
-  padding: 4px 0 22px;
-  overflow-x: auto;
-  scroll-snap-type: x proximity;
-  scrollbar-color: var(--hp-line) transparent;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0 48px;
 }
 
 .hp-unit {
-  flex: 0 0 200px;
-  margin: 0;
-  scroll-snap-align: start;
-  background: var(--hp-surface);
-  border: 1px solid var(--hp-line-soft);
-  border-bottom: 2px solid var(--hp-line);
-  transition: border-color 0.18s, translate 0.18s;
-}
-
-.hp-unit:hover {
-  border-color: var(--hp-line);
-  border-bottom-color: var(--hp-text);
-  translate: 0 -4px;
+  display: grid;
+  grid-template-columns: 112px 1fr;
+  gap: 20px;
+  padding: 20px 0;
+  border-top: 1px solid var(--hp-line-soft);
 }
 
 .hp-unit img {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 1;
+  width: 112px;
+  height: 112px;
 }
 
-.hp-unit figcaption {
-  padding: 12px 14px 14px;
-}
-
-.hp-unit strong {
-  display: block;
-  font-size: 15px;
-  letter-spacing: 0.06em;
+.hp-unit h3 {
+  font-size: 18px;
 }
 
 .hp-unit span {
-  font-size: 13px;
+  font-size: 14px;
   color: var(--hp-muted);
+}
+
+.hp-unit p {
+  margin: 8px 0 0;
+  font-size: 15px;
+}
+
+@media (max-width: 960px) {
+  .hp-units {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (max-width: 680px) {
   .hp-unit {
-    flex-basis: 160px;
+    grid-template-columns: 80px 1fr;
+    gap: 16px;
+  }
+
+  .hp-unit img {
+    width: 80px;
+    height: 80px;
   }
 }

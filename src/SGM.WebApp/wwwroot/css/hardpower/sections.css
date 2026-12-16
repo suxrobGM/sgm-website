@@ -7,19 +7,6 @@
   border-block: 1px solid var(--hp-line-soft);
 }
 
-.hp-eyebrow {
-  margin: 0 0 12px;
-}
-
-.hp-eyebrow::before {
-  content: "";
-  display: block;
-  width: 40px;
-  height: 2px;
-  margin-bottom: 16px;
-  background: var(--hp-text);
-}
-
 .hp h2 {
   font-size: clamp(30px, 4vw, 46px);
   color: var(--hp-bright);

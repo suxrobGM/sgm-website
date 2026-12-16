@@ -1,43 +1,30 @@
+/* The two playable factions in full, the later ones as a short row */
 .hp-factions {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 16px;
+  gap: 48px 32px;
 }
 
 .hp-faction {
-  display: flex;
-  flex-direction: column;
-  padding: 1px;
+  grid-column: span 2;
 }
 
 .hp-faction > img {
   width: 100%;
   aspect-ratio: 16 / 9;
   object-fit: cover;
-  clip-path: polygon(var(--hp-cut) 0, 100% 0, 100% 100%, 0 100%, 0 var(--hp-cut));
+  margin-bottom: 20px;
 }
 
-.hp-faction:nth-child(-n + 2) {
-  grid-column: span 2;
-}
-
-.hp-faction:hover::before {
-  background: var(--hp-text);
-}
-
-.hp-faction.is-locked {
-  opacity: 0.72;
-}
-
-.hp-faction-body {
-  padding: 22px 24px 24px;
-}
-
-.hp-faction h3 {
+.hp-factions h3 {
   display: flex;
   align-items: center;
   gap: 12px;
-  font-size: 21px;
+  font-size: 24px;
+}
+
+.hp-factions p {
+  margin: 12px 0 0;
 }
 
 .hp-flag {
@@ -46,42 +33,35 @@
   border: 1px solid var(--hp-line);
 }
 
-.hp-faction-tag {
-  margin: 8px 0 14px;
+.hp-faction dl {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  gap: 12px 16px;
+  margin: 20px 0 0;
+}
+
+.hp-faction dt {
+  font-weight: 600;
+  color: var(--hp-bright);
+}
+
+.hp-faction dd {
+  margin: 0;
   color: var(--hp-muted);
 }
 
-.hp-faction-sig {
-  margin: 0 0 12px;
-  font-weight: 500;
+.hp-faction-later {
+  padding-top: 20px;
+  border-top: 1px solid var(--hp-line);
 }
 
-.hp-faction-sig span {
-  display: block;
-  font-size: 12px;
+.hp-faction-later h3 {
+  font-size: 17px;
 }
 
-.hp-faction ul {
-  margin: 0;
-  padding: 0;
-  list-style: none;
+.hp-faction-later p {
   font-size: 15px;
   color: var(--hp-muted);
-}
-
-.hp-faction li {
-  position: relative;
-  padding-left: 18px;
-}
-
-.hp-faction li::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0.72em;
-  width: 8px;
-  height: 1px;
-  background: var(--hp-text);
 }
 
 @media (max-width: 960px) {
@@ -95,7 +75,7 @@
     grid-template-columns: 1fr;
   }
 
-  .hp-faction:nth-child(-n + 2) {
+  .hp-faction {
     grid-column: auto;
   }
 }

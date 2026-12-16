@@ -1,0 +1,20 @@
+<HpSection Id="systems" Dark Title="Things that work differently here">
+  <div class="hp-systems">
+    @foreach (var system in HardPowerData.Systems)
+    {
+      <article class="hp-system">
+        <figure>
+          <img src="@system.Image" alt="@system.Caption" loading="lazy" />
+          <figcaption>@system.Caption</figcaption>
+        </figure>
+        <div>
+          <h3>@system.Title</h3>
+          @foreach (var paragraph in system.Text)
+          {
+            <p>@paragraph</p>
+          }
+        </div>
+      </article>
+    }
+  </div>
+</HpSection>

@@ -1,0 +1,19 @@
+<HpSection Id="match" Title="How a 1v1 goes"
+           Lead="Times are what I'm tuning toward, not a promise.">
+  <ol class="hp-match">
+    @foreach (var step in HardPowerData.Match)
+    {
+      <li>
+        <span class="hp-match-time hp-display">@step.Time</span>
+        <div>
+          <h3>@step.Title</h3>
+          <p>@step.Text</p>
+        </div>
+      </li>
+    }
+  </ol>
+  <figure class="hp-match-shot">
+    <img src="images/hardpower/base-building.webp" alt="A US base from the match camera" loading="lazy" />
+    <figcaption>A US base a few minutes in, from the camera you play with</figcaption>
+  </figure>
+</HpSection>

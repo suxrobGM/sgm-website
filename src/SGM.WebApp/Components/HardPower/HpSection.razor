@@ -1,9 +1,5 @@
 <section id="@Id" class="hp-section @(Dark ? "hp-section-dark" : null) @Class">
   <div class="hp-wrap">
-    @if (Eyebrow is not null)
-    {
-      <p class="hp-eyebrow hp-label">@Eyebrow</p>
-    }
     <h2>@Title</h2>
     @if (Lead is not null)
     {
@@ -20,10 +16,6 @@
 
   [Parameter, EditorRequired]
   public required string Title { get; set; }
-
-  /// <summary>Small line above the title.</summary>
-  [Parameter]
-  public string? Eyebrow { get; set; }
 
   [Parameter]
   public string? Lead { get; set; }
