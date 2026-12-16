@@ -23,16 +23,21 @@ src/SGM.WebApp/
   Data/                       site content as C# records (edit copy here, not in markup)
     PortfolioData.cs          jobs, skills, research highlights, projects, education, about, contacts
     ResearchData.cs           papers with summaries and BibTeX for /research
+    HardPowerData.cs          copy for the Hard Power game page
+    SiteLinks.cs              profile URLs and resume file names
   Components/
-    Pages/                    HomeViceCity (/), HomeWindowsXP (/xp), Research, NotFound, Error, Payment/*
+    Pages/                    HomeViceCity (/), HomeWindowsXP (/xp), Research, HardPower, NotFound, Error, Payment/*
     ViceCity/                 Vice City sections, HUD, pause menu; ViceCityStations.cs lists the sections
-    WindowsXP/XpWindow.razor  XP window chrome
-    Shared/                   ContactForm, ThemeSwitcher, GameOver, ProjectCard, TagList
+    WindowsXP/                one component per window, desktop, taskbar; XpSections.cs lists the windows
+    HardPower/                Hp* sections of the game page
+    Research/                 ProjectCard
+    Shared/                   PageHead, ThemeStyles, ExternalLink, ResumeLink, TagList, ContactForm,
+                              ThemeSwitcher, GameOver
   Services/                   email (Resend), reCAPTCHA Enterprise, FreeKassa, StaticAssetVersion
   Controllers/                FreeKassa webhook (api/freekassa/notify)
   wwwroot/
-    css/vice-city/, css/windows-xp/   per-theme stylesheets, pulled in by vice-city.css / windows-xp.css
-    js/site.js                classic script: cassette music, XP clock/sound, contact form submit
+    css/vice-city/, css/windows-xp/, css/hardpower/   one stylesheet per component, with its media queries
+    js/site.js                classic script: cassette music, XP clock/sound, reCAPTCHA and contact form submit
     js/vice-city.js           ES module: HUD, radar, station banner, pause menu, reveals
     images/vc/                Vice City art (WebP), named by each item's Slug
 resume/                       LaTeX resumes and build script
@@ -50,25 +55,37 @@ fetch it: `git submodule update --init --checkout phd-applications`. Commit insi
   Each section is a radio "station" in `ViceCityStations.cs`, which drives the pause menu (Esc),
   the radar blips and the station banner. Radar blip positions (`60 + i * 100`) must stay in sync
   between `Hud.razor` and `vice-city.js`.
-- **`/xp` Windows XP.** One page built from `XpWindow` blocks; `initXpPage()` in `site.js` starts
-  the taskbar clock and the startup sound.
+- **`/xp` Windows XP.** `HomeWindowsXP.razor` composes the windows in `Components/WindowsXP/`.
+  `XpSections.cs` drives the desktop icons, quick launch, taskbar and title bar icons; `initXpPage()`
+  in `site.js` starts the taskbar clock and the startup sound.
 - **`/research`.** Plain academic page for PhD applications, fed by `ResearchData`.
+- **`/hardpower`.** Marketing page for the Hard Power game (Volty Games), built from `HpSection` blocks.
 - **404 and errors.** Unknown URLs re-execute to `/not-found` ("Wasted"); exceptions go to
   `/Error` ("Busted"). Both use `Shared/GameOver.razor`.
 - **Payments.** `/pay/freekassa`, `/pay/status` and the passphrase-locked `/pay/new` link
   generator proxy FreeKassa checkouts for meat.gg; the webhook relays confirmations back.
 
-To add a theme, add a page that inherits `HomePageBase`, reads `PortfolioData`, and a link in `ThemeSwitcher`.
+To add a theme, add a page that reads `PortfolioData`, with `PageHead` for its metadata and `ThemeStyles`
+for its stylesheets, and a link in `ThemeSwitcher`.
 
 ## Things that are easy to get wrong
 
+- **In-page links** need the page path (`xp#about`, `hardpower#media`) everywhere but the home page:
+  `<base href="/">` sends a bare `#about` to `/#about`.
+- **One `HeadContent` per page.** Blazor renders only one and silently drops the rest. `PageHead` and
+  `GameOver` each have one, so pages using them pass extra tags as `PageHead` child content.
+- **Stylesheet order** is the cascade order: the `Styles` list in each page. Add new files there.
 - **Contact form** is a static form with an enhanced POST. `site.js` catches the submit in the
   capture phase, fetches a reCAPTCHA token into the hidden field, then resubmits. The server
   verifies the token and HTML-encodes the message. Don't give it an interactive render mode.
-- **reCAPTCHA badge** is hidden in `App.razor`; `ContactForm` shows the required notice instead.
-- **Caching.** Theme stylesheets load their parts through unversioned `@import` URLs, so
-  `Setup.cs` forces revalidation of `.css`, `.js` and `.pdf`. Pages and `App.razor` version their
-  top-level assets with `StaticAssetVersion.Url()` (injected as `AssetVersion`; `Assets` would hide
+- **reCAPTCHA** is loaded by `site.js` only on pages with the contact form. Blazor's page merge (enhanced
+  form posts and navigation) deletes elements it didn't render, so the widget lives in a `data-permanent`
+  container; without it the second submit hangs. The badge is hidden in `App.razor`; `ContactForm` shows
+  the required notice instead.
+- **Comments** stay short: one line, only what the code doesn't say.
+- **Caching.** `StaticAssetVersion.Url()` adds a content hash (`?v=`), and `Setup.cs` lets browsers cache
+  those URLs for good. Unversioned `.css`, `.js` and `.pdf` are revalidated. Always version stylesheets
+  and scripts, and don't use `@import`. Inject it as `AssetVersion` (`Assets` would hide
   `ComponentBase.Assets`).
 - **Resume PDFs** are served from `wwwroot/`, so always rebuild them with the script below.
 
