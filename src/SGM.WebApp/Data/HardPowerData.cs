@@ -139,7 +139,7 @@ public static class HardPowerData
             Tagline = "Quality over quantity",
             Signature = "Target designation",
             Traits = ["The best sensors and precision weapons", "Strikes first and from range", "Air power"],
-            Image = "images/hardpower/usa-abrams.webp",
+            Image = "images/hardpower/abrams-platoon.webp",
         },
         new()
         {
@@ -148,7 +148,7 @@ public static class HardPowerData
             Tagline = "Heavy armor behind an EW umbrella",
             Signature = "EW dominance and reactive armor",
             Traits = ["Tanks that survive the unsurvivable", "Massed artillery", "Makes drones and guided weapons unreliable"],
-            Image = "images/hardpower/ru-tanks.webp",
+            Image = "images/hardpower/t90-platoon.webp",
         },
         new()
         {
@@ -205,29 +205,33 @@ public static class HardPowerData
         new()
         {
             Title = "Firepower",
-            Video = "video/hardpower-firepower.mp4",
-            Poster = "images/hardpower/poster-firepower.webp",
-            MusicCredit = "\"Industrial Cinematic\" by Kevin MacLeod (incompetech.com), CC BY 4.0",
+            Video = "video/hardpower-firepower-trailer.mp4",
+            Poster = "images/hardpower/poster-firepower-trailer.webp",
+            MusicCredit = "\"Juggernaut\" by Scott Buckley (scottbuckley.com.au), CC BY 4.0",
         },
         new()
         {
             Title = "Strategic strike",
-            Video = "video/hardpower-strike.mp4",
-            Poster = "images/hardpower/poster-strike.webp",
-            MusicCredit = "\"Shadows and Dust\" by Scott Buckley (scottbuckley.com.au), CC BY 4.0",
+            Video = "video/hardpower-strategic-strike.mp4",
+            Poster = "images/hardpower/poster-strategic-strike.webp",
+            MusicCredit = "\"Red\" by Scott Buckley (scottbuckley.com.au), CC BY 4.0",
         },
     ];
 
     public static readonly GameShot[] Shots =
     [
-        new() { Image = "images/hardpower/usa-base-wide.webp", Caption = "A US base on the steppe" },
-        new() { Image = "images/hardpower/ru-hq.webp", Caption = "Russian headquarters and armor" },
-        new() { Image = "images/hardpower/usa-infantry.webp", Caption = "US infantry moving out" },
-        new() { Image = "images/hardpower/ru-iskander.webp", Caption = "Iskander launchers in the field" },
-        new() { Image = "images/hardpower/usa-ifv.webp", Caption = "US armor at the river crossing" },
-        new() { Image = "images/hardpower/ru-krona.webp", Caption = "A Russian base under its radar mast" },
-        new() { Image = "images/hardpower/usa-base-play.webp", Caption = "Base building from the match camera" },
-        new() { Image = "images/hardpower/ru-base-wide.webp", Caption = "A Russian base at dawn" },
+        new() { Image = "images/hardpower/himars-battery.webp", Caption = "A HIMARS battery opens fire" },
+        new() { Image = "images/hardpower/abrams-dawn.webp", Caption = "Abrams tanks fire at first light" },
+        new() { Image = "images/hardpower/apaches.webp", Caption = "Apaches cross the front line after rain" },
+        new() { Image = "images/hardpower/rocket-impact.webp", Caption = "Rockets land on dug-in armor" },
+        new() { Image = "images/hardpower/road-firefight.webp", Caption = "Rifle squads hold a road" },
+        new() { Image = "images/hardpower/strike-aftermath.webp", Caption = "The aftermath of a strategic strike" },
+        new() { Image = "images/hardpower/tank-battle.webp", Caption = "A tank battle from the match camera" },
+        new() { Image = "images/hardpower/base-building.webp", Caption = "Base building from the match camera" },
+        new() { Image = "images/hardpower/us-base.webp", Caption = "A US base on the steppe" },
+        new() { Image = "images/hardpower/russian-base.webp", Caption = "A Russian base after rain" },
+        new() { Image = "images/hardpower/tank-repair-plant.webp", Caption = "T-90M tanks at their repair plant" },
+        new() { Image = "images/hardpower/burning-armor.webp", Caption = "What an air strike leaves behind" },
     ];
 
     public static readonly GameMilestone[] Roadmap =
