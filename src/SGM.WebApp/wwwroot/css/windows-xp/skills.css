@@ -58,21 +58,14 @@
       transparent 6px,
       rgba(255, 255, 255, 0.3) 6px,
       rgba(255, 255, 255, 0.3) 8px);
+  background-size: 30px 100%;
+  animation: xp-progress-animate 1s linear infinite;
 }
 
 @keyframes xp-progress-animate {
-  0% {
-    background-position: 0 0;
-  }
-
   100% {
     background-position: 30px 0;
   }
-}
-
-.xp-progress-animated .xp-progress-fill::after {
-  animation: xp-progress-animate 1s linear infinite;
-  background-size: 30px 100%;
 }
 
 .xp-program-list {

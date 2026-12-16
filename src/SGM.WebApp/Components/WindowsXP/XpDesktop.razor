@@ -7,10 +7,14 @@
   </div>
   @foreach (var icon in Icons)
   {
-    <a href="@icon.Href" target="@(icon.External ? "_blank" : null)" rel="@(icon.External ? "noopener" : null)" class="xp-desktop-icon">
-      <i class="@icon.Icon xp-icon-graphic @icon.IconClass"></i>
-      <span class="xp-icon-label">@icon.Label</span>
-    </a>
+    if (icon.External)
+    {
+      <ExternalLink Href="@icon.Href" class="xp-desktop-icon">@Face(icon)</ExternalLink>
+    }
+    else
+    {
+      <a href="@icon.Href" class="xp-desktop-icon">@Face(icon)</a>
+    }
   }
 </div>
 
@@ -29,5 +33,11 @@
   ];
 
   private static DesktopIcon FromSection(XpSection s) => new(s.Label, s.Href, s.Icon, s.IconClass, External: false);
+
+  private static RenderFragment Face(DesktopIcon icon) =>
+    @<text>
+      <i class="@icon.Icon xp-icon-graphic @icon.IconClass"></i>
+      <span class="xp-icon-label">@icon.Label</span>
+    </text>;
 
 }

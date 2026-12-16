@@ -93,7 +93,7 @@
   font-size: 12px;
 }
 
-.xp-contact-form-wrapper .status-message {
+.status-message {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -103,45 +103,45 @@
   border: 1px solid;
 }
 
-.xp-contact-form-wrapper .status-message.success {
+.status-message.success {
   background: #dff0d8;
   border-color: #3a7d3c;
   color: #2d6a2f;
 }
 
-.xp-contact-form-wrapper .status-message.error {
+.status-message.error {
   background: #f2dede;
   border-color: var(--xp-error);
   color: #a00000;
 }
 
-.xp-contact-form-wrapper .status-icon {
+.status-icon {
   font-weight: bold;
   flex-shrink: 0;
 }
 
-.xp-contact-form-wrapper .form-row {
+.form-row {
   display: flex;
   gap: 8px;
 }
 
-.xp-contact-form-wrapper .form-row .form-group {
+.form-row .form-group {
   flex: 1;
   min-width: 0;
 }
 
-.xp-contact-form-wrapper .form-group {
+.form-group {
   margin-bottom: 10px;
 }
 
-.xp-contact-form-wrapper .form-label {
+.form-label {
   display: block;
   font-size: 12px;
   color: var(--xp-text);
   margin-bottom: 3px;
 }
 
-.xp-contact-form-wrapper .form-input {
+.form-input {
   display: block;
   width: 100%;
   background: var(--xp-white);
@@ -149,28 +149,28 @@
   border-color: var(--xp-bevel-sunken);
   padding: 4px 6px;
   font-size: 12px;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-family: inherit;
   color: var(--xp-text);
   outline: none;
   border-radius: 0;
 }
 
-.xp-contact-form-wrapper .form-input:focus {
+.form-input:focus {
   border-color: var(--xp-selection) #a0c0e8 #a0c0e8 var(--xp-selection);
 }
 
-.xp-contact-form-wrapper .form-textarea {
+.form-textarea {
   resize: vertical;
   min-height: 80px;
 }
 
-.xp-contact-form-wrapper .btn {
+.btn {
   background: var(--xp-gray);
   border: 2px solid;
   border-color: var(--xp-bevel-raised);
   padding: 5px 20px;
   font-size: 12px;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-family: inherit;
   color: var(--xp-text);
   cursor: pointer;
   min-width: 90px;
@@ -182,22 +182,22 @@
   margin-top: 8px;
 }
 
-.xp-contact-form-wrapper .btn:hover {
+.btn:hover {
   background: var(--xp-hover);
 }
 
-.xp-contact-form-wrapper .btn:active {
+.btn:active {
   border-color: var(--xp-bevel-sunken);
   padding: 6px 19px 4px 21px;
 }
 
-.xp-contact-form-wrapper button[disabled] {
+.btn:disabled {
   color: #888;
   cursor: default;
   opacity: 0.7;
 }
 
-.xp-contact-form-wrapper .btn-loading {
+.btn-loading {
   display: inline-block;
   width: 12px;
   height: 12px;
@@ -209,7 +209,7 @@
 }
 
 /* The display rule above would otherwise override the hidden attribute. */
-.xp-contact-form-wrapper .btn-loading[hidden] {
+.btn-loading[hidden] {
   display: none;
 }
 
@@ -219,14 +219,14 @@
   }
 }
 
-.xp-contact-form-wrapper .validation-error {
+.validation-error {
   font-size: 11px;
   color: var(--xp-error);
   display: block;
   margin-top: 2px;
 }
 
-.xp-contact-form-wrapper .recaptcha-note {
+.recaptcha-note {
   margin-top: 8px;
   font-size: 10px;
   color: var(--xp-text-muted);

@@ -16,14 +16,8 @@
           <p>@item.Summary</p>
           <TagList Items="item.Tags" Class="chips chips-small" />
           <div class="links">
-            @if (item.RepoUrl is not null)
-            {
-              <ExternalLink Href="@item.RepoUrl"><i class="fab fa-github"></i> Repository</ExternalLink>
-            }
-            @if (item.PaperUrl is not null)
-            {
-              <ExternalLink Href="@item.PaperUrl"><i class="fas fa-file-alt"></i> arXiv Paper</ExternalLink>
-            }
+            <IconLink Href="@item.RepoUrl" Icon="fab fa-github" Label="Repository" />
+            <IconLink Href="@item.PaperUrl" Icon="fas fa-file-alt" Label="arXiv Paper" />
           </div>
         </div>
       </article>

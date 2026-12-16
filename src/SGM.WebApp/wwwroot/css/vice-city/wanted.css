@@ -89,15 +89,6 @@
   font-size: 0.95rem;
 }
 
-.pulse-dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: var(--money);
-  box-shadow: 0 0 0 0 rgba(91, 227, 127, 0.7);
-  animation: pulse 1.8s infinite;
-}
-
 .services {
   display: flex;
   flex-wrap: wrap;

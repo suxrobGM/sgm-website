@@ -74,7 +74,8 @@ public sealed record Degree
 public sealed record ContactLink
 {
     public required string Label { get; init; }
-    public required string Display { get; init; }
+    /// <summary>Address shown in the contact lists; not needed for icon-only links.</summary>
+    public string? Display { get; init; }
     public required string Url { get; init; }
     public required string Icon { get; init; }
 }
@@ -401,19 +402,24 @@ public static class PortfolioData
         },
     ];
 
+    // Declared before the lists: static fields initialize in order.
+    private static readonly ContactLink GitHub = new() { Label = "GitHub", Display = "github.com/suxrobgm", Url = SiteLinks.GitHub, Icon = "fab fa-github" };
+    private static readonly ContactLink LinkedIn = new() { Label = "LinkedIn", Display = "linkedin.com/in/suxrobgm", Url = SiteLinks.LinkedIn, Icon = "fab fa-linkedin" };
+    private static readonly ContactLink Telegram = new() { Label = "Telegram", Display = "@suxrobgm", Url = SiteLinks.Telegram, Icon = "fab fa-telegram" };
+
     public static readonly IReadOnlyList<ContactLink> Contacts =
     [
         new ContactLink { Label = "Email", Display = "silyosbekov@gmail.com", Url = "mailto:silyosbekov@gmail.com", Icon = "fas fa-envelope" },
-        new ContactLink { Label = "LinkedIn", Display = "linkedin.com/in/suxrobgm", Url = SiteLinks.LinkedIn, Icon = "fab fa-linkedin" },
-        new ContactLink { Label = "GitHub", Display = "github.com/suxrobgm", Url = SiteLinks.GitHub, Icon = "fab fa-github" },
-        new ContactLink { Label = "Telegram", Display = "@suxrobgm", Url = SiteLinks.Telegram, Icon = "fab fa-telegram" },
+        LinkedIn,
+        GitHub,
+        Telegram,
     ];
 
     public static readonly IReadOnlyList<ContactLink> Socials =
     [
-        new ContactLink { Label = "GitHub", Display = "GitHub", Url = SiteLinks.GitHub, Icon = "fab fa-github" },
-        new ContactLink { Label = "LinkedIn", Display = "LinkedIn", Url = SiteLinks.LinkedIn, Icon = "fab fa-linkedin" },
-        new ContactLink { Label = "Instagram", Display = "Instagram", Url = SiteLinks.Instagram, Icon = "fab fa-instagram" },
-        new ContactLink { Label = "Telegram", Display = "Telegram", Url = SiteLinks.Telegram, Icon = "fab fa-telegram" },
+        GitHub,
+        LinkedIn,
+        new ContactLink { Label = "Instagram", Url = SiteLinks.Instagram, Icon = "fab fa-instagram" },
+        Telegram,
     ];
 }

@@ -15,11 +15,11 @@
 
 @code {
 
-  private static (string Class, string Label) Describe(MilestoneState state) => state switch
+  private static (string? Class, string Label) Describe(MilestoneState state) => state switch
   {
     MilestoneState.Done => ("is-done", "Done"),
     MilestoneState.Now => ("is-now", "In progress"),
-    _ => ("is-next", "Next"),
+    _ => (null, "Next"),
   };
 
 }

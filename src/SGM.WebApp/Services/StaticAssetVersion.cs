@@ -19,8 +19,7 @@ public sealed class StaticAssetVersion(IWebHostEnvironment env)
         }
 
         var modified = file.LastModified.UtcDateTime;
-        var entry = _cache.GetOrAdd(relativePath, _ => (modified, Hash(file.PhysicalPath)));
-        if (entry.Modified != modified)
+        if (!_cache.TryGetValue(relativePath, out var entry) || entry.Modified != modified)
         {
             entry = (modified, Hash(file.PhysicalPath));
             _cache[relativePath] = entry;

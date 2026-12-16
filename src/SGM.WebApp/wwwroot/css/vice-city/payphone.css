@@ -78,7 +78,7 @@
   gap: 14px;
   padding: 10px 12px;
   border-radius: 10px;
-  background: #fffaf2;
+  background: var(--card-light);
   border: 2px solid var(--ink);
 }
 
@@ -118,7 +118,7 @@
 }
 
 .phonebook a:hover {
-  color: #c4126b;
+  color: var(--pink-deep);
   text-decoration: underline;
 }
 
@@ -136,14 +136,6 @@
   letter-spacing: 2px;
   text-transform: uppercase;
   color: var(--aqua);
-}
-
-.call-dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: var(--money);
-  animation: pulse 1.8s infinite;
 }
 
 @media (max-width: 900px) {

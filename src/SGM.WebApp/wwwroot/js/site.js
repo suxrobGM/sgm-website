@@ -105,7 +105,8 @@ function setFormBusy(form, busy) {
   const button = form.querySelector('button[type="submit"]');
   button.disabled = busy;
   button.querySelector(".btn-loading").hidden = !busy;
-  button.querySelector(".btn-label").textContent = busy ? "Sending..." : "Send Message";
+  button.querySelector(".btn-label").hidden = busy;
+  button.querySelector(".btn-busy-label").hidden = !busy;
 }
 
 /** Browsers block autoplay, so the startup sound waits for the first click or keypress. */

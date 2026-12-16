@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Components;
+using SGM.WebApp.Data;
 
 namespace SGM.WebApp.Components.Pages.Payment;
 
@@ -9,7 +10,7 @@ public partial class PayStatus
 
     private bool IsSuccess => string.Equals(Status, "success", StringComparison.OrdinalIgnoreCase);
 
-    private string returnUrl = "https://suxrobgm.net";
+    private string returnUrl = SiteLinks.Root;
     private string returnLabel = "Back to suxrobgm.net";
 
     // Open-redirect guard: only follow https links to our own domains.

@@ -27,14 +27,8 @@
             <div class="xp-project-detail-desc">@project.Summary</div>
             <TagList Items="project.Tags" Class="xp-tags" />
             <div class="xp-links">
-              @if (project.SiteUrl is not null)
-              {
-                <ExternalLink Href="@project.SiteUrl"><i class="fas fa-external-link-alt"></i> Live Site</ExternalLink>
-              }
-              @if (project.RepoUrl is not null)
-              {
-                <ExternalLink Href="@project.RepoUrl"><i class="fab fa-github"></i> GitHub</ExternalLink>
-              }
+              <IconLink Href="@project.SiteUrl" Icon="fas fa-external-link-alt" Label="Live Site" />
+              <IconLink Href="@project.RepoUrl" Icon="fab fa-github" Label="GitHub" />
             </div>
           </div>
         </div>

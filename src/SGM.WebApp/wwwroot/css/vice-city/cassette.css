@@ -1,13 +1,4 @@
 .cassette-player {
-  transition: transform 0.3s ease;
-}
-
-/* Spans, so it can sit inside a button */
-:where(.cassette-player) span {
-  display: block;
-}
-
-.cassette-floating {
   position: fixed;
   right: 24px;
   bottom: 24px;
@@ -15,6 +6,12 @@
   filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.6));
   transform: scale(0.65);
   transform-origin: bottom right;
+  transition: transform 0.3s ease;
+}
+
+/* Spans, so it can sit inside a button */
+:where(.cassette-player) span {
+  display: block;
 }
 
 .cassette-player:hover {
@@ -232,7 +229,7 @@
 }
 
 @media (max-width: 680px) {
-  .cassette-floating {
+  .cassette-player {
     right: 8px;
     bottom: 8px;
     transform: scale(0.5);

@@ -31,7 +31,7 @@ src/SGM.WebApp/
     WindowsXP/                one component per window, desktop, taskbar; XpSections.cs lists the windows
     HardPower/                Hp* sections of the game page
     Research/                 ProjectCard
-    Shared/                   PageHead, ThemeStyles, ExternalLink, ResumeLink, TagList, ContactForm,
+    Shared/                   PageHead, ThemeStyles, ExternalLink, ResumeLink, IconLink, TagList, ContactForm,
                               ThemeSwitcher, GameOver
   Services/                   email (Resend), reCAPTCHA Enterprise, FreeKassa, StaticAssetVersion
   Controllers/                FreeKassa webhook (api/freekassa/notify)
@@ -53,8 +53,8 @@ fetch it: `git submodule update --init --checkout phd-applications`. Commit insi
 
 - **`/` Vice City** (default). `HomeViceCity.razor` only composes components from `Components/ViceCity/`.
   Each section is a radio "station" in `ViceCityStations.cs`, which drives the pause menu (Esc),
-  the radar blips and the station banner. Radar blip positions (`60 + i * 100`) must stay in sync
-  between `Hud.razor` and `vice-city.js`.
+  the radar blips and the station banner. `Hud.razor` owns the radar map geometry and
+  passes it to the script and stylesheet on `#radarMap`.
 - **`/xp` Windows XP.** `HomeWindowsXP.razor` composes the windows in `Components/WindowsXP/`.
   `XpSections.cs` drives the desktop icons, quick launch, taskbar and title bar icons; `initXpPage()`
   in `site.js` starts the taskbar clock and the startup sound.

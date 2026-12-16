@@ -11,12 +11,7 @@
           <h3><img class="hp-flag" src="@faction.Flag" alt="" width="36" loading="lazy" /> @faction.Name</h3>
           <p class="hp-faction-tag">@faction.Tagline</p>
           <p class="hp-faction-sig"><span class="hp-label">Signature</span> @faction.Signature</p>
-          <ul>
-            @foreach (var trait in faction.Traits)
-            {
-              <li>@trait</li>
-            }
-          </ul>
+          <TagList Items="faction.Traits" />
         </div>
       </article>
     }

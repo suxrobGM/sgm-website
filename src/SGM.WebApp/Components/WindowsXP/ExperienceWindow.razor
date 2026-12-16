@@ -13,27 +13,27 @@
             <div class="xp-tree-item">
               <span class="xp-tree-toggle">-</span>
               <i class="fas fa-desktop xp-tree-icon xp-tree-computer"></i>
-              <span class="xp-tree-label">My Computer</span>
+              <span>My Computer</span>
             </div>
             <ul>
               <li>
                 <div class="xp-tree-item">
                   <span class="xp-tree-toggle">-</span>
                   <i class="fas fa-hdd xp-tree-icon xp-tree-drive"></i>
-                  <span class="xp-tree-label">C:\Career</span>
+                  <span>C:\Career</span>
                 </div>
                 <ul>
                   <li>
                     <div class="xp-tree-item selected">
                       <span class="xp-tree-toggle">-</span>
                       <i class="fas fa-folder-open xp-tree-icon"></i>
-                      <span class="xp-tree-label">Work Experience</span>
+                      <span>Work Experience</span>
                     </div>
                     <ul>
                       @foreach (var job in PortfolioData.Jobs)
                       {
                         <li>
-                          <div class="xp-tree-item"><i class="fas fa-folder xp-tree-icon"></i> <span class="xp-tree-label">@job.Company</span></div>
+                          <div class="xp-tree-item"><i class="fas fa-folder xp-tree-icon"></i> <span>@job.Company</span></div>
                         </li>
                       }
                     </ul>

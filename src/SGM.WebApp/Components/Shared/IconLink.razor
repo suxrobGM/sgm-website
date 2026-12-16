@@ -1,0 +1,18 @@
+@* Renders nothing when the item has no such link. *@
+@if (Href is not null)
+{
+  <ExternalLink Href="@Href"><i class="@Icon" aria-hidden="true"></i> @Label</ExternalLink>
+}
+
+@code {
+
+  [Parameter, EditorRequired]
+  public required string? Href { get; set; }
+
+  [Parameter, EditorRequired]
+  public required string Icon { get; set; }
+
+  [Parameter, EditorRequired]
+  public required string Label { get; set; }
+
+}

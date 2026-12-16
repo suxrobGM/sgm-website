@@ -1,4 +1,4 @@
-.vc .theme-switcher {
+.theme-switcher {
   display: inline-flex;
   flex-wrap: wrap;
   align-items: center;
@@ -10,7 +10,7 @@
   align-self: flex-start;
 }
 
-.vc .theme-switcher-label {
+.theme-switcher-label {
   font-family: var(--font-cond);
   font-weight: 600;
   font-size: 0.8rem;
@@ -20,7 +20,7 @@
   padding: 0 6px;
 }
 
-.vc .theme-switcher-link {
+.theme-switcher-link {
   font-family: var(--font-cond);
   font-weight: 600;
   font-size: 0.95rem;
@@ -32,16 +32,16 @@
   transition: background 0.2s, color 0.2s;
 }
 
-.vc .theme-switcher-link i {
+.theme-switcher-link i {
   margin-right: 5px;
 }
 
-.vc .theme-switcher-link:hover {
+.theme-switcher-link:hover {
   background: rgba(47, 227, 212, 0.15);
   color: var(--aqua);
 }
 
-.vc .theme-switcher-link.active {
+.theme-switcher-link.active {
   background: var(--pink);
   color: #fff;
   border-color: var(--ink);

@@ -3,18 +3,8 @@
   <p>@Project.Summary</p>
   <TagList Items="Project.Tags" Class="rp-tags" />
   <p class="rp-actions">
-    @if (Project.SiteUrl is not null)
-    {
-      <ExternalLink Href="@Project.SiteUrl">
-        <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i> Site
-      </ExternalLink>
-    }
-    @if (Project.RepoUrl is not null)
-    {
-      <ExternalLink Href="@Project.RepoUrl">
-        <i class="fab fa-github" aria-hidden="true"></i> Code
-      </ExternalLink>
-    }
+    <IconLink Href="@Project.SiteUrl" Icon="fas fa-arrow-up-right-from-square" Label="Site" />
+    <IconLink Href="@Project.RepoUrl" Icon="fab fa-github" Label="Code" />
   </p>
 </article>
 

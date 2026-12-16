@@ -1,11 +1,6 @@
 /* The game's interface style: graphite plates, bone white, ember only on the logo and progress line. */
 
-body {
-  margin: 0;
-  background: #0e1114;
-}
-
-.hp {
+:root {
   --hp-bg: #0e1114;
   --hp-bg-2: #12161a;
   --hp-surface: #171c21;
@@ -20,7 +15,14 @@ body {
   --hp-head: "Exo 2", "Arial Narrow", sans-serif;
   --hp-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
   --hp-cut: 14px;
+}
 
+body {
+  margin: 0;
+  background: var(--hp-bg);
+}
+
+.hp {
   color: var(--hp-text);
   background: var(--hp-bg);
   font-family: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;

@@ -133,6 +133,14 @@
   text-decoration: underline;
 }
 
+.pulse-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--money);
+  animation: pulse 1.8s infinite;
+}
+
 .menu-panel {
   position: relative;
   background: linear-gradient(180deg, rgba(18, 28, 82, 0.92), rgba(11, 18, 56, 0.94));

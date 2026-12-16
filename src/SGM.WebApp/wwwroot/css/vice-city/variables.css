@@ -11,6 +11,7 @@
   /* Neon */
   --pink: #ff4fa0;
   --pink-hot: #ff2f8e;
+  --pink-deep: #c4126b;
   --pink-soft: #ffa3cd;
   --aqua: #2fe3d4;
   --aqua-soft: #a3f4ec;
@@ -26,6 +27,10 @@
   --text-light-muted: #d8d3f2;
   --text-dark: #1a1240;
   --text-dark-muted: #4b416f;
+
+  /* Surfaces */
+  --card-light: #fffaf2;
+  --chrome-bubble: radial-gradient(circle at 35% 30%, #fff, #dfe8ff 60%, #b6c4f0);
 
   /* Radar */
   --radar-sea: #3b8fb8;

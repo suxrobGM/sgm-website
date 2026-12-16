@@ -81,12 +81,10 @@
 
 .xp-project-detail-img {
   width: 200px;
-  min-width: 200px;
   height: 120px;
   object-fit: cover;
   border: 2px solid var(--xp-btn-shadow);
   border-radius: 2px;
-  box-shadow: inset 0 0 0 1px rgba(0,0,0,0.1);
   flex-shrink: 0;
 }
 
@@ -134,7 +132,6 @@
 
   .xp-project-detail-img {
     width: 100%;
-    min-width: unset;
     height: 150px;
   }
 }

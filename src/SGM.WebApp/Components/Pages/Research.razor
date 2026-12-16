@@ -64,12 +64,7 @@
             <ExternalLink Href="@pub.PdfUrl">
               <i class="fas fa-file-lines" aria-hidden="true"></i> Paper
             </ExternalLink>
-            @if (pub.RepoUrl is not null)
-            {
-              <ExternalLink Href="@pub.RepoUrl">
-                <i class="fab fa-github" aria-hidden="true"></i> Code
-              </ExternalLink>
-            }
+            <IconLink Href="@pub.RepoUrl" Icon="fab fa-github" Label="Code" />
           </p>
 
           <details class="rp-details">

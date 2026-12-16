@@ -10,7 +10,7 @@
       <span class="xp-btn-close">&#10005;</span>
     </div>
   </div>
-  @if (Menu is { Length: > 0 })
+  @if (Menu is not null)
   {
     <div class="xp-menubar">
       @foreach (var item in Menu)

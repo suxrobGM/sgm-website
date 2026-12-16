@@ -16,14 +16,8 @@
           <p class="property-desc">@project.Summary</p>
           <TagList Items="project.Tags" Class="chips chips-small" />
           <div class="links">
-            @if (project.RepoUrl is not null)
-            {
-              <ExternalLink Href="@project.RepoUrl"><i class="fab fa-github"></i> GitHub</ExternalLink>
-            }
-            @if (project.SiteUrl is not null)
-            {
-              <ExternalLink Href="@project.SiteUrl"><i class="fas fa-globe"></i> Live App</ExternalLink>
-            }
+            <IconLink Href="@project.RepoUrl" Icon="fab fa-github" Label="GitHub" />
+            <IconLink Href="@project.SiteUrl" Icon="fas fa-globe" Label="Live App" />
           </div>
         </div>
       </article>

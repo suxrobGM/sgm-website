@@ -88,7 +88,7 @@
   place-items: center;
   font-size: 1.6rem;
   color: var(--ink);
-  background: radial-gradient(circle at 35% 30%, #fff, #dfe8ff 60%, #b6c4f0);
+  background: var(--chrome-bubble);
   border: 3px solid var(--ink);
   box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.85), 0 6px 14px rgba(0, 0, 0, 0.35);
 }
@@ -204,7 +204,7 @@
   top: 0;
   left: 0;
   width: 100%;
-  height: calc(1100px * var(--map-scale));
+  height: calc(var(--map-height) * var(--map-scale) * 1px);
   transform: translateY(var(--map-offset, 0px));
   will-change: transform;
 }

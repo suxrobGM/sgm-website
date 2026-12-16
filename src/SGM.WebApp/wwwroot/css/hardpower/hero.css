@@ -13,8 +13,8 @@
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(90deg, rgb(14 17 20 / 0.88) 0%, rgb(14 17 20 / 0.5) 42%, rgb(14 17 20 / 0) 72%),
-    linear-gradient(0deg, var(--hp-bg) 0%, rgb(14 17 20 / 0.75) 16%, rgb(14 17 20 / 0) 48%);
+    linear-gradient(90deg, color-mix(in srgb, var(--hp-bg) 88%, transparent) 0%, color-mix(in srgb, var(--hp-bg) 50%, transparent) 42%, transparent 72%),
+    linear-gradient(0deg, var(--hp-bg) 0%, color-mix(in srgb, var(--hp-bg) 75%, transparent) 16%, transparent 48%);
 }
 
 .hp-hero-inner {
@@ -81,7 +81,7 @@
 
 @media (max-width: 680px) {
   .hp-hero::before {
-    background: linear-gradient(0deg, var(--hp-bg) 0%, rgb(14 17 20 / 0.82) 45%, rgb(14 17 20 / 0.35) 100%);
+    background: linear-gradient(0deg, var(--hp-bg) 0%, color-mix(in srgb, var(--hp-bg) 82%, transparent) 45%, color-mix(in srgb, var(--hp-bg) 35%, transparent) 100%);
   }
 
   .hp-hero-inner {

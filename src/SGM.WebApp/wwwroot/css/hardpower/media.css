@@ -101,7 +101,7 @@
   width: 40px;
   height: 40px;
   border: 1px solid var(--hp-line);
-  background: rgb(14 17 20 / 0.8);
+  background: color-mix(in srgb, var(--hp-bg) 80%, transparent);
   color: var(--hp-text);
   font-size: 18px;
   cursor: pointer;

@@ -11,7 +11,7 @@
   public required string[] Items { get; set; }
 
   /// <summary>Each theme styles its own class: "chips", "xp-tags" or "rp-tags".</summary>
-  [Parameter, EditorRequired]
-  public required string Class { get; set; }
+  [Parameter]
+  public string? Class { get; set; }
 
 }

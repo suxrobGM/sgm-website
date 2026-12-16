@@ -19,7 +19,7 @@ public partial class ContactForm
     private IOptions<GoogleRecaptchaOptions> RecaptchaOptions { get; set; } = null!;
 
     [SupplyParameterFromForm(FormName = "contact")]
-    private EmailInputModel? EmailInput { get; set; }
+    private EmailInputModel EmailInput { get; set; } = null!;
 
     private string? StatusMessage { get; set; }
     private bool IsError { get; set; }
@@ -28,9 +28,7 @@ public partial class ContactForm
 
     private async Task HandleSubmit()
     {
-        var input = EmailInput!;
-
-        if (!await CaptchaService.VerifyCaptchaAsync(input.RecaptchaToken))
+        if (!await CaptchaService.VerifyCaptchaAsync(EmailInput.RecaptchaToken))
         {
             SetStatus("Error: failed reCAPTCHA check. Please try again.", isError: true);
             return;
@@ -38,11 +36,11 @@ public partial class ContactForm
 
         // Visitor input goes into an HTML email body, so encode it.
         var message = $"""
-                       <p><b>{WebUtility.HtmlEncode(input.Name)}</b> - {WebUtility.HtmlEncode(input.Email)}</p>
-                       <p>{WebUtility.HtmlEncode(input.Message)}</p>
+                       <p><b>{WebUtility.HtmlEncode(EmailInput.Name)}</b> - {WebUtility.HtmlEncode(EmailInput.Email)}</p>
+                       <p>{WebUtility.HtmlEncode(EmailInput.Message)}</p>
                        """;
 
-        var sent = await EmailSender.SendMailAsync("suxrobgm@gmail.com", input.Subject!, message);
+        var sent = await EmailSender.SendMailAsync("suxrobgm@gmail.com", EmailInput.Subject!, message);
 
         if (!sent)
         {
@@ -59,7 +57,7 @@ public partial class ContactForm
         StatusMessage = message;
         IsError = isError;
         // Tokens are single use; the next submit fetches a fresh one.
-        EmailInput!.RecaptchaToken = null;
+        EmailInput.RecaptchaToken = null;
     }
 
     public class EmailInputModel

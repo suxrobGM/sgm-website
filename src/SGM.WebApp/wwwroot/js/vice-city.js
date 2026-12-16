@@ -170,6 +170,8 @@ function setupStations(root, cleanups, signal) {
   const sections = [...root.querySelectorAll("[data-station]")];
   const radar = document.querySelector(".radar");
   const map = document.getElementById("radarMap");
+  const blipStart = Number(map.dataset.blipStart);
+  const blipStep = Number(map.dataset.blipStep);
   const banner = document.getElementById("stationBanner");
   const freqEl = document.getElementById("stationFreq");
   const nameEl = document.getElementById("stationName");
@@ -213,8 +215,7 @@ function setupStations(root, cleanups, signal) {
     const style = getComputedStyle(radar);
     const size = parseFloat(style.getPropertyValue("--size"));
     const scale = parseFloat(style.getPropertyValue("--map-scale"));
-    // Blips sit at y = 60 + i * 100 in map units (see Hud.razor).
-    const y = 60 + (index + fraction - 0.5) * 100;
+    const y = blipStart + (index + fraction - 0.5) * blipStep;
     map.style.setProperty("--map-offset", `${size / 2 - y * scale}px`);
   };
 
