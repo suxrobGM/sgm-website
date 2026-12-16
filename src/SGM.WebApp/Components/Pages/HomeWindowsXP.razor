@@ -10,41 +10,19 @@
 
   private DesktopIcon[] DesktopIcons =>
   [
-    new("About Me", "#about", "fas fa-user"),
+    new("About Me", "xp#about", "fas fa-user"),
     new("Industry Resume", AssetVersion.Url("resume-aiml.pdf"), "fas fa-file-pdf", "#e74c3c", true),
     new("Research CV", AssetVersion.Url("resume-phd.pdf"), "fas fa-file-pdf", "#e74c3c", true),
-    new("My Skills", "#skills", "fas fa-code"),
-    new("Experience", "#experience", "fas fa-briefcase", "#f0c040"),
-    new("Research", "#research", "fas fa-microscope", "#a0d0f0"),
-    new("My Projects", "#projects", "fas fa-folder", "#f0c040"),
-    new("Education", "#education", "fas fa-graduation-cap", "#a0d0f0"),
-    new("Hire Me", "#hire", "fas fa-shield-halved", "#316ac5"),
-    new("Contact Me", "#contact", "fas fa-envelope", "#f0f0f0"),
+    new("My Skills", "xp#skills", "fas fa-code"),
+    new("Experience", "xp#experience", "fas fa-briefcase", "#f0c040"),
+    new("Research", "xp#research", "fas fa-microscope", "#a0d0f0"),
+    new("My Projects", "xp#projects", "fas fa-folder", "#f0c040"),
+    new("Education", "xp#education", "fas fa-graduation-cap", "#a0d0f0"),
+    new("Hire Me", "xp#hire", "fas fa-shield-halved", "#316ac5"),
+    new("Contact Me", "xp#contact", "fas fa-envelope", "#f0f0f0"),
     new("GitHub", "https://github.com/suxrobgm", "fab fa-github", External: true),
     new("LinkedIn", "https://linkedin.com/in/suxrobgm", "fab fa-linkedin", "#0077b5", true),
   ];
-
-  /// <summary>"Add or Remove Programs" progress bars, by skill group name.</summary>
-  private static readonly Dictionary<string, int> Proficiency = new()
-  {
-    ["AI & Deep Learning"] = 90,
-    ["Backend Development"] = 95,
-    ["Frontend Development"] = 92,
-    ["Mobile & Desktop"] = 85,
-    ["Game Development"] = 80,
-    ["Cloud & DevOps"] = 88,
-  };
-
-  /// <summary>Folder icon and color per project slug.</summary>
-  private static readonly Dictionary<string, (string Icon, string Color)> FolderIcons = new()
-  {
-    ["logisticsx"] = ("fas fa-truck", "#3a6ea5"),
-    ["jobpilot"] = ("fas fa-paper-plane", "#ff6a3d"),
-    ["meatgg"] = ("fas fa-gamepad", "#7b4bd8"),
-    ["depvault"] = ("fas fa-lock", "#d4a017"),
-    ["medscanner"] = ("fas fa-heartbeat", "#d9342b"),
-    ["bookshelf"] = ("fas fa-book", "#2e9e44"),
-  };
 
   private static int PaperCount => PortfolioData.Research.Count(r => r.PaperUrl is not null);
 }
@@ -147,7 +125,7 @@
           }
         </div>
         <div class="xp-hire-buttons">
-          <a href="#contact" class="xp-btn xp-btn-primary"><i class="fa-solid fa-envelope"></i> Get In Touch</a>
+          <a href="xp#contact" class="xp-btn xp-btn-primary"><i class="fa-solid fa-envelope"></i> Get In Touch</a>
           <a href="@PortfolioData.UpworkUrl" target="_blank" rel="noopener" class="xp-btn xp-btn-default">
             <i class="fa-brands fa-upwork"></i> Hire on Upwork
           </a>
@@ -184,7 +162,7 @@
                 </div>
               </div>
               <div class="xp-progress-bar xp-progress-animated">
-                <div class="xp-progress-fill" style="width: @(Proficiency[group.Name])%;"></div>
+                <div class="xp-progress-fill" style="width: @(group.Proficiency)%;"></div>
               </div>
             </div>
           }
@@ -340,9 +318,8 @@
         <div class="xp-folder-grid">
           @foreach (var project in PortfolioData.Projects)
           {
-            var (icon, color) = FolderIcons[project.Slug];
             <a href="@(project.SiteUrl ?? project.RepoUrl)" target="_blank" rel="noopener" class="xp-folder-item" style="text-decoration:none;">
-              <i class="@icon xp-folder-icon" style="color:@color;"></i>
+              <i class="@project.Icon xp-folder-icon is-@project.Slug"></i>
               <span class="xp-folder-label">@project.Title</span>
             </a>
           }
@@ -469,27 +446,27 @@
 <ThemeSwitcher CurrentTheme="xp" />
 
 <div class="xp-taskbar">
-  <a href="#home" class="xp-start-btn" aria-label="Back to top">
+  <a href="xp#home" class="xp-start-btn" aria-label="Back to top">
     <img src="images/windows-xp-icon.png" alt="" class="xp-start-icon" />
     <span class="xp-start-text">start</span>
   </a>
   <div class="xp-quick-launch">
-    <a href="#about" title="About Me"><i class="fas fa-user"></i></a>
-    <a href="#skills" title="Skills"><i class="fas fa-code"></i></a>
-    <a href="#experience" title="Experience"><i class="fas fa-briefcase"></i></a>
-    <a href="#hire" title="Hire Me"><i class="fas fa-shield-halved"></i></a>
-    <a href="#research" title="Research"><i class="fas fa-microscope"></i></a>
-    <a href="#projects" title="Projects"><i class="fas fa-folder"></i></a>
-    <a href="#education" title="Education"><i class="fas fa-graduation-cap"></i></a>
-    <a href="#contact" title="Contact"><i class="fas fa-envelope"></i></a>
+    <a href="xp#about" title="About Me"><i class="fas fa-user"></i></a>
+    <a href="xp#skills" title="Skills"><i class="fas fa-code"></i></a>
+    <a href="xp#experience" title="Experience"><i class="fas fa-briefcase"></i></a>
+    <a href="xp#hire" title="Hire Me"><i class="fas fa-shield-halved"></i></a>
+    <a href="xp#research" title="Research"><i class="fas fa-microscope"></i></a>
+    <a href="xp#projects" title="Projects"><i class="fas fa-folder"></i></a>
+    <a href="xp#education" title="Education"><i class="fas fa-graduation-cap"></i></a>
+    <a href="xp#contact" title="Contact"><i class="fas fa-envelope"></i></a>
   </div>
   <div class="xp-task-area">
-    <a href="#about" class="xp-task-btn"><i class="fas fa-user"></i> System Properties</a>
-    <a href="#skills" class="xp-task-btn"><i class="fas fa-code"></i> Add/Remove Programs</a>
-    <a href="#hire" class="xp-task-btn"><i class="fas fa-shield-halved"></i> Windows Update</a>
-    <a href="#experience" class="xp-task-btn"><i class="fas fa-briefcase"></i> Explorer</a>
-    <a href="#projects" class="xp-task-btn"><i class="fas fa-folder"></i> My Documents</a>
-    <a href="#contact" class="xp-task-btn"><i class="fas fa-envelope"></i> Send Message</a>
+    <a href="xp#about" class="xp-task-btn"><i class="fas fa-user"></i> System Properties</a>
+    <a href="xp#skills" class="xp-task-btn"><i class="fas fa-code"></i> Add/Remove Programs</a>
+    <a href="xp#hire" class="xp-task-btn"><i class="fas fa-shield-halved"></i> Windows Update</a>
+    <a href="xp#experience" class="xp-task-btn"><i class="fas fa-briefcase"></i> Explorer</a>
+    <a href="xp#projects" class="xp-task-btn"><i class="fas fa-folder"></i> My Documents</a>
+    <a href="xp#contact" class="xp-task-btn"><i class="fas fa-envelope"></i> Send Message</a>
   </div>
   <div class="xp-system-tray">
     <a href="https://github.com/suxrobgm" target="_blank" rel="noopener" title="GitHub"><i class="fab fa-github"></i></a>

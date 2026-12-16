@@ -1,6 +1,10 @@
+@* Pages using this must not add their own HeadContent: only one per page is rendered, and the other is dropped. *@
+@inject StaticAssetVersion AssetVersion
+
 <HeadContent>
+  <meta name="robots" content="noindex" />
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/game-over.css" />
+  <link rel="stylesheet" href="@AssetVersion.Url("css/game-over.css")" />
 </HeadContent>
 
 <main class="game-over">

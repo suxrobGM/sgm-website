@@ -6,16 +6,21 @@ using Event = Google.Cloud.RecaptchaEnterprise.V1.Event;
 
 namespace SGM.WebApp.Services;
 
-public sealed class RecaptchaEnterpriseService(IOptions<GoogleRecaptchaOptions> options) : ICaptchaService
+public sealed class RecaptchaEnterpriseService(
+    IOptions<GoogleRecaptchaOptions> options,
+    ILogger<RecaptchaEnterpriseService> logger) : ICaptchaService
 {
-    private readonly RecaptchaEnterpriseServiceClient _client = new RecaptchaEnterpriseServiceClientBuilder
-    {
-        Credential = CredentialFactory.FromFile<ServiceAccountCredential>(options.Value.KeyPath)
-            .ToGoogleCredential()
-    }.Build();
+    private readonly GoogleRecaptchaOptions _options = options.Value;
 
-    private readonly string _projectId = options.Value.ProjectId;
-    private readonly string _siteKey = options.Value.SiteKey;
+    // Created on first use, not in the constructor: the contact form is on the home pages, so a missing
+    // key file would otherwise fail the whole page. PublicationOnly retries after a failure.
+    private readonly Lazy<RecaptchaEnterpriseServiceClient> _client = new(
+        () => new RecaptchaEnterpriseServiceClientBuilder
+        {
+            Credential = CredentialFactory.FromFile<ServiceAccountCredential>(options.Value.KeyPath)
+                .ToGoogleCredential()
+        }.Build(),
+        LazyThreadSafetyMode.PublicationOnly);
 
     public async Task<bool> VerifyCaptchaAsync(string? token)
     {
@@ -24,15 +29,23 @@ public sealed class RecaptchaEnterpriseService(IOptions<GoogleRecaptchaOptions> 
             return false;
         }
 
-        var response = await _client.CreateAssessmentAsync(new CreateAssessmentRequest
+        try
         {
-            Parent = $"projects/{_projectId}",
-            Assessment = new Assessment { Event = new Event { SiteKey = _siteKey, Token = token } }
-        });
+            var response = await _client.Value.CreateAssessmentAsync(new CreateAssessmentRequest
+            {
+                Parent = $"projects/{_options.ProjectId}",
+                Assessment = new Assessment { Event = new Event { SiteKey = _options.SiteKey, Token = token } }
+            });
 
-        // The token must be valid and issued for the contact form's action. Scores of 0.1-0.3 are likely bots.
-        return response.TokenProperties.Valid &&
-               response.TokenProperties.Action == "contact" &&
-               response.RiskAnalysis.Score >= 0.5;
+            // The token must be valid and issued for the contact form's action. Scores of 0.1-0.3 are likely bots.
+            return response.TokenProperties.Valid &&
+                   response.TokenProperties.Action == "contact" &&
+                   response.RiskAnalysis.Score >= 0.5;
+        }
+        catch (Exception ex)
+        {
+            logger.LogError(ex, "Could not verify the reCAPTCHA token");
+            return false;
+        }
     }
 }

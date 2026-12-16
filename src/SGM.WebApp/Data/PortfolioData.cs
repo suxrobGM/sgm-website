@@ -21,6 +21,9 @@ public sealed record SkillGroup
     /// <summary>Font Awesome classes, e.g. "fas fa-brain".</summary>
     public required string Icon { get; init; }
 
+    /// <summary>0 to 100; fills the progress bar on the Windows XP page.</summary>
+    public required int Proficiency { get; init; }
+
     public required string[] Skills { get; init; }
 }
 
@@ -48,7 +51,13 @@ public sealed record Showcase
     public required string Highlight { get; init; }
 
     public required string[] Tags { get; init; }
+
+    /// <summary>Short stable key for per-theme assets, e.g. <c>images/vc/property-{Slug}.webp</c>.</summary>
     public required string Slug { get; init; }
+
+    /// <summary>Font Awesome classes for the folder icon on the Windows XP page.</summary>
+    public required string Icon { get; init; }
+
     public string? Screenshot { get; init; }
     public string? RepoUrl { get; init; }
     public string? SiteUrl { get; init; }
@@ -171,36 +180,42 @@ public static class PortfolioData
         {
             Name = "AI & Deep Learning",
             Icon = "fas fa-brain",
+            Proficiency = 90,
             Skills = ["PyTorch", "TensorFlow", "OpenCV", "YOLO", "CNNs", "Vision Transformers", "GradCAM++"],
         },
         new SkillGroup
         {
             Name = "Backend Development",
             Icon = "fas fa-server",
+            Proficiency = 95,
             Skills = ["ASP.NET Core", "Node.js", "NestJS", "FastAPI", "Spring Boot", "Bun", "ElysiaJS", "Prisma"],
         },
         new SkillGroup
         {
             Name = "Frontend Development",
             Icon = "fas fa-laptop-code",
+            Proficiency = 92,
             Skills = ["React", "Angular", "Next.js", "Blazor", "TypeScript", "Tailwind"],
         },
         new SkillGroup
         {
             Name = "Mobile & Desktop",
             Icon = "fas fa-mobile-alt",
+            Proficiency = 85,
             Skills = ["MAUI", "React Native", "WPF", "Avalonia"],
         },
         new SkillGroup
         {
             Name = "Game Development",
             Icon = "fas fa-gamepad",
+            Proficiency = 80,
             Skills = ["Unity", "Godot", "PhaserJS", "Colyseus"],
         },
         new SkillGroup
         {
             Name = "Cloud & DevOps",
             Icon = "fas fa-cloud",
+            Proficiency = 88,
             Skills = ["AWS", "Azure", "Docker", "Kubernetes", "CI/CD"],
         },
     ];
@@ -265,6 +280,7 @@ public static class PortfolioData
         {
             Title = "LogisticsX",
             Slug = "logisticsx",
+            Icon = "fas fa-truck",
             Highlight = "LLM dispatch agent, 4 portals, live app",
             Screenshot = "images/portfolio/logisticsx.jpg",
             Summary =
@@ -280,6 +296,7 @@ public static class PortfolioData
         {
             Title = "JobPilot",
             Slug = "jobpilot",
+            Icon = "fas fa-paper-plane",
             Highlight = "Runs on your Claude Code or Codex plan",
             Screenshot = "images/portfolio/jobpilot.jpg",
             Summary =
@@ -295,6 +312,7 @@ public static class PortfolioData
         {
             Title = "Meat.gg",
             Slug = "meatgg",
+            Icon = "fas fa-gamepad",
             Highlight = "50K+ registered players",
             Screenshot = "images/portfolio/meatgg.jpg",
             Summary =
@@ -309,6 +327,7 @@ public static class PortfolioData
         {
             Title = "DepVault",
             Slug = "depvault",
+            Icon = "fas fa-lock",
             Highlight = "Git-style push and pull for secret files",
             Screenshot = "images/portfolio/depvault.jpg",
             Summary =
@@ -324,6 +343,7 @@ public static class PortfolioData
         {
             Title = "Med Image Scanner",
             Slug = "medscanner",
+            Icon = "fas fa-heartbeat",
             Highlight = "X-ray, CT and MRI from hospital PACS",
             Screenshot = "images/portfolio/med-image-scanner.jpg",
             Summary =
@@ -338,6 +358,7 @@ public static class PortfolioData
         {
             Title = "Bookshelf Scanner",
             Slug = "bookshelf",
+            Icon = "fas fa-book",
             Highlight = "Spine detection + VLM title reading",
             Summary =
                 "Snap a photo of a bookshelf and get back a list of the books. YOLO picks out each spine, Moondream2 " +

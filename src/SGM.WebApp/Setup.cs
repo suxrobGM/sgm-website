@@ -15,7 +15,7 @@ internal static class Setup
         builder.Services.AddOptions<FreeKassaOptions>().BindConfiguration("FreeKassa");
 
         builder.Services.AddScoped<IEmailSender, EmailSender>();
-        builder.Services.AddScoped<ICaptchaService, RecaptchaEnterpriseService>();
+        builder.Services.AddSingleton<ICaptchaService, RecaptchaEnterpriseService>();
         builder.Services.AddHttpClient<IFreeKassaService, FreeKassaService>();
         builder.Services.AddSingleton<StaticAssetVersion>();
 

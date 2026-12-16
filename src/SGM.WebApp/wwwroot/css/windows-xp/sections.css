@@ -326,6 +326,14 @@
   filter: drop-shadow(1px 1px 2px rgba(0, 0, 0, 0.2));
 }
 
+/* Per project slug; a project without a rule keeps the default folder yellow. */
+.xp-folder-icon.is-logisticsx { color: #3a6ea5; }
+.xp-folder-icon.is-jobpilot { color: #ff6a3d; }
+.xp-folder-icon.is-meatgg { color: #7b4bd8; }
+.xp-folder-icon.is-depvault { color: #d4a017; }
+.xp-folder-icon.is-medscanner { color: #d9342b; }
+.xp-folder-icon.is-bookshelf { color: #2e9e44; }
+
 .xp-folder-label {
   font-size: 11px;
   padding: 1px 4px;
