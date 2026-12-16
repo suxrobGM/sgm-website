@@ -24,11 +24,11 @@
 
   private static readonly (string Label, string Value)[] Stats =
   [
-    ("Years in the game", "9+"),
-    ("Projects completed", "50+"),
+    ("Years in the game", PortfolioData.YearsOfExperience),
+    ("Projects completed", PortfolioData.ProjectsCompleted),
     ("Papers on arXiv", ResearchData.Publications.Count.ToString()),
     ("Main stack", ".NET, TS, Python"),
-    ("Home turf", "Portland, ME"),
+    ("Home turf", PortfolioData.Location),
     ("Highest degree", "M.S. CS, 4.0 GPA"),
   ];
 

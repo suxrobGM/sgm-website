@@ -1,0 +1,24 @@
+@* site.js finds #xpClock to start the clock and the startup sound. *@
+<div class="xp-taskbar">
+  <a href="xp#home" class="xp-start-btn" aria-label="Back to top">
+    <img src="images/windows-xp-icon.png" alt="" class="xp-start-icon" />
+    <span class="xp-start-text">start</span>
+  </a>
+  <div class="xp-quick-launch">
+    @foreach (var section in XpSections.All)
+    {
+      <a href="@section.Href" title="@section.Label"><i class="@section.Icon"></i></a>
+    }
+  </div>
+  <div class="xp-task-area">
+    @foreach (var section in XpSections.All.Where(s => s.TaskLabel is not null))
+    {
+      <a href="@section.Href" class="xp-task-btn"><i class="@section.Icon"></i> @section.TaskLabel</a>
+    }
+  </div>
+  <div class="xp-system-tray">
+    <a href="https://github.com/suxrobgm" target="_blank" rel="noopener" title="GitHub"><i class="fab fa-github"></i></a>
+    <a href="https://linkedin.com/in/suxrobgm" target="_blank" rel="noopener" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
+    <span class="xp-clock" id="xpClock">12:00 PM</span>
+  </div>
+</div>

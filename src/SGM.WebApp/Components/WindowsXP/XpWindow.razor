@@ -1,8 +1,8 @@
 @* ChildContent sits between the menu bar and status bar, so callers supply their own toolbars and body. *@
-<section class="xp-window @Class" id="@Id">
+<section class="xp-window" id="@Id">
   <div class="xp-titlebar">
     <div class="xp-titlebar-left">
-      <div class="xp-titlebar-icon"><i class="@Icon"></i></div>
+      <div class="xp-titlebar-icon"><i class="@XpSections.Get(Id).Icon"></i></div>
       <span class="xp-titlebar-text">@Title</span>
     </div>
     <div class="xp-window-controls" aria-hidden="true">
@@ -29,18 +29,15 @@
 
 @code {
 
+  /// <summary>Menu bar of the windows that look like Windows Explorer.</summary>
+  public static readonly string[] ExplorerMenu = ["File", "Edit", "View", "Favorites", "Tools", "Help"];
+
+  /// <summary>An id from <see cref="XpSections"/>, which also supplies the title bar icon.</summary>
   [Parameter, EditorRequired]
   public required string Id { get; set; }
 
   [Parameter, EditorRequired]
   public required string Title { get; set; }
-
-  /// <summary>Font Awesome classes for the title bar icon.</summary>
-  [Parameter, EditorRequired]
-  public required string Icon { get; set; }
-
-  [Parameter]
-  public string? Class { get; set; }
 
   [Parameter]
   public string[]? Menu { get; set; }

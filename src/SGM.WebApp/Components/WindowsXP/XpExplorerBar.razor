@@ -1,0 +1,25 @@
+@* Explorer's button row and address bar. ChildContent holds the buttons after Back and Forward. *@
+<div class="xp-toolbar">
+  <span class="xp-toolbar-btn"><i class="fas fa-arrow-left"></i> Back</span>
+  <span class="xp-toolbar-btn"><i class="fas fa-arrow-right"></i></span>
+  @ChildContent
+</div>
+<div class="xp-addressbar">
+  <span class="xp-addressbar-label">Address</span>
+  <div class="xp-addressbar-icon"><i class="@Icon"></i></div>
+  <span class="xp-addressbar-input">@Address</span>
+</div>
+
+@code {
+
+  [Parameter, EditorRequired]
+  public required string Address { get; set; }
+
+  /// <summary>Font Awesome classes for the address bar icon.</summary>
+  [Parameter, EditorRequired]
+  public required string Icon { get; set; }
+
+  [Parameter]
+  public RenderFragment? ChildContent { get; set; }
+
+}

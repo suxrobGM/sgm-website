@@ -1,0 +1,10 @@
+<div class="xp-footer">
+  <div class="xp-footer-logo">SUKHROB.DEV</div>
+  <div class="xp-social-links">
+    @foreach (var link in PortfolioData.Socials)
+    {
+      <a href="@link.Url" target="_blank" rel="noopener" aria-label="@link.Label"><i class="@link.Icon"></i></a>
+    }
+  </div>
+  <p class="xp-footer-copyright">&copy; @DateTime.Now.Year @PortfolioData.FullName. All rights reserved.</p>
+</div>

@@ -1,0 +1,33 @@
+@inject StaticAssetVersion AssetVersion
+
+<div class="xp-desktop" id="home">
+  <div class="xp-desktop-icon">
+    <img src="images/about.jpg" class="xp-icon-img" alt="Profile">
+    <span class="xp-icon-label">@PortfolioData.FullName</span>
+  </div>
+  @foreach (var icon in Icons)
+  {
+    <a href="@icon.Href" target="@(icon.External ? "_blank" : null)" rel="@(icon.External ? "noopener" : null)" class="xp-desktop-icon">
+      <i class="@icon.Icon xp-icon-graphic @icon.IconClass"></i>
+      <span class="xp-icon-label">@icon.Label</span>
+    </a>
+  }
+</div>
+
+@code {
+
+  private sealed record DesktopIcon(string Label, string Href, string Icon, string? IconClass = null, bool External = true);
+
+  private DesktopIcon[] Icons =>
+  [
+    FromSection(XpSections.All[0]),
+    new("Industry Resume", AssetVersion.Url("resume-aiml.pdf"), "fas fa-file-pdf", "xp-icon-red"),
+    new("Research CV", AssetVersion.Url("resume-phd.pdf"), "fas fa-file-pdf", "xp-icon-red"),
+    .. XpSections.All.Skip(1).Select(FromSection),
+    new("GitHub", "https://github.com/suxrobgm", "fab fa-github"),
+    new("LinkedIn", "https://linkedin.com/in/suxrobgm", "fab fa-linkedin", "xp-icon-linkedin"),
+  ];
+
+  private static DesktopIcon FromSection(XpSection s) => new(s.Label, s.Href, s.Icon, s.IconClass, External: false);
+
+}

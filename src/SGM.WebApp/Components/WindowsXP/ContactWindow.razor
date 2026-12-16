@@ -1,0 +1,44 @@
+<XpWindow Id="contact" Title="Get In Touch - Send Message">
+  <div class="xp-window-body">
+    <div class="xp-welcome-banner">
+      <i class="fas fa-envelope-open-text"></i>
+      <div>
+        <h3>Say Hello</h3>
+        <p>Use the form, or reach me by email, LinkedIn, or Telegram.</p>
+      </div>
+    </div>
+    <div class="xp-dialog-body">
+      <div class="xp-contact-info-column">
+        <div class="xp-groupbox">
+          <span class="xp-groupbox-title">Contact Information</span>
+          <ul class="xp-contact-info-list">
+            @foreach (var link in PortfolioData.Contacts)
+            {
+              var external = link.Url.StartsWith("http");
+              <li class="xp-contact-info-item">
+                <div class="xp-contact-info-icon"><i class="@link.Icon"></i></div>
+                <div class="xp-contact-info-text">
+                  <p>@link.Label</p>
+                  <a href="@link.Url" target="@(external ? "_blank" : null)" rel="@(external ? "noopener" : null)">@link.Display</a>
+                </div>
+              </li>
+            }
+          </ul>
+        </div>
+      </div>
+      <div class="xp-contact-form-wrapper">
+        <div class="xp-groupbox">
+          <span class="xp-groupbox-title">Send a Message</span>
+          <ContactForm CaptchaSiteKey="@CaptchaSiteKey" />
+        </div>
+      </div>
+    </div>
+  </div>
+</XpWindow>
+
+@code {
+
+  [Parameter, EditorRequired]
+  public required string CaptchaSiteKey { get; set; }
+
+}

@@ -100,7 +100,7 @@
 
 .xp-program-item:hover .xp-program-name,
 .xp-program-item:hover .xp-program-icon,
-.xp-program-item:hover .xp-program-tags span {
+.xp-program-item:hover .xp-tags li {
   color: white;
 }
 
@@ -126,29 +126,26 @@
   color: var(--xp-text);
 }
 
-.xp-program-tags,
-.xp-research-tags,
-.xp-project-tech-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
-}
-
-.xp-program-tags {
+.xp-program-info .xp-tags {
   margin-top: 4px;
 }
 
-.xp-research-tags {
+.xp-research-content .xp-tags {
   margin-bottom: 6px;
 }
 
-.xp-project-tech-tags {
+.xp-project-detail .xp-tags {
   margin-bottom: 8px;
 }
 
-.xp-program-tags span,
-.xp-research-tags span,
-.xp-project-tech-tags span {
+.xp-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  list-style: none;
+}
+
+.xp-tags li {
   font-size: 10px;
   background: var(--xp-gray);
   border: 1px solid var(--xp-btn-shadow);
@@ -157,11 +154,11 @@
   color: #555;
 }
 
-.xp-project-tech-tags span {
+.xp-project-detail .xp-tags li {
   background: white;
 }
 
-.xp-program-item:hover .xp-program-tags span {
+.xp-program-item:hover .xp-tags li {
   background: rgba(255, 255, 255, 0.2);
   border-color: rgba(255, 255, 255, 0.4);
 }
@@ -239,8 +236,22 @@
   flex-shrink: 0;
 }
 
-.xp-detail-pane {
+.xp-tree-computer {
+  color: var(--xp-title-blue-light);
+}
+
+.xp-tree-drive {
+  color: #888;
+}
+
+.xp-job {
   padding: 12px 0;
+}
+
+.xp-job + .xp-job {
+  margin-top: 16px;
+  padding-top: 28px;
+  border-top: 1px solid var(--xp-btn-shadow);
 }
 
 .xp-job-header {
@@ -281,12 +292,6 @@
   padding: 8px;
   background: var(--xp-gray);
   border: 1px solid var(--xp-btn-shadow);
-}
-
-.xp-job-separator {
-  border: none;
-  border-top: 1px solid var(--xp-btn-shadow);
-  margin: 16px 0;
 }
 
 .xp-folder-grid {
@@ -349,6 +354,12 @@
   display: flex;
   gap: 14px;
   align-items: flex-start;
+}
+
+/* Etched line between projects: a dark and a light row above the border. */
+.xp-project-detail + .xp-project-detail {
+  margin-top: 2px;
+  box-shadow: 0 -1px var(--xp-btn-highlight), 0 -2px var(--xp-btn-shadow);
 }
 
 .xp-project-detail-img {
@@ -423,13 +434,13 @@
   margin-bottom: 6px;
 }
 
-.xp-research-links {
+.xp-links {
   display: flex;
   flex-wrap: wrap;
   gap: 4px 16px;
 }
 
-.xp-research-links a {
+.xp-links a {
   font-size: 12px;
   display: inline-flex;
   align-items: center;
@@ -454,6 +465,11 @@
   font-weight: bold;
   color: var(--xp-title-blue-dark);
   margin-bottom: 4px;
+}
+
+.xp-education-degree i {
+  margin-right: 6px;
+  color: var(--xp-title-blue-light);
 }
 
 .xp-education-school {
@@ -528,6 +544,11 @@
 .xp-hire-icon {
   flex-shrink: 0;
   padding: 10px;
+}
+
+.xp-hire-icon i {
+  font-size: 48px;
+  color: var(--xp-selection);
 }
 
 .xp-hire-content {

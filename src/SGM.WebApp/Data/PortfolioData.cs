@@ -87,6 +87,9 @@ public static class PortfolioData
 {
     public const string FullName = "Sukhrob Ilyosbekov";
     public const string Tagline = "Software Engineer · ML & Computer Vision Researcher";
+    public const string Location = "Portland, ME";
+    public const string YearsOfExperience = "9+";
+    public const string ProjectsCompleted = "50+";
     public const string UpworkUrl = "https://www.upwork.com/freelancers/suxrobgm";
 
     /// <summary>About-me paragraphs shown by every theme. Trusted HTML (the last one links to /research).</summary>

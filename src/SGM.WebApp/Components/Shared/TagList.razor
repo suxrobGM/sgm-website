@@ -1,13 +1,17 @@
-<ul class="rp-tags">
-  @foreach (var tag in Tags)
+<ul class="@Class">
+  @foreach (var item in Items)
   {
-    <li>@tag</li>
+    <li>@item</li>
   }
 </ul>
 
 @code {
 
   [Parameter, EditorRequired]
-  public required string[] Tags { get; set; }
+  public required string[] Items { get; set; }
+
+  /// <summary>Each theme styles its own class: "chips", "xp-tags" or "rp-tags".</summary>
+  [Parameter, EditorRequired]
+  public required string Class { get; set; }
 
 }

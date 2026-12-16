@@ -1,0 +1,25 @@
+<XpWindow Id="hire" Title="Windows Update - Available for Work">
+  <div class="xp-window-body xp-hire-body">
+    <div class="xp-hire-icon">
+      <i class="fa-solid fa-shield-halved"></i>
+    </div>
+    <div class="xp-hire-content">
+      <div class="xp-availability-badge">
+        <span class="xp-status-dot"></span> Available for Work
+      </div>
+      <h3>Have a project in mind?</h3>
+      <div class="xp-services-list">
+        @foreach (var service in PortfolioData.Services)
+        {
+          <span class="xp-service-item">✓ @service</span>
+        }
+      </div>
+      <div class="xp-hire-buttons">
+        <a href="@XpSections.Get("contact").Href" class="xp-btn xp-btn-primary"><i class="fa-solid fa-envelope"></i> Get In Touch</a>
+        <a href="@PortfolioData.UpworkUrl" target="_blank" rel="noopener" class="xp-btn xp-btn-default">
+          <i class="fa-brands fa-upwork"></i> Hire on Upwork
+        </a>
+      </div>
+    </div>
+  </div>
+</XpWindow>

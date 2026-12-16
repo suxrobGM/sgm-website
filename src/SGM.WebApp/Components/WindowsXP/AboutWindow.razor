@@ -1,0 +1,57 @@
+<XpWindow Id="about" Title="About Me - System Properties" Menu="@(["General", "Computer Name", "Hardware", "Advanced"])">
+  <ChildContent>
+    <div class="xp-window-body">
+      <div class="xp-about-grid">
+        <div>
+          <img src="images/about.jpg" alt="@PortfolioData.FullName" class="xp-about-image">
+        </div>
+        <div class="xp-about-content">
+          <h3>Hi, I'm Sukhrob</h3>
+          @foreach (var paragraph in PortfolioData.About)
+          {
+            <p>@((MarkupString)paragraph)</p>
+          }
+          <div class="xp-system-info">
+            @foreach (var (label, value) in SystemInfo)
+            {
+              <div class="xp-system-info-row">
+                <span class="xp-system-info-label">@label:</span>
+                <span class="xp-system-info-value">@value</span>
+              </div>
+            }
+          </div>
+          <div class="xp-stats-row">
+            @foreach (var (number, label) in Stats)
+            {
+              <div class="xp-stat-item">
+                <div class="xp-stat-number">@number</div>
+                <div class="xp-stat-label">@label</div>
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  </ChildContent>
+  <Status>
+    <span class="xp-statusbar-section"><i class="fas fa-info-circle"></i> System Properties loaded successfully</span>
+  </Status>
+</XpWindow>
+
+@code {
+
+  private static readonly (string Label, string Value)[] SystemInfo =
+  [
+    ("System", $"{PortfolioData.FullName} v9.0"),
+    ("Role", PortfolioData.Tagline),
+    ("Location", PortfolioData.Location),
+    ("Education", "M.S. Computer Science, Northeastern University"),
+  ];
+
+  private static readonly (string Number, string Label)[] Stats =
+  [
+    (PortfolioData.YearsOfExperience, "Years Experience"),
+    (PortfolioData.ProjectsCompleted, "Projects Completed"),
+  ];
+
+}

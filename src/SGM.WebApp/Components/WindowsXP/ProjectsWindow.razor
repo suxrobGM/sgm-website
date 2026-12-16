@@ -1,0 +1,48 @@
+<XpWindow Id="projects" Title="Featured Projects - My Documents" Menu="XpWindow.ExplorerMenu">
+  <ChildContent>
+    <XpExplorerBar Address="C:\Users\Sukhrob\My Documents\Projects" Icon="fas fa-folder">
+      <span class="xp-toolbar-separator"></span>
+      <span class="xp-toolbar-btn"><i class="fas fa-th-large"></i> Icons</span>
+      <span class="xp-toolbar-btn"><i class="fas fa-list"></i> Details</span>
+    </XpExplorerBar>
+    <div class="xp-window-body xp-window-body-flush">
+      <div class="xp-folder-grid">
+        @foreach (var project in PortfolioData.Projects)
+        {
+          <a href="@(project.SiteUrl ?? project.RepoUrl)" target="_blank" rel="noopener" class="xp-folder-item">
+            <i class="@project.Icon xp-folder-icon is-@project.Slug"></i>
+            <span class="xp-folder-label">@project.Title</span>
+          </a>
+        }
+      </div>
+      @foreach (var project in PortfolioData.Projects)
+      {
+        <div class="xp-project-detail">
+          @if (project.Screenshot is not null)
+          {
+            <img src="@project.Screenshot" alt="@project.Title" class="xp-project-detail-img" loading="lazy" />
+          }
+          <div class="xp-project-detail-body">
+            <div class="xp-project-detail-title">@project.Title</div>
+            <div class="xp-project-detail-desc">@project.Summary</div>
+            <TagList Items="project.Tags" Class="xp-tags" />
+            <div class="xp-links">
+              @if (project.SiteUrl is not null)
+              {
+                <a href="@project.SiteUrl" target="_blank" rel="noopener"><i class="fas fa-external-link-alt"></i> Live Site</a>
+              }
+              @if (project.RepoUrl is not null)
+              {
+                <a href="@project.RepoUrl" target="_blank" rel="noopener"><i class="fab fa-github"></i> GitHub</a>
+              }
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  </ChildContent>
+  <Status>
+    <span class="xp-statusbar-section">@PortfolioData.Projects.Count objects</span>
+    <span class="xp-statusbar-section"><i class="fas fa-folder"></i> My Documents</span>
+  </Status>
+</XpWindow>
