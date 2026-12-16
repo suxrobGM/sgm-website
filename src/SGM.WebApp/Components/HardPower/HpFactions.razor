@@ -1,0 +1,32 @@
+<HpSection Id="factions" Dark Eyebrow="Asymmetric but fair" Title="Six nations, six ways to fight" Lead="@Lead">
+  <div class="hp-factions">
+    @foreach (var faction in HardPowerData.Factions)
+    {
+      <article class="hp-faction hp-plate @(faction.Image is null ? "is-locked" : null)">
+        @if (faction.Image is not null)
+        {
+          <img src="@faction.Image" alt="@faction.Name forces in Hard Power" loading="lazy" />
+        }
+        <div class="hp-faction-body">
+          <h3><img class="hp-flag" src="@faction.Flag" alt="" width="36" loading="lazy" /> @faction.Name</h3>
+          <p class="hp-faction-tag">@faction.Tagline</p>
+          <p class="hp-faction-sig"><span class="hp-label">Signature</span> @faction.Signature</p>
+          <ul>
+            @foreach (var trait in faction.Traits)
+            {
+              <li>@trait</li>
+            }
+          </ul>
+        </div>
+      </article>
+    }
+  </div>
+</HpSection>
+
+@code {
+
+  private const string Lead =
+      "Each faction has a signature mechanic, not reskinned stats, and every mechanic has a counter. " +
+      "Factions are militaries, never peoples: no side is the villain.";
+
+}

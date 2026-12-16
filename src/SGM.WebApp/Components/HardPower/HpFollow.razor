@@ -1,0 +1,16 @@
+<HpSection Id="follow" Dark Class="hp-follow" Title="Follow the build"
+           Lead="The Steam page, devlogs and community open soon.">
+  <div class="hp-links">
+    @foreach (var link in HardPowerData.Links)
+    {
+      if (link.Url is null)
+      {
+        <span class="hp-link hp-display is-soon"><i class="@link.Icon" aria-hidden="true"></i> @link.Label <em>Soon</em></span>
+      }
+      else
+      {
+        <ExternalLink Href="@link.Url" class="hp-link hp-display"><i class="@link.Icon" aria-hidden="true"></i> @link.Label</ExternalLink>
+      }
+    }
+  </div>
+</HpSection>

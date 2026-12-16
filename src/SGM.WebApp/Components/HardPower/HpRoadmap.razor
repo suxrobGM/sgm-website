@@ -1,0 +1,25 @@
+<HpSection Id="roadmap" Eyebrow="Built in the open" Title="Road to Early Access">
+  <ol class="hp-roadmap">
+    @foreach (var milestone in HardPowerData.Roadmap)
+    {
+      var (stateClass, label) = Describe(milestone.State);
+      <li class="@stateClass">
+        <span class="hp-dot" aria-hidden="true"></span>
+        <h3>@milestone.Name</h3>
+        <p>@milestone.Goal</p>
+        <span class="hp-state hp-label">@label</span>
+      </li>
+    }
+  </ol>
+</HpSection>
+
+@code {
+
+  private static (string Class, string Label) Describe(MilestoneState state) => state switch
+  {
+    MilestoneState.Done => ("is-done", "Done"),
+    MilestoneState.Now => ("is-now", "In progress"),
+    _ => ("is-next", "Next"),
+  };
+
+}

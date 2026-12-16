@@ -1,0 +1,95 @@
+/* Hero: the game's main menu. Key art, the logo at the left and a row of facts along the bottom
+ under a hairline, where the menu has its entries. */
+.hp-hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  background: var(--hp-bg) var(--hero) center / cover no-repeat;
+}
+
+.hp-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgb(14 17 20 / 0.88) 0%, rgb(14 17 20 / 0.5) 42%, rgb(14 17 20 / 0) 72%),
+    linear-gradient(0deg, var(--hp-bg) 0%, rgb(14 17 20 / 0.75) 16%, rgb(14 17 20 / 0) 48%);
+}
+
+.hp-hero-inner {
+  position: relative;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 140px 24px 56px;
+}
+
+.hp-kicker {
+  margin: 0 0 22px;
+}
+
+.hp-logo {
+  width: min(520px, 82vw);
+  height: auto;
+}
+
+.hp-tagline {
+  margin: 28px 0 10px;
+  font-size: clamp(24px, 3.2vw, 40px);
+  letter-spacing: 0.05em;
+  line-height: 1.15;
+  color: var(--hp-bright);
+}
+
+.hp-pitch {
+  max-width: 600px;
+  margin: 0 0 30px;
+}
+
+.hp-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.hp-facts {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 56px;
+  width: calc(100% - 48px);
+  max-width: 1152px;
+  margin: 0 auto 40px;
+  padding: 18px 0 0;
+  list-style: none;
+  border-top: 1px solid var(--hp-line);
+  font-size: 14px;
+  color: var(--hp-muted);
+}
+
+.hp-facts li {
+  padding: 4px 0;
+}
+
+.hp-facts strong {
+  display: block;
+  font-size: 18px;
+  letter-spacing: 0.08em;
+  color: var(--hp-text);
+}
+
+@media (max-width: 680px) {
+  .hp-hero::before {
+    background: linear-gradient(0deg, var(--hp-bg) 0%, rgb(14 17 20 / 0.82) 45%, rgb(14 17 20 / 0.35) 100%);
+  }
+
+  .hp-hero-inner {
+    padding-top: 110px;
+  }
+
+  .hp-facts {
+    gap: 6px 32px;
+  }
+}

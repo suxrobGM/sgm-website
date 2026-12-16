@@ -1,0 +1,54 @@
+/* Buttons: a solid bone plate for the primary action, an outline for the rest. */
+.hp-btn {
+  --hp-cut: 10px;
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 26px;
+  font-size: 14px;
+  letter-spacing: 0.14em;
+  text-decoration: none;
+  background: var(--hp-text);
+  clip-path: var(--hp-cut-shape);
+  transition: background-color 0.15s;
+}
+
+.hp a.hp-btn {
+  color: var(--hp-bg);
+}
+
+.hp-btn:hover,
+.hp-btn:focus-visible {
+  background: var(--hp-bright);
+}
+
+.hp a.hp-btn-ghost,
+.hp a.hp-btn-small {
+  color: var(--hp-text);
+}
+
+.hp-btn-ghost::after,
+.hp-btn-small::after {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  z-index: -1;
+  background: var(--hp-bg-2);
+  clip-path: var(--hp-cut-shape);
+  transition: background-color 0.15s;
+}
+
+.hp-btn-ghost:hover::after,
+.hp-btn-ghost:focus-visible::after,
+.hp-btn-small:hover::after,
+.hp-btn-small:focus-visible::after {
+  background: var(--hp-surface-2);
+}
+
+.hp-btn-small {
+  --hp-cut: 8px;
+  padding: 9px 18px;
+  font-size: 12px;
+}

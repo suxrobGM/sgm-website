@@ -1,0 +1,28 @@
+.hp-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 28px;
+  padding: 28px 32px;
+  border-top: 1px solid var(--hp-line-soft);
+  font-size: 14px;
+  color: var(--hp-muted);
+}
+
+.hp-footer img {
+  height: 22px;
+  width: auto;
+}
+
+.hp-footer p {
+  margin: 0;
+  flex: 1 1 320px;
+}
+
+.hp-footer a {
+  text-decoration: none;
+}
+
+.hp-footer a:hover {
+  color: var(--hp-text);
+}

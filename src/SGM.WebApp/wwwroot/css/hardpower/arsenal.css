@@ -1,0 +1,54 @@
+/* Arsenal: the game's unit cards in a strip that scrolls sideways. */
+.hp-units {
+  display: flex;
+  gap: 14px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 4px 24px 22px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-color: var(--hp-line) transparent;
+}
+
+.hp-unit {
+  flex: 0 0 200px;
+  margin: 0;
+  scroll-snap-align: start;
+  background: var(--hp-surface);
+  border: 1px solid var(--hp-line-soft);
+  border-bottom: 2px solid var(--hp-line);
+  transition: border-color 0.18s, translate 0.18s;
+}
+
+.hp-unit:hover {
+  border-color: var(--hp-line);
+  border-bottom-color: var(--hp-text);
+  translate: 0 -4px;
+}
+
+.hp-unit img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+}
+
+.hp-unit figcaption {
+  padding: 12px 14px 14px;
+}
+
+.hp-unit strong {
+  display: block;
+  font-size: 15px;
+  letter-spacing: 0.06em;
+}
+
+.hp-unit span {
+  font-size: 13px;
+  color: var(--hp-muted);
+}
+
+@media (max-width: 680px) {
+  .hp-unit {
+    flex-basis: 160px;
+  }
+}

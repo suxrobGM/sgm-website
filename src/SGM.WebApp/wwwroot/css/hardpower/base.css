@@ -1,0 +1,124 @@
+/* Hard Power marketing page, in the game's own interface language: matte graphite plates with cut
+ corners and a hairline edge, bone white for whatever is primary, and ember orange only on the logo
+ and the progress line. Linked from HardPower.razor rather than CSS-isolated: the scoped
+ bundle in App.razor is served to every page. One file per Components/HardPower section. */
+
+body {
+  margin: 0;
+  background: #0e1114;
+}
+
+.hp {
+  --hp-bg: #0e1114;
+  --hp-bg-2: #12161a;
+  --hp-surface: #171c21;
+  --hp-surface-2: #1d2329;
+  --hp-line: #3a444d;
+  --hp-line-soft: #262d34;
+  --hp-text: #e9e6dd;
+  --hp-bright: #fff6e6;
+  --hp-muted: #98a0a6;
+  --hp-ember: #ff5a1f;
+  --hp-ember-2: #ffb23e;
+  --hp-head: "Exo 2", "Arial Narrow", sans-serif;
+  --hp-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+  --hp-cut: 14px;
+
+  color: var(--hp-text);
+  background: var(--hp-bg);
+  font-family: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: clip;
+}
+
+/* Declared on every element, so a smaller --hp-cut on a button reshapes its own corners. */
+.hp *,
+.hp *::before,
+.hp *::after {
+  box-sizing: border-box;
+  --hp-cut-shape: polygon(
+    var(--hp-cut) 0,
+    100% 0,
+    100% calc(100% - var(--hp-cut)),
+    calc(100% - var(--hp-cut)) 100%,
+    0 100%,
+    0 var(--hp-cut)
+  );
+}
+
+.hp a {
+  color: inherit;
+}
+
+/* Headings, buttons and names. Elements set their own size and tracking. */
+.hp h1,
+.hp h2,
+.hp h3,
+.hp-display {
+  font-family: var(--hp-head);
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+/* Small monospace captions: the line above a title, "Signature", roadmap states. */
+.hp-label {
+  font-family: var(--hp-mono);
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--hp-muted);
+}
+
+.hp h1,
+.hp h2,
+.hp h3 {
+  letter-spacing: 0.06em;
+  line-height: 1.1;
+  margin: 0;
+}
+
+.hp img {
+  display: block;
+  max-width: 100%;
+}
+
+.hp-wrap {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* A plate: the game's panel. Two clipped layers draw the hairline edge, since a border would be
+ cut off with the corners. */
+.hp-plate {
+  position: relative;
+  isolation: isolate;
+}
+
+.hp-plate::before,
+.hp-plate::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  clip-path: var(--hp-cut-shape);
+  transition: background-color 0.18s;
+}
+
+.hp-plate::before {
+  inset: 0;
+  background: var(--hp-line);
+}
+
+.hp-plate::after {
+  inset: 1px;
+  background: var(--hp-surface);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hp *,
+  .hp *::before,
+  .hp *::after {
+    transition: none !important;
+  }
+}

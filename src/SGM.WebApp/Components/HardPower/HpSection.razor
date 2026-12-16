@@ -1,0 +1,46 @@
+@* A page section: heading block and content in the centered column. *@
+<section id="@Id" class="hp-section @(Dark ? "hp-section-dark" : null) @Class">
+  <div class="hp-wrap">
+    @if (Eyebrow is not null)
+    {
+      <p class="hp-eyebrow hp-label">@Eyebrow</p>
+    }
+    <h2>@Title</h2>
+    @if (Lead is not null)
+    {
+      <p class="hp-lead">@Lead</p>
+    }
+    @ChildContent
+  </div>
+  @FullWidth
+</section>
+
+@code {
+
+  [Parameter, EditorRequired]
+  public required string Id { get; set; }
+
+  [Parameter, EditorRequired]
+  public required string Title { get; set; }
+
+  /// <summary>Small line above the title.</summary>
+  [Parameter]
+  public string? Eyebrow { get; set; }
+
+  [Parameter]
+  public string? Lead { get; set; }
+
+  [Parameter]
+  public bool Dark { get; set; }
+
+  [Parameter]
+  public string? Class { get; set; }
+
+  [Parameter]
+  public RenderFragment? ChildContent { get; set; }
+
+  /// <summary>Rendered after the column, for content that runs to the screen edges.</summary>
+  [Parameter]
+  public RenderFragment? FullWidth { get; set; }
+
+}

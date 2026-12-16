@@ -50,8 +50,14 @@ public sealed record GameMilestone
     public required string Name { get; init; }
     public required string Goal { get; init; }
 
-    /// <summary>"done", "now" or "next".</summary>
-    public required string State { get; init; }
+    public required MilestoneState State { get; init; }
+}
+
+public enum MilestoneState
+{
+    Done,
+    Now,
+    Next,
 }
 
 public sealed record GameLink
@@ -134,7 +140,7 @@ public static class HardPowerData
             Signature = "Target designation",
             Traits = ["The best sensors and precision weapons", "Strikes first and from range", "Air power"],
             Image = "images/hardpower/usa-abrams.webp",
-            },
+        },
         new()
         {
             Name = "Russia",
@@ -143,7 +149,7 @@ public static class HardPowerData
             Signature = "EW dominance and reactive armor",
             Traits = ["Tanks that survive the unsurvivable", "Massed artillery", "Makes drones and guided weapons unreliable"],
             Image = "images/hardpower/ru-tanks.webp",
-            },
+        },
         new()
         {
             Name = "China",
@@ -151,7 +157,7 @@ public static class HardPowerData
             Tagline = "An army that fights as one network",
             Signature = "Battle network",
             Traits = ["Fast, numerous production", "Drone swarms", "The heaviest rocket artillery"],
-            },
+        },
         new()
         {
             Name = "Ukraine",
@@ -159,7 +165,7 @@ public static class HardPowerData
             Tagline = "The drone army",
             Signature = "FPV warfare",
             Traits = ["Recon and strike drones at scale", "Trenches, mines and dug-in vehicles", "Foreign aid at key moments"],
-            },
+        },
         new()
         {
             Name = "Iran",
@@ -167,7 +173,7 @@ public static class HardPowerData
             Tagline = "Missiles, drones and hidden bases",
             Signature = "Hidden sites",
             Traits = ["Underground launchers", "One-way drone saturation", "Fast, light ground forces"],
-            },
+        },
         new()
         {
             Name = "North Korea",
@@ -175,7 +181,7 @@ public static class HardPowerData
             Tagline = "The fortress state",
             Signature = "Tunnel network",
             Traits = ["Mass conscript infantry", "The largest artillery park", "Hardened bunkers"],
-            },
+        },
     ];
 
     public static readonly GameUnit[] Units =
@@ -226,11 +232,11 @@ public static class HardPowerData
 
     public static readonly GameMilestone[] Roadmap =
     [
-        new() { Name = "Prototype", Goal = "The core loop: bases, supply, power, bots", State = "done" },
-        new() { Name = "Network prototype", Goal = "Dedicated servers, player hosts, reconnects", State = "done" },
-        new() { Name = "Vertical slice", Goal = "Final look, drones and EW, bots that build", State = "now" },
-        new() { Name = "Closed alpha", Goal = "Ranked 1v1 for invited testers, replays", State = "next" },
-        new() { Name = "Early Access", Goal = "USA, Russia and China on Steam", State = "next" },
+        new() { Name = "Prototype", Goal = "The core loop: bases, supply, power, bots", State = MilestoneState.Done },
+        new() { Name = "Network prototype", Goal = "Dedicated servers, player hosts, reconnects", State = MilestoneState.Done },
+        new() { Name = "Vertical slice", Goal = "Final look, drones and EW, bots that build", State = MilestoneState.Now },
+        new() { Name = "Closed alpha", Goal = "Ranked 1v1 for invited testers, replays", State = MilestoneState.Next },
+        new() { Name = "Early Access", Goal = "USA, Russia and China on Steam", State = MilestoneState.Next },
     ];
 
     public static readonly GameLink[] Links =

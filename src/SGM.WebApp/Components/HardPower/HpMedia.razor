@@ -1,0 +1,34 @@
+<HpSection Id="media" Eyebrow="Work-in-progress footage" Title="See it in action">
+  <div class="hp-videos">
+    @foreach (var video in HardPowerData.Videos)
+    {
+      <figure class="hp-video">
+        <video controls preload="none" playsinline poster="@video.Poster">
+          <source src="@video.Video" type="video/mp4" />
+        </video>
+        <figcaption>
+          <strong class="hp-display">@video.Title</strong>
+          <span>Music: @video.MusicCredit</span>
+        </figcaption>
+      </figure>
+    }
+  </div>
+
+  <div class="hp-gallery">
+    @for (var i = 0; i < HardPowerData.Shots.Length; i++)
+    {
+      var shot = HardPowerData.Shots[i];
+      var id = $"hp-shot-{i}";
+      <button type="button" class="hp-thumb" popovertarget="@id" aria-label="Enlarge: @shot.Caption">
+        <img src="@shot.Image" alt="@shot.Caption" loading="lazy" />
+      </button>
+      <div id="@id" popover class="hp-lightbox">
+        <img src="@shot.Image" alt="@shot.Caption" loading="lazy" />
+        <p>@shot.Caption</p>
+        <button type="button" class="hp-close" popovertarget="@id" popovertargetaction="hide" aria-label="Close">
+          <i class="fas fa-xmark" aria-hidden="true"></i>
+        </button>
+      </div>
+    }
+  </div>
+</HpSection>

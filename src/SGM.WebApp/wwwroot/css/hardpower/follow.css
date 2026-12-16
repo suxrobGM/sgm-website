@@ -1,0 +1,48 @@
+.hp-follow {
+  text-align: center;
+}
+
+.hp-follow .hp-lead {
+  margin-inline: auto;
+}
+
+.hp-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+}
+
+.hp-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 24px;
+  border: 1px solid var(--hp-line);
+  font-size: 14px;
+  letter-spacing: 0.12em;
+  text-decoration: none;
+  transition: border-color 0.15s, color 0.15s;
+}
+
+.hp a.hp-link:hover {
+  border-color: var(--hp-text);
+  color: var(--hp-bright);
+}
+
+.hp-link i {
+  font-size: 18px;
+}
+
+.hp-link.is-soon {
+  color: var(--hp-muted);
+}
+
+.hp-link em {
+  font-family: var(--hp-mono);
+  font-style: normal;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  padding: 1px 6px;
+  border: 1px solid var(--hp-line);
+}
