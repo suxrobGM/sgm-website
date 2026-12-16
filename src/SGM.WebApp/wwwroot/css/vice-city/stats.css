@@ -1,0 +1,125 @@
+.stats-section {
+  background:
+    radial-gradient(circle at 85% 0%, rgba(255, 138, 61, 0.35), transparent 40%),
+    radial-gradient(circle at 10% 90%, rgba(255, 79, 160, 0.22), transparent 45%),
+    linear-gradient(180deg, var(--navy-950) 0%, var(--navy-900) 60%, var(--plum-900) 100%);
+}
+
+.stats-layout {
+  display: grid;
+  grid-template-columns: minmax(260px, 400px) 1fr;
+  gap: clamp(32px, 5vw, 64px);
+  align-items: center;
+}
+
+.player-card {
+  position: relative;
+  /* The rotate property, not transform, so it composes with the .reveal transform */
+  rotate: -2.5deg;
+  border: 4px solid var(--ink);
+  border-radius: 6px;
+  background: var(--ink);
+  box-shadow: 0 0 0 3px #fff, 14px 14px 0 var(--aqua);
+}
+
+.player-card img {
+  width: 100%;
+  height: auto;
+  border-radius: 2px;
+}
+
+.player-card figcaption {
+  position: absolute;
+  left: -14px;
+  bottom: 18px;
+  padding: 4px 18px 6px 14px;
+  background: var(--pink);
+  border: 3px solid var(--ink);
+  font-family: var(--font-script);
+  font-size: 2rem;
+  line-height: 1;
+  color: #fff;
+  text-shadow: var(--outline-ink-thin);
+  transform: rotate(-4deg);
+}
+
+.player-card figcaption span {
+  display: block;
+  font-family: var(--font-game);
+  font-size: 0.7rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.stats-panel {
+  padding: clamp(24px, 4vw, 40px);
+}
+
+.stats-panel h3 {
+  font-family: var(--font-game);
+  font-weight: 400;
+  font-size: 2rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--pink-soft);
+  text-shadow: var(--outline-ink-thin);
+  margin-bottom: 14px;
+}
+
+.stats-panel p {
+  margin-bottom: 14px;
+}
+
+.stats-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 28px;
+  margin-top: 22px;
+  padding-top: 8px;
+  border-top: 2px solid rgba(255, 255, 255, 0.12);
+}
+
+.stats-list div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.16);
+}
+
+.stats-list dt {
+  font-family: var(--font-cond);
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--text-light-muted);
+}
+
+.stats-list dd {
+  font-family: var(--font-game);
+  font-size: 1.3rem;
+  letter-spacing: 0.5px;
+  color: var(--gold);
+  text-align: right;
+  white-space: nowrap;
+}
+
+@media (max-width: 900px) {
+  .stats-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .player-card {
+    max-width: 340px;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 680px) {
+  .stats-list {
+    grid-template-columns: 1fr;
+  }
+}

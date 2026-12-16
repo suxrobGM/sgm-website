@@ -64,3 +64,16 @@ img {
   background: var(--xp-selection);
   color: var(--xp-white);
 }
+
+@media (max-width: 768px) {
+  html {
+    font-size: 13px;
+  }
+}
+
+@media print {
+  body {
+    padding-bottom: 0;
+    background: var(--xp-white);
+  }
+}

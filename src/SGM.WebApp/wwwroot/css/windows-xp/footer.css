@@ -48,3 +48,9 @@
   font-size: 11px;
   color: var(--xp-text-muted);
 }
+
+@media (max-width: 768px) {
+  .xp-social-links {
+    gap: 8px;
+  }
+}

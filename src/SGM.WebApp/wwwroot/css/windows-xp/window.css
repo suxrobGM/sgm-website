@@ -193,24 +193,6 @@
   margin: 0 4px;
 }
 
-.xp-groupbox {
-  border: 1px solid var(--xp-btn-shadow);
-  border-radius: 4px;
-  padding: 16px 12px 12px;
-  margin: 8px 0;
-  position: relative;
-}
-
-.xp-groupbox-title {
-  position: absolute;
-  top: -9px;
-  left: 10px;
-  background: var(--xp-white);
-  padding: 0 6px;
-  font-size: 12px;
-  color: var(--xp-title-blue-light);
-}
-
 .xp-infobar {
   background: #ffffcc;
   border: 1px solid #e8e8a0;
@@ -225,63 +207,6 @@
 .xp-infobar i {
   color: #cc9900;
   font-size: 16px;
-}
-
-.xp-list-header {
-  display: flex;
-  background: var(--xp-gray);
-  border-bottom: 1px solid var(--xp-btn-shadow);
-  font-size: 12px;
-  user-select: none;
-}
-
-.xp-list-header-item {
-  padding: 3px 8px;
-  border-right: 1px solid var(--xp-btn-shadow);
-  border-left: 1px solid var(--xp-btn-highlight);
-  cursor: pointer;
-  flex-shrink: 0;
-}
-
-.xp-list-header-item:nth-child(1) {
-  flex: 1;
-}
-
-.xp-list-header-item:nth-child(2) {
-  width: 200px;
-}
-
-.xp-list-header-item:nth-child(3) {
-  width: 120px;
-}
-
-.xp-list-header-item:hover {
-  background: #e0ddd4;
-}
-
-.xp-welcome-banner {
-  background: linear-gradient(180deg, #4080d0, #2060b0);
-  color: var(--xp-white);
-  padding: 12px 20px;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 12px;
-  border-radius: 4px;
-}
-
-.xp-welcome-banner i {
-  font-size: 28px;
-}
-
-.xp-welcome-banner h3 {
-  font-size: 16px;
-  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
-}
-
-.xp-welcome-banner p {
-  font-size: 12px;
-  opacity: 0.9;
 }
 
 .xp-statusbar {
@@ -300,47 +225,77 @@
   gap: 4px;
 }
 
-.xp-progress-bar {
-  width: 120px;
-  height: 16px;
-  background: var(--xp-white);
-  border: 1px solid;
-  border-color: var(--xp-bevel-sunken);
-  padding: 2px;
-  flex-shrink: 0;
+.xp-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  list-style: none;
 }
 
-.xp-progress-fill {
-  height: 100%;
-  background: linear-gradient(180deg, var(--xp-title-blue-light), #2a5a8f);
-  border-radius: 1px;
-  position: relative;
-  overflow: hidden;
+.xp-tags li {
+  font-size: 10px;
+  background: var(--xp-gray);
+  border: 1px solid var(--xp-btn-shadow);
+  padding: 1px 6px;
+  border-radius: 2px;
+  color: #555;
 }
 
-/* Moving stripes, like the XP file-copy progress bar. */
-.xp-progress-fill::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: repeating-linear-gradient(90deg,
-      transparent,
-      transparent 6px,
-      rgba(255, 255, 255, 0.3) 6px,
-      rgba(255, 255, 255, 0.3) 8px);
+.xp-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
 }
 
-@keyframes xp-progress-animate {
-  0% {
-    background-position: 0 0;
-  }
+.xp-links a {
+  font-size: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
 
-  100% {
-    background-position: 30px 0;
+@media (max-width: 992px) {
+  .xp-content-area {
+    padding: 10px 15px 60px 15px;
   }
 }
 
-.xp-progress-animated .xp-progress-fill::after {
-  animation: xp-progress-animate 1s linear infinite;
-  background-size: 30px 100%;
+@media (max-width: 768px) {
+  .xp-content-area {
+    padding: 8px 8px 50px 8px;
+  }
+
+  .xp-window {
+    margin-bottom: 16px;
+    border-width: 2px;
+  }
+
+  .xp-titlebar {
+    min-height: 26px;
+    padding: 3px 6px;
+  }
+
+  .xp-titlebar-text {
+    font-size: 11px;
+  }
+
+  .xp-btn-minimize,
+  .xp-btn-maximize,
+  .xp-btn-close {
+    width: 18px;
+    height: 18px;
+    font-size: 9px;
+  }
+
+  .xp-window-body {
+    padding: 10px;
+  }
+}
+
+@media print {
+  .xp-window {
+    box-shadow: none;
+    border: 1px solid #ccc;
+    break-inside: avoid;
+  }
 }

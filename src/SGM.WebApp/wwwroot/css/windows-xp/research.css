@@ -1,0 +1,45 @@
+.xp-research-content .xp-tags {
+  margin-bottom: 6px;
+}
+
+.xp-research-list {
+  list-style: none;
+}
+
+.xp-research-item {
+  padding: 12px;
+  border-bottom: 1px solid var(--xp-btn-shadow);
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.xp-research-item:last-child {
+  border-bottom: none;
+}
+
+.xp-research-icon {
+  font-size: 28px;
+  color: var(--xp-title-blue-light);
+  flex-shrink: 0;
+  width: 36px;
+  text-align: center;
+}
+
+.xp-research-content {
+  flex: 1;
+}
+
+.xp-research-title {
+  font-size: 13px;
+  font-weight: bold;
+  color: var(--xp-title-blue-dark);
+  margin-bottom: 4px;
+}
+
+.xp-research-desc {
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--xp-text-soft);
+  margin-bottom: 6px;
+}

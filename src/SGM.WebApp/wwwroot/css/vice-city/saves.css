@@ -78,3 +78,15 @@
   color: var(--ink);
   background: var(--gold);
 }
+
+@media (max-width: 680px) {
+  .save {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .save-side {
+    align-items: flex-start;
+    text-align: left;
+  }
+}

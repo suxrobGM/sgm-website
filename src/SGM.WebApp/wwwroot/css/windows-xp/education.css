@@ -1,0 +1,48 @@
+.xp-education-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 12px;
+}
+
+.xp-education-card {
+  padding: 12px;
+  background: var(--xp-gray);
+  border: 1px solid var(--xp-btn-shadow);
+  border-radius: 2px;
+}
+
+.xp-education-degree {
+  font-size: 13px;
+  font-weight: bold;
+  color: var(--xp-title-blue-dark);
+  margin-bottom: 4px;
+}
+
+.xp-education-degree i {
+  margin-right: 6px;
+  color: var(--xp-title-blue-light);
+}
+
+.xp-education-school {
+  font-size: 12px;
+  color: var(--xp-text-soft);
+  margin-bottom: 2px;
+}
+
+.xp-education-date {
+  font-size: 11px;
+  color: var(--xp-text-muted);
+  margin-bottom: 4px;
+}
+
+.xp-education-gpa {
+  font-size: 11px;
+  font-weight: bold;
+  color: var(--xp-start-green);
+}
+
+@media (max-width: 992px) {
+  .xp-education-grid {
+    grid-template-columns: 1fr;
+  }
+}

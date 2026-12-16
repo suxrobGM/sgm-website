@@ -1,0 +1,82 @@
+.loadout-section {
+  background:
+    radial-gradient(circle at 50% 0%, rgba(47, 227, 212, 0.14), transparent 50%),
+    linear-gradient(180deg, var(--plum-900) 0%, var(--plum-800) 50%, var(--navy-900) 100%);
+}
+
+.loadout-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.loadout-card {
+  position: relative;
+  padding: 30px 24px 26px;
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.04);
+  border: 2px solid rgba(255, 255, 255, 0.12);
+  transition: border-color 0.2s, transform 0.2s, background 0.2s;
+}
+
+.loadout-card:hover {
+  border-color: var(--pink);
+  background: rgba(255, 79, 160, 0.07);
+  transform: translateY(-4px);
+}
+
+.loadout-slot {
+  position: absolute;
+  top: 12px;
+  left: 16px;
+  font-family: var(--font-game);
+  font-size: 1.6rem;
+  line-height: 1;
+  color: var(--gold);
+  text-shadow: var(--outline-ink-thin);
+}
+
+.loadout-icon {
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 16px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 1.8rem;
+  color: var(--ink);
+  background: radial-gradient(circle at 35% 30%, #fff, #dfe8ff 60%, #b6c4f0);
+  border: 3px solid var(--ink);
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.8);
+  transition: transform 0.3s;
+}
+
+.loadout-card:hover .loadout-icon {
+  transform: rotate(-12deg) scale(1.06);
+}
+
+.loadout-card h3 {
+  font-family: var(--font-game);
+  font-weight: 400;
+  font-size: 1.35rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.loadout-card .chips {
+  justify-content: center;
+}
+
+@media (max-width: 1100px) {
+  .loadout-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 680px) {
+  .loadout-grid {
+    grid-template-columns: 1fr;
+  }
+}

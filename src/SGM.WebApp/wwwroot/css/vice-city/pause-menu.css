@@ -167,52 +167,23 @@
   color: var(--aqua);
 }
 
-/* Shared ThemeSwitcher component, in the pause menu and footer */
-.vc .theme-switcher {
-  display: inline-flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 8px;
-  border-radius: 999px;
-  background: rgba(7, 10, 36, 0.6);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  align-self: flex-start;
-}
+@media (max-width: 680px) {
+  .pause-panel {
+    padding: 20px 20px 24px;
+    border-right: 0;
+    box-shadow: none;
+  }
 
-.vc .theme-switcher-label {
-  font-family: var(--font-cond);
-  font-weight: 600;
-  font-size: 0.8rem;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  color: var(--text-light-muted);
-  padding: 0 6px;
-}
+  .pause-list a {
+    grid-template-columns: 48px 1fr auto;
+    padding-left: 22px;
+  }
 
-.vc .theme-switcher-link {
-  font-family: var(--font-cond);
-  font-weight: 600;
-  font-size: 0.95rem;
-  color: var(--text-light);
-  text-decoration: none;
-  padding: 4px 12px;
-  border-radius: 999px;
-  border: 1px solid transparent;
-  transition: background 0.2s, color 0.2s;
-}
+  .pause-label {
+    font-size: 1.35rem;
+  }
 
-.vc .theme-switcher-link i {
-  margin-right: 5px;
-}
-
-.vc .theme-switcher-link:hover {
-  background: rgba(47, 227, 212, 0.15);
-  color: var(--aqua);
-}
-
-.vc .theme-switcher-link.active {
-  background: var(--pink);
-  color: #fff;
-  border-color: var(--ink);
+  .pause-game {
+    font-size: 1.1rem;
+  }
 }

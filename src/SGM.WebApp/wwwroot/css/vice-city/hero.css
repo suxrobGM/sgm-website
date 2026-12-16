@@ -190,3 +190,50 @@
   background: linear-gradient(90deg, var(--pink), var(--sunset), var(--gold));
   animation: loadingFill 3.2s cubic-bezier(0.4, 0, 0.2, 1) 0.3s forwards;
 }
+
+@media (max-width: 1100px) {
+  .loading {
+    width: min(460px, calc(100% - 400px));
+  }
+}
+
+@media (max-width: 900px) {
+  .loading {
+    display: none;
+  }
+
+  .hero-title-block {
+    padding-bottom: 120px;
+  }
+}
+
+@media (max-width: 680px) {
+  .hero-title-block {
+    padding: 0 16px 128px;
+  }
+
+  .hero-kicker {
+    font-size: 0.85rem;
+    letter-spacing: 4px;
+  }
+
+  .hero-tagline {
+    font-size: 0.95rem;
+    letter-spacing: 0.5px;
+    border-radius: 12px;
+  }
+
+  .hero-shade {
+    background: linear-gradient(180deg, rgba(7, 10, 36, 0.4) 0%, transparent 12%, transparent 28%, rgba(7, 10, 36, 0.75) 48%, rgba(7, 10, 36, 0.94) 100%);
+  }
+
+  .title-menu {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px 12px;
+  }
+
+  .title-menu-item {
+    font-size: 1.15rem;
+  }
+}

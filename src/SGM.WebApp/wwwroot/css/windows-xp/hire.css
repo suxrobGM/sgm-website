@@ -1,0 +1,126 @@
+.xp-hire-body {
+  display: flex;
+  gap: 20px;
+  padding: 20px;
+  align-items: flex-start;
+}
+
+.xp-hire-icon {
+  flex-shrink: 0;
+  padding: 10px;
+}
+
+.xp-hire-icon i {
+  font-size: 48px;
+  color: var(--xp-selection);
+}
+
+.xp-hire-content {
+  flex: 1;
+}
+
+.xp-availability-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #e8f5e9;
+  border: 1px solid var(--xp-online);
+  color: #2e7d32;
+  padding: 4px 12px;
+  border-radius: 3px;
+  font-size: 0.8rem;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.xp-status-dot {
+  width: 8px;
+  height: 8px;
+  background: var(--xp-online);
+  border-radius: 50%;
+  animation: xpPulse 2s ease-in-out infinite;
+}
+
+@keyframes xpPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+.xp-hire-content h3 {
+  margin: 8px 0 12px;
+  font-size: 1.1rem;
+  color: #003399;
+}
+
+.xp-services-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 15px;
+}
+
+.xp-service-item {
+  font-size: 0.85rem;
+  color: var(--xp-text-soft);
+  background: #f0f0f0;
+  padding: 4px 10px;
+  border: 1px solid #ccc;
+  border-radius: 2px;
+}
+
+.xp-hire-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+.xp-hire-buttons .xp-btn {
+  padding: 6px 16px;
+  font-size: 0.85rem;
+  text-decoration: none;
+  border-radius: 3px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.xp-hire-buttons .xp-btn-primary {
+  background: linear-gradient(to bottom, #4a90d9, var(--xp-selection));
+  color: var(--xp-white);
+  border: 1px solid #245dab;
+}
+
+.xp-hire-buttons .xp-btn-primary:hover {
+  background: linear-gradient(to bottom, #5a9ee0, #3a7ad5);
+}
+
+.xp-hire-buttons .xp-btn-default {
+  background: linear-gradient(to bottom, var(--xp-white), #e8e8e8);
+  color: var(--xp-text-soft);
+  border: 1px solid var(--xp-btn-shadow);
+}
+
+.xp-hire-buttons .xp-btn-default:hover {
+  background: linear-gradient(to bottom, #f0f0f0, #ddd);
+}
+
+@media (max-width: 768px) {
+  .xp-hire-body {
+    padding: 10px;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .xp-hire-buttons {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .xp-hire-buttons .xp-btn {
+    justify-content: center;
+  }
+
+  .xp-services-list {
+    justify-content: center;
+  }
+}

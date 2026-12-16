@@ -6,7 +6,7 @@
           Path="xp"
           Image="images/og/xp.jpg"
           ImageAlt="A Windows XP window with Sukhrob Ilyosbekov's portrait over the green-hill wallpaper">
-  <link rel="stylesheet" href="@AssetVersion.Url("css/windows-xp.css")" />
+  <ThemeStyles Folder="windows-xp" Files="Styles" />
 </PageHead>
 
 @* Content comes from Data/PortfolioData.cs; the desktop, quick launch and taskbar links from XpSections.cs. *@
@@ -27,3 +27,13 @@
 
 <ThemeSwitcher CurrentTheme="xp" />
 <XpTaskbar />
+
+@code {
+
+  private static readonly string[] Styles =
+  [
+    "variables", "base", "window", "desktop", "about", "hire", "skills", "experience", "research", "projects", "education", "contact",
+    "footer", "theme-switcher", "taskbar",
+  ];
+
+}

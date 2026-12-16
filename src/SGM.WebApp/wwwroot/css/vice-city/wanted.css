@@ -1,0 +1,120 @@
+.wanted-section {
+  color: var(--text-dark);
+  text-align: center;
+  background:
+    radial-gradient(rgba(26, 18, 64, 0.1) 1.2px, transparent 1.4px) 0 0 / 12px 12px,
+    linear-gradient(160deg, #ffc6df 0%, #ffd9c2 55%, #ffeec4 100%);
+}
+
+/* Police light bars along the edges */
+.wanted-section::before,
+.wanted-section::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 10px;
+  background: repeating-linear-gradient(90deg, #e8263f 0 80px, #2357ff 80px 160px);
+  opacity: 0.85;
+}
+
+.wanted-section::before {
+  top: 0;
+}
+
+.wanted-section::after {
+  bottom: 0;
+}
+
+.wanted-section.alarm::before,
+.wanted-section.alarm::after {
+  animation: sirens 0.6s steps(2, jump-none) infinite;
+}
+
+.wanted-banner {
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+.wanted-stars {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  font-size: clamp(2.2rem, 6vw, 3.4rem);
+  margin-bottom: 8px;
+}
+
+.wanted-stars i {
+  color: rgba(26, 18, 64, 0.12);
+  -webkit-text-stroke: 2px var(--ink);
+  transition: color 0.25s, transform 0.25s;
+}
+
+.wanted-stars i.on {
+  color: var(--gold);
+  transform: scale(1.08);
+  filter: drop-shadow(3px 3px 0 var(--ink));
+}
+
+.wanted-kicker {
+  font-family: var(--font-game);
+  font-size: 1.1rem;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: var(--navy-800);
+}
+
+.wanted-title {
+  font-family: var(--font-script);
+  font-weight: 400;
+  font-size: clamp(3rem, 8vw, 5.2rem);
+  line-height: 1.05;
+  color: var(--pink);
+  text-shadow: var(--outline-ink), 5px 6px 0 rgba(11, 8, 32, 0.35);
+  margin: 6px 0 14px;
+}
+
+.availability {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 18px;
+  border-radius: 999px;
+  background: var(--navy-900);
+  color: #fff;
+  font-family: var(--font-cond);
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-size: 0.95rem;
+}
+
+.pulse-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--money);
+  box-shadow: 0 0 0 0 rgba(91, 227, 127, 0.7);
+  animation: pulse 1.8s infinite;
+}
+
+.services {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin: 26px 0 30px;
+}
+
+.service-pill {
+  font-family: var(--font-cond);
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: 0.5px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--navy-800);
+  border: 2px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+}

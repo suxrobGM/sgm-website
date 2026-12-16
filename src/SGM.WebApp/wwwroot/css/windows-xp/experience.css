@@ -1,0 +1,148 @@
+.xp-explorer-layout {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  border: 1px solid var(--xp-btn-shadow);
+  min-height: 400px;
+}
+
+.xp-explorer-sidebar {
+  background: var(--xp-white);
+  border-right: 1px solid var(--xp-btn-shadow);
+  padding: 8px;
+  overflow-y: auto;
+}
+
+.xp-explorer-main {
+  background: var(--xp-white);
+  padding: 12px;
+  overflow-y: auto;
+}
+
+.xp-tree {
+  list-style: none;
+  font-size: 12px;
+}
+
+.xp-tree ul {
+  list-style: none;
+  padding-left: 18px;
+  border-left: 1px dotted #ccc;
+  margin-left: 7px;
+}
+
+.xp-tree-item {
+  padding: 2px 4px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+  border: 1px solid transparent;
+  margin: 1px 0;
+}
+
+.xp-tree-item:hover {
+  background: #e8e4db;
+}
+
+.xp-tree-item.selected {
+  background: var(--xp-selection);
+  color: var(--xp-white);
+  border: 1px dotted #8ab5e0;
+}
+
+.xp-tree-toggle {
+  width: 9px;
+  height: 9px;
+  border: 1px solid var(--xp-edge-dark);
+  background: var(--xp-white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 8px;
+  line-height: 1;
+  flex-shrink: 0;
+  font-family: monospace;
+}
+
+.xp-tree-icon {
+  color: var(--xp-folder);
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+.xp-tree-computer {
+  color: var(--xp-title-blue-light);
+}
+
+.xp-tree-drive {
+  color: #888;
+}
+
+.xp-job {
+  padding: 12px 0;
+}
+
+.xp-job + .xp-job {
+  margin-top: 16px;
+  padding-top: 28px;
+  border-top: 1px solid var(--xp-btn-shadow);
+}
+
+.xp-job-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.xp-job-title {
+  font-size: 14px;
+  font-weight: bold;
+  color: var(--xp-title-blue-dark);
+}
+
+.xp-job-company {
+  font-size: 12px;
+  color: #555;
+  margin-top: 2px;
+}
+
+.xp-job-date {
+  font-size: 11px;
+  color: var(--xp-white);
+  background: var(--xp-title-blue-light);
+  padding: 2px 8px;
+  border-radius: 2px;
+  white-space: nowrap;
+}
+
+.xp-job-description {
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--xp-text-soft);
+  margin-top: 8px;
+  padding: 8px;
+  background: var(--xp-gray);
+  border: 1px solid var(--xp-btn-shadow);
+}
+
+@media (max-width: 992px) {
+  .xp-explorer-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .xp-explorer-sidebar {
+    border-right: none;
+    border-bottom: 1px solid var(--xp-btn-shadow);
+    max-height: 200px;
+  }
+}
+
+@media (max-width: 768px) {
+  .xp-explorer-sidebar {
+    display: none;
+  }
+}

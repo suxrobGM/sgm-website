@@ -46,9 +46,14 @@ internal static class Setup
         {
             OnPrepareResponse = ctx =>
             {
-                // Resume PDFs are replaced in place, and theme stylesheets pull in their parts through
-                // unversioned @import URLs, so force revalidation; unchanged files still 304 via ETag.
-                if (RevalidatedExtensions.Contains(Path.GetExtension(ctx.File.Name)))
+                // StaticAssetVersion URLs change with the file's content, so browsers can keep them for good.
+                // Without a version, files that get replaced in place (such as a resume PDF someone
+                // bookmarked) must be revalidated; unchanged files still 304 via ETag.
+                if (ctx.Context.Request.Query.ContainsKey(StaticAssetVersion.QueryKey))
+                {
+                    ctx.Context.Response.Headers.CacheControl = "public, max-age=31536000, immutable";
+                }
+                else if (RevalidatedExtensions.Contains(Path.GetExtension(ctx.File.Name)))
                 {
                     ctx.Context.Response.Headers.CacheControl = "no-cache, must-revalidate";
                 }

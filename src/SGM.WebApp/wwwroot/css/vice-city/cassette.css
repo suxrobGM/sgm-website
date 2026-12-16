@@ -230,3 +230,11 @@
 .cassette-player.playing .cassette-label {
   box-shadow: 0 0 10px rgba(255, 79, 160, 0.2);
 }
+
+@media (max-width: 680px) {
+  .cassette-floating {
+    right: 8px;
+    bottom: 8px;
+    transform: scale(0.5);
+  }
+}

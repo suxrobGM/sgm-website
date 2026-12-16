@@ -9,6 +9,8 @@ namespace SGM.WebApp.Services;
 /// </summary>
 public sealed class StaticAssetVersion(IWebHostEnvironment env)
 {
+    public const string QueryKey = "v";
+
     private readonly ConcurrentDictionary<string, (DateTime Modified, string Hash)> _cache = new();
 
     public string Url(string relativePath)
@@ -27,7 +29,7 @@ public sealed class StaticAssetVersion(IWebHostEnvironment env)
             _cache[relativePath] = entry;
         }
 
-        return $"{relativePath}?v={entry.Hash}";
+        return $"{relativePath}?{QueryKey}={entry.Hash}";
     }
 
     private static string Hash(string path)

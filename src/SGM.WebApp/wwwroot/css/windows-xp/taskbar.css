@@ -206,3 +206,42 @@
   white-space: nowrap;
   padding-left: 8px;
 }
+
+@media (max-width: 992px) {
+  .xp-task-btn {
+    max-width: 120px;
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 768px) {
+  .xp-taskbar {
+    height: 32px;
+  }
+
+  .xp-start-btn {
+    font-size: 11px;
+    height: 26px;
+    padding: 2px 8px 2px 4px;
+  }
+
+  .xp-start-text,
+  .xp-quick-launch,
+  .xp-task-area {
+    display: none;
+  }
+
+  .xp-system-tray {
+    margin-left: auto;
+  }
+
+  .xp-clock {
+    font-size: 10px;
+  }
+}
+
+@media print {
+  .xp-taskbar {
+    display: none;
+  }
+}

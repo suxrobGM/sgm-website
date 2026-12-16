@@ -1,0 +1,156 @@
+.xp-list-header {
+  display: flex;
+  background: var(--xp-gray);
+  border-bottom: 1px solid var(--xp-btn-shadow);
+  font-size: 12px;
+  user-select: none;
+}
+
+.xp-list-header-item {
+  padding: 3px 8px;
+  border-right: 1px solid var(--xp-btn-shadow);
+  border-left: 1px solid var(--xp-btn-highlight);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.xp-list-header-item:nth-child(1) {
+  flex: 1;
+}
+
+.xp-list-header-item:nth-child(2) {
+  width: 200px;
+}
+
+.xp-list-header-item:nth-child(3) {
+  width: 120px;
+}
+
+.xp-list-header-item:hover {
+  background: #e0ddd4;
+}
+
+.xp-progress-bar {
+  width: 120px;
+  height: 16px;
+  background: var(--xp-white);
+  border: 1px solid;
+  border-color: var(--xp-bevel-sunken);
+  padding: 2px;
+  flex-shrink: 0;
+}
+
+.xp-progress-fill {
+  height: 100%;
+  background: linear-gradient(180deg, var(--xp-title-blue-light), #2a5a8f);
+  border-radius: 1px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Moving stripes, like the XP file-copy progress bar. */
+.xp-progress-fill::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(90deg,
+      transparent,
+      transparent 6px,
+      rgba(255, 255, 255, 0.3) 6px,
+      rgba(255, 255, 255, 0.3) 8px);
+}
+
+@keyframes xp-progress-animate {
+  0% {
+    background-position: 0 0;
+  }
+
+  100% {
+    background-position: 30px 0;
+  }
+}
+
+.xp-progress-animated .xp-progress-fill::after {
+  animation: xp-progress-animate 1s linear infinite;
+  background-size: 30px 100%;
+}
+
+.xp-program-list {
+  border: 1px solid var(--xp-btn-shadow);
+  background: var(--xp-white);
+}
+
+.xp-program-item {
+  display: flex;
+  align-items: center;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--xp-hover);
+  gap: 12px;
+  cursor: default;
+}
+
+.xp-program-item:nth-child(even) {
+  background: #f6f3eb;
+}
+
+.xp-program-item:hover {
+  background: var(--xp-selection);
+  color: var(--xp-white);
+}
+
+.xp-program-item:hover .xp-program-name,
+.xp-program-item:hover .xp-program-icon,
+.xp-program-item:hover .xp-tags li {
+  color: var(--xp-white);
+}
+
+.xp-program-icon {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  color: var(--xp-title-blue-light);
+  flex-shrink: 0;
+}
+
+.xp-program-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.xp-program-name {
+  font-size: 13px;
+  font-weight: bold;
+  color: var(--xp-text);
+}
+
+.xp-program-info .xp-tags {
+  margin-top: 4px;
+}
+
+.xp-program-item:hover .xp-tags li {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+@media (max-width: 768px) {
+  .xp-program-item {
+    flex-wrap: wrap;
+  }
+
+  .xp-progress-bar {
+    width: 80px;
+  }
+}
+
+@media (max-width: 480px) {
+  .xp-program-icon {
+    display: none;
+  }
+
+  .xp-progress-bar {
+    width: 60px;
+  }
+}

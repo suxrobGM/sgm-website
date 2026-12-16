@@ -85,3 +85,13 @@ ul {
   border-radius: 10px;
   border: 2px solid var(--navy-950);
 }
+
+@media (max-width: 680px) {
+  body {
+    font-size: 16px;
+  }
+
+  .container {
+    padding: 0 16px;
+  }
+}

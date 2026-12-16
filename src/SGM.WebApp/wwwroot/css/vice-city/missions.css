@@ -166,3 +166,26 @@
   border-color: rgba(47, 227, 212, 0.55);
   box-shadow: 0 0 0 1px rgba(47, 227, 212, 0.25), 0 0 40px rgba(47, 227, 212, 0.12);
 }
+
+@media (max-width: 900px) {
+  .mission {
+    grid-template-columns: 170px 1fr;
+    gap: 20px;
+  }
+}
+
+@media (max-width: 680px) {
+  .mission {
+    grid-template-columns: 1fr;
+    padding: 16px;
+  }
+
+  .mission-art {
+    aspect-ratio: 16 / 10;
+  }
+
+  .mission-stamp {
+    top: -14px;
+    right: 10px;
+  }
+}

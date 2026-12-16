@@ -162,3 +162,36 @@ nav.footer-col ul {
   font-size: 0.92rem;
   color: var(--text-light-muted);
 }
+
+/* Below this width the content column reaches the fixed radar and cassette, so clear them. */
+@media (max-width: 1460px) {
+  .footer-credits {
+    padding-bottom: 120px;
+  }
+}
+
+@media (max-width: 900px) {
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .footer-brand {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 680px) {
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .footer-credits {
+    padding-bottom: 130px;
+  }
+}
