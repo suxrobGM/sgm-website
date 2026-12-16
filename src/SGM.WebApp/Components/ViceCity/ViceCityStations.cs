@@ -18,7 +18,7 @@ public static class ViceCityStations
 {
     public static readonly IReadOnlyList<ViceCityStation> All =
     [
-        new("home", "88.1", "Title Screen", "Start", "fa-solid fa-play"),
+        new("home", "88.1", "Vice City", "Start", "fa-solid fa-play"),
         new("about", "91.3", "About", "Stats", "fa-solid fa-user"),
         new("hire", "93.5", "Hire Me", "Wanted Level", "fa-solid fa-star", "blip-star"),
         new("skills", "95.7", "Tech Stack", "Loadout", "fa-solid fa-wrench"),

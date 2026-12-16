@@ -33,7 +33,8 @@
   <HeadOutlet/>
 </head>
 
-<body>
+@* Each page has its own styles and scripts, so links do a full load. Forms can still post in place. *@
+<body data-enhance-nav="false">
 <Routes/>
 <script src="_framework/blazor.web.js"></script>
 <script src="@AssetVersion.Url("js/site.js")"></script>

@@ -11,7 +11,6 @@
     }
     @ChildContent
   </div>
-  @FullWidth
 </section>
 
 @code {
@@ -37,9 +36,5 @@
 
   [Parameter]
   public RenderFragment? ChildContent { get; set; }
-
-  /// <summary>Content that runs to the screen edges, below the column.</summary>
-  [Parameter]
-  public RenderFragment? FullWidth { get; set; }
 
 }

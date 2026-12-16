@@ -1,17 +1,15 @@
 <HpSection Id="arsenal" Dark Eyebrow="Real equipment, true proportions" Title="The arsenal"
            Lead="Every unit is modeled on real equipment at true proportions.">
-  <FullWidth>
-    <div class="hp-units" tabindex="0" aria-label="Units">
-      @foreach (var unit in HardPowerData.Units)
-      {
-        <figure class="hp-unit">
-          <img src="@unit.Image" alt="@unit.Name" width="200" height="200" loading="lazy" />
-          <figcaption>
-            <strong class="hp-display">@unit.Name</strong>
-            <span>@unit.Role</span>
-          </figcaption>
-        </figure>
-      }
-    </div>
-  </FullWidth>
+  <div class="hp-units" tabindex="0" aria-label="Units">
+    @foreach (var unit in HardPowerData.Units)
+    {
+      <figure class="hp-unit">
+        <img src="@unit.Image" alt="@unit.Name" width="200" height="200" loading="lazy" />
+        <figcaption>
+          <strong class="hp-display">@unit.Name</strong>
+          <span>@unit.Role</span>
+        </figcaption>
+      </figure>
+    }
+  </div>
 </HpSection>

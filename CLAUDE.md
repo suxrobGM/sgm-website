@@ -78,9 +78,11 @@ for its stylesheets, and a link in `ThemeSwitcher`.
 - **Contact form** is a static form with an enhanced POST. `site.js` catches the submit in the
   capture phase, fetches a reCAPTCHA token into the hidden field, then resubmits. The server
   verifies the token and HTML-encodes the message. Don't give it an interactive render mode.
-- **reCAPTCHA** is loaded by `site.js` only on pages with the contact form. Blazor's page merge (enhanced
-  form posts and navigation) deletes elements it didn't render, so the widget lives in a `data-permanent`
-  container; without it the second submit hangs. The badge is hidden in `App.razor`; `ContactForm` shows
+- **Links do full page loads.** `data-enhance-nav="false"` on `<body>` turns off Blazor's in-place navigation,
+  which kept the last page's scripts (and the Vice City music) running. Enhanced form posts still work.
+- **reCAPTCHA** is loaded by `site.js` once the contact form is within a screen of the viewport. Blazor's
+  page merge after an enhanced form post deletes elements it didn't render, so the widget lives in a
+  `data-permanent` container; without it the second submit hangs. The badge is hidden in `App.razor`; `ContactForm` shows
   the required notice instead.
 - **Comments** stay short: one line, only what the code doesn't say.
 - **Caching.** `StaticAssetVersion.Url()` adds a content hash (`?v=`), and `Setup.cs` lets browsers cache

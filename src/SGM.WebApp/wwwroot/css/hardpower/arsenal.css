@@ -2,9 +2,7 @@
 .hp-units {
   display: flex;
   gap: 14px;
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 4px 24px 22px;
+  padding: 4px 0 22px;
   overflow-x: auto;
   scroll-snap-type: x proximity;
   scrollbar-color: var(--hp-line) transparent;

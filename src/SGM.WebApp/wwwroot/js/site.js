@@ -3,7 +3,10 @@
 /** @type {HTMLAudioElement | null} */
 let vcAudio = null;
 
-/** Called from the onclick in CassettePlayer.razor. */
+/**
+ * Called from the onclick in CassettePlayer.razor.
+ * @returns {void}
+ */
 function toggleVcMusic() {
   const btn = document.getElementById("cassetteBtnIcon");
   const player = document.getElementById("cassettePlayer");
@@ -36,7 +39,10 @@ let recaptchaScript = null;
 /** @type {{ container: HTMLElement, id: number } | null} */
 let recaptchaWidget = null;
 
-/** Adds the script once; retries after a failed load. */
+/**
+ * Adds the script once; retries after a failed load.
+ * @returns {Promise<void>}
+ */
 function loadRecaptcha() {
   recaptchaScript ??= new Promise((resolve, reject) => {
     const script = document.createElement("script");
@@ -51,7 +57,11 @@ function loadRecaptcha() {
   return recaptchaScript;
 }
 
-/** Renders the invisible widget once per container and returns its id. */
+/**
+ * Renders the invisible widget once per container and returns its id.
+ * @param {string} siteKey
+ * @returns {Promise<number>}
+ */
 async function getRecaptchaWidget(siteKey) {
   await loadRecaptcha();
   const container = document.getElementById("recaptchaWidget");
@@ -61,14 +71,31 @@ async function getRecaptchaWidget(siteKey) {
   return recaptchaWidget.id;
 }
 
+/**
+ * @param {string} siteKey
+ * @returns {Promise<string>}
+ */
 async function getRecaptchaToken(siteKey) {
   return grecaptcha.enterprise.execute(await getRecaptchaWidget(siteKey), { action: "contact" });
 }
 
-/** Loads reCAPTCHA early, only on pages with the form. */
+/**
+ * Loads reCAPTCHA once the form is within a screen of the viewport.
+ * @returns {void}
+ */
 function initContactForm() {
   const form = document.querySelector("form[data-recaptcha-key]");
-  if (form) getRecaptchaWidget(form.dataset.recaptchaKey).catch(console.error);
+  if (!form) return;
+
+  const observer = new IntersectionObserver(
+    ([entry]) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      getRecaptchaWidget(form.dataset.recaptchaKey).catch(console.error);
+    },
+    { rootMargin: "100% 0px" },
+  );
+  observer.observe(form);
 }
 
 /** Adds a reCAPTCHA token, then resubmits. Runs in the capture phase, before Blazor sees the submit. */
@@ -100,7 +127,12 @@ document.addEventListener(
   true,
 );
 
-/** Blazor re-renders the form after the post, which resets the busy state. */
+/**
+ * Blazor re-renders the form after the post, which resets the busy state.
+ * @param {HTMLFormElement} form
+ * @param {boolean} busy
+ * @returns {void}
+ */
 function setFormBusy(form, busy) {
   const button = form.querySelector('button[type="submit"]');
   button.disabled = busy;
@@ -109,7 +141,10 @@ function setFormBusy(form, busy) {
   button.querySelector(".btn-busy-label").hidden = !busy;
 }
 
-/** Browsers block autoplay, so the startup sound waits for the first click or keypress. */
+/**
+ * Browsers block autoplay, so the startup sound waits for the first click or keypress.
+ * @returns {void}
+ */
 function playXpStartupSound() {
   let played = false;
 
@@ -125,7 +160,11 @@ function playXpStartupSound() {
   document.addEventListener("keydown", play, { once: true });
 }
 
-/** @param {HTMLElement} clockEl */
+/**
+ * Shows the local time, refreshed every 30 seconds.
+ * @param {HTMLElement} clockEl
+ * @returns {void}
+ */
 function startXpClock(clockEl) {
   const update = () => {
     const now = new Date();
@@ -140,7 +179,10 @@ function startXpClock(clockEl) {
   setInterval(update, 30000);
 }
 
-/** A no-op off the XP page or once started. */
+/**
+ * A no-op off the XP page or once started.
+ * @returns {void}
+ */
 function initXpPage() {
   const clockEl = document.getElementById("xpClock");
   if (!clockEl || clockEl.dataset.started) return;
@@ -149,7 +191,10 @@ function initXpPage() {
   playXpStartupSound();
 }
 
-/** Runs on full loads and after Blazor enhanced navigation. */
+/**
+ * Runs on full loads and after enhanced form posts.
+ * @returns {void}
+ */
 function initPage() {
   initContactForm();
   initXpPage();
