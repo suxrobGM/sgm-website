@@ -70,5 +70,5 @@ trees, glossy reflective surfaces".
   the card art. Keep the subject in the left half and center.
 - On phones, mission art is cropped to 16:10, so keep the subject in the middle band.
 - For OG cards, keep text and faces out of the top and bottom 110px of the 1024px source, since
-  the 630px crop cuts them off. They're JPG because some scrapers skip WebP. Each page adds its
-  card with `<OgImage>` inside `<HeadContent>`.
+  the 630px crop cuts them off. They're JPG because some scrapers skip WebP. Each page passes
+  its card to `PageHead` as `Image`, with an `ImageAlt`.
