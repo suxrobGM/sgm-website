@@ -1,6 +1,8 @@
 using System.ComponentModel.DataAnnotations;
 using System.Net;
 using Microsoft.AspNetCore.Components;
+using Microsoft.Extensions.Options;
+using SGM.WebApp.Options;
 using SGM.WebApp.Services;
 
 namespace SGM.WebApp.Components.Shared;
@@ -13,8 +15,8 @@ public partial class ContactForm
     [Inject]
     private ICaptchaService CaptchaService { get; set; } = null!;
 
-    [Parameter]
-    public string CaptchaSiteKey { get; set; } = string.Empty;
+    [Inject]
+    private IOptions<GoogleRecaptchaOptions> RecaptchaOptions { get; set; } = null!;
 
     [SupplyParameterFromForm(FormName = "contact")]
     private EmailInputModel? EmailInput { get; set; }

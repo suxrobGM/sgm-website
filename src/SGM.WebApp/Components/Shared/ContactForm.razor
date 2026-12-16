@@ -1,8 +1,7 @@
-@* Plain server-rendered form (enhanced POST), so there is no live circuit to drop.
-   site.js fills the hidden reCAPTCHA token on submit; the server verifies it in HandleSubmit. *@
+@* Static form with an enhanced POST. site.js fills in the reCAPTCHA token. *@
 <div class="contact-form">
   <EditForm Model="EmailInput" OnValidSubmit="HandleSubmit" FormName="contact" method="post" Enhance
-            data-recaptcha-key="@CaptchaSiteKey">
+            data-recaptcha-key="@RecaptchaOptions.Value.SiteKey">
     <DataAnnotationsValidator/>
 
     @if (!string.IsNullOrEmpty(StatusMessage))
@@ -40,7 +39,7 @@
 
     <InputText type="hidden" @bind-Value="EmailInput!.RecaptchaToken" data-recaptcha-token/>
 
-    <button type="submit" class="btn btn-primary btn-glow">
+    <button type="submit" class="btn btn-primary">
       <span class="btn-loading" aria-hidden="true" hidden></span>
       <span class="btn-label">Send Message</span>
     </button>
@@ -51,4 +50,7 @@
       <ExternalLink Href="https://policies.google.com/terms">Terms of Service</ExternalLink> apply.
     </p>
   </EditForm>
+
+  @* data-permanent keeps the widget when Blazor merges a form post into the page. *@
+  <div id="recaptchaWidget" data-permanent></div>
 </div>

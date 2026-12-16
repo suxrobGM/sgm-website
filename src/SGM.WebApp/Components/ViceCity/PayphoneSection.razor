@@ -19,14 +19,7 @@
     </div>
     <div class="call-panel menu-panel reveal">
       <p class="call-status"><span class="call-dot"></span> Incoming call: leave a message</p>
-      <ContactForm CaptchaSiteKey="@CaptchaSiteKey" />
+      <ContactForm />
     </div>
   </div>
 </StationSection>
-
-@code {
-
-  [Parameter, EditorRequired]
-  public required string CaptchaSiteKey { get; set; }
-
-}

@@ -219,8 +219,7 @@
   }
 }
 
-.xp-contact-form-wrapper .validation-error,
-.xp-contact-form-wrapper .validation-message {
+.xp-contact-form-wrapper .validation-error {
   font-size: 11px;
   color: var(--xp-error);
   display: block;

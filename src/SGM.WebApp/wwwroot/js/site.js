@@ -3,7 +3,7 @@
 /** @type {HTMLAudioElement | null} */
 let vcAudio = null;
 
-/** Plays or pauses the Vice City theme music. Called from the inline onclick in ViceCity/CassettePlayer.razor. */
+/** Called from the onclick in CassettePlayer.razor. */
 function toggleVcMusic() {
   const btn = document.getElementById("cassetteBtnIcon");
   const player = document.getElementById("cassettePlayer");
@@ -30,11 +30,48 @@ function toggleVcMusic() {
   }
 }
 
-/**
- * Contact form: before each submit, fetches a fresh reCAPTCHA token into the hidden field, then
- * resubmits so Blazor's enhanced form post carries it. The server verifies the token.
- * Runs in the capture phase so it sees the submit before Blazor does.
- */
+/** @type {Promise<void> | null} */
+let recaptchaScript = null;
+
+/** @type {{ container: HTMLElement, id: number } | null} */
+let recaptchaWidget = null;
+
+/** Adds the script once; retries after a failed load. */
+function loadRecaptcha() {
+  recaptchaScript ??= new Promise((resolve, reject) => {
+    const script = document.createElement("script");
+    script.src = "https://www.google.com/recaptcha/enterprise.js?render=explicit";
+    script.onload = () => grecaptcha.enterprise.ready(resolve);
+    script.onerror = () => {
+      recaptchaScript = null;
+      reject(new Error("The reCAPTCHA script did not load"));
+    };
+    document.head.append(script);
+  });
+  return recaptchaScript;
+}
+
+/** Renders the invisible widget once per container and returns its id. */
+async function getRecaptchaWidget(siteKey) {
+  await loadRecaptcha();
+  const container = document.getElementById("recaptchaWidget");
+  if (recaptchaWidget?.container !== container) {
+    recaptchaWidget = { container, id: grecaptcha.enterprise.render(container, { sitekey: siteKey, size: "invisible" }) };
+  }
+  return recaptchaWidget.id;
+}
+
+async function getRecaptchaToken(siteKey) {
+  return grecaptcha.enterprise.execute(await getRecaptchaWidget(siteKey), { action: "contact" });
+}
+
+/** Loads reCAPTCHA early, only on pages with the form. */
+function initContactForm() {
+  const form = document.querySelector("form[data-recaptcha-key]");
+  if (form) getRecaptchaWidget(form.dataset.recaptchaKey).catch(console.error);
+}
+
+/** Adds a reCAPTCHA token, then resubmits. Runs in the capture phase, before Blazor sees the submit. */
 document.addEventListener(
   "submit",
   async (e) => {
@@ -102,7 +139,7 @@ function startXpClock(clockEl) {
   setInterval(update, 30000);
 }
 
-/** Runs on full loads and after enhanced navigation; a no-op off the XP page or once started. */
+/** A no-op off the XP page or once started. */
 function initXpPage() {
   const clockEl = document.getElementById("xpClock");
   if (!clockEl || clockEl.dataset.started) return;
@@ -111,5 +148,11 @@ function initXpPage() {
   playXpStartupSound();
 }
 
-document.addEventListener("DOMContentLoaded", initXpPage);
-Blazor.addEventListener("enhancedload", initXpPage);
+/** Runs on full loads and after Blazor enhanced navigation. */
+function initPage() {
+  initContactForm();
+  initXpPage();
+}
+
+document.addEventListener("DOMContentLoaded", initPage);
+Blazor.addEventListener("enhancedload", initPage);

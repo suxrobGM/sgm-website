@@ -1,5 +1,4 @@
 @page "/"
-@inherits HomePageBase
 
 <PageHead Title="Sukhrob Ilyosbekov | Machine Learning Engineer & CV Researcher"
           Description="@PortfolioData.PageDescription"
@@ -9,12 +8,12 @@
   <link rel="preload" as="image" href="images/vc/vc-hero-desktop.webp" media="(min-width: 769px), (orientation: landscape)" fetchpriority="high" />
   <link rel="preload" as="image" href="images/vc/vc-hero-mobile.webp" media="(max-width: 768px) and (orientation: portrait)" fetchpriority="high" />
   <link
-    href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@500;600;700&family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Mr+Dafoe&family=Permanent+Marker&family=VT323&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@500;600;700&family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Mr+Dafoe&family=Permanent+Marker&display=swap"
     rel="stylesheet" />
   <ThemeStyles Folder="vice-city" Files="Styles" />
 </PageHead>
 
-@* Content comes from Data/PortfolioData.cs; behavior is in wwwroot/js/vice-city.js. *@
+@* Content: Data/PortfolioData.cs. Behavior: js/vice-city.js. *@
 <div class="vc" data-vc>
   <div class="vc-grain" aria-hidden="true"></div>
   <Hud />
@@ -29,7 +28,7 @@
     <TapesSection />
     <PropertiesSection />
     <SavesSection />
-    <PayphoneSection CaptchaSiteKey="@CaptchaSiteKey" />
+    <PayphoneSection />
   </main>
 
   <Footer />

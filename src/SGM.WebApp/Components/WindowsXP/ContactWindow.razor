@@ -28,16 +28,9 @@
       <div class="xp-contact-form-wrapper">
         <div class="xp-groupbox">
           <span class="xp-groupbox-title">Send a Message</span>
-          <ContactForm CaptchaSiteKey="@CaptchaSiteKey" />
+          <ContactForm />
         </div>
       </div>
     </div>
   </div>
 </XpWindow>
-
-@code {
-
-  [Parameter, EditorRequired]
-  public required string CaptchaSiteKey { get; set; }
-
-}

@@ -1,5 +1,4 @@
 @page "/xp"
-@inherits HomePageBase
 
 <PageHead Title="Sukhrob Ilyosbekov | ML Engineer (Windows XP)"
           Description="@PortfolioData.PageDescription"
@@ -9,7 +8,7 @@
   <ThemeStyles Folder="windows-xp" Files="Styles" />
 </PageHead>
 
-@* Content comes from Data/PortfolioData.cs; the desktop, quick launch and taskbar links from XpSections.cs. *@
+@* Content: Data/PortfolioData.cs. *@
 <div class="xp-bliss-bg"></div>
 <XpDesktop />
 
@@ -21,7 +20,7 @@
   <ResearchWindow />
   <ProjectsWindow />
   <EducationWindow />
-  <ContactWindow CaptchaSiteKey="@CaptchaSiteKey" />
+  <ContactWindow />
   <XpFooter />
 </div>
 

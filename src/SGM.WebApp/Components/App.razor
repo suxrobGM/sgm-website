@@ -1,6 +1,3 @@
-@using Microsoft.Extensions.Options
-@using SGM.WebApp.Options
-@inject IOptions<GoogleRecaptchaOptions> RecaptchaOptions
 @inject StaticAssetVersion AssetVersion
 
 <!DOCTYPE html>
@@ -9,8 +6,7 @@
 <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  @* Title, description, og:title and og:image are per-page. Setting them here too would shadow
-     those values: a static tag precedes HeadOutlet, and the first one wins. *@
+  @* Per-page tags come from PageHead; a duplicate here would win over them. *@
   <meta name="keywords"
         content="Sukhrob Ilyosbekov, Full Stack Developer, AI Researcher, Computer Vision, Deep Learning, .NET Developer, React, Python, Machine Learning, Software Engineer"/>
   <meta name="author" content="Sukhrob Ilyosbekov"/>
@@ -42,14 +38,6 @@
 <script src="_framework/blazor.web.js"></script>
 <script src="@AssetVersion.Url("js/site.js")"></script>
 <script type="module" src="@AssetVersion.Url("js/vice-city.js")"></script>
-<script src="https://www.google.com/recaptcha/enterprise.js?render=@RecaptchaOptions.Value.SiteKey" async defer></script>
-<script>
-  window.getRecaptchaToken = (siteKey) => new Promise((resolve, reject) => {
-    grecaptcha.enterprise.ready(() => {
-      grecaptcha.enterprise.execute(siteKey, {action: "contact"}).then(resolve, reject);
-    });
-  });
-</script>
 </body>
 
 </html>

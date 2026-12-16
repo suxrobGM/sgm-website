@@ -12,8 +12,7 @@ public sealed class RecaptchaEnterpriseService(
 {
     private readonly GoogleRecaptchaOptions _options = options.Value;
 
-    // Created on first use, not in the constructor: the contact form is on the home pages, so a missing
-    // key file would otherwise fail the whole page. PublicationOnly retries after a failure.
+    // Lazy so that a missing key file fails the form, not the page. PublicationOnly retries after a failure.
     private readonly Lazy<RecaptchaEnterpriseServiceClient> _client = new(
         () => new RecaptchaEnterpriseServiceClientBuilder
         {
@@ -37,10 +36,19 @@ public sealed class RecaptchaEnterpriseService(
                 Assessment = new Assessment { Event = new Event { SiteKey = _options.SiteKey, Token = token } }
             });
 
-            // The token must be valid and issued for the contact form's action. Scores of 0.1-0.3 are likely bots.
-            return response.TokenProperties.Valid &&
-                   response.TokenProperties.Action == "contact" &&
-                   response.RiskAnalysis.Score >= 0.5;
+            // Scores of 0.1-0.3 are likely bots.
+            var tokenProperties = response.TokenProperties;
+            var score = response.RiskAnalysis?.Score ?? 0;
+            var passed = tokenProperties.Valid && tokenProperties.Action == "contact" && score >= 0.5;
+
+            if (!passed)
+            {
+                logger.LogWarning(
+                    "reCAPTCHA rejected a message: valid {Valid} ({InvalidReason}), action '{Action}', score {Score}",
+                    tokenProperties.Valid, tokenProperties.InvalidReason, tokenProperties.Action, score);
+            }
+
+            return passed;
         }
         catch (Exception ex)
         {

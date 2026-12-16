@@ -45,7 +45,6 @@
   resize: vertical;
 }
 
-.validation-message,
 .validation-error {
   margin-top: 4px;
   font-size: 0.9rem;

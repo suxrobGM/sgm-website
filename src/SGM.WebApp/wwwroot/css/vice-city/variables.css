@@ -12,16 +12,13 @@
   --pink: #ff4fa0;
   --pink-hot: #ff2f8e;
   --pink-soft: #ffa3cd;
-  --pink-pale: #ffe0ee;
   --aqua: #2fe3d4;
   --aqua-soft: #a3f4ec;
-  --sky: #7cc8ff;
   --sunset: #ff8a3d;
   --sunset-soft: #ffc29a;
   --gold: #ffcc4d;
   --gold-soft: #ffe7a3;
   --lavender: #c9b6ff;
-  --sand: #ffeccd;
   --money: #5be37f;
 
   /* Text */
@@ -41,7 +38,6 @@
   --font-game: 'Anton', 'Impact', sans-serif;
   --font-body: 'Barlow', 'Segoe UI', sans-serif;
   --font-cond: 'Barlow Condensed', 'Arial Narrow', sans-serif;
-  --font-lcd: 'VT323', monospace;
   --font-marker: 'Permanent Marker', cursive;
 
   /* Outlines and glows */
@@ -55,5 +51,4 @@
   --container-max: 1180px;
   --section-pad: clamp(72px, 10vw, 120px);
   --radius: 14px;
-  --topbar-h: 64px;
 }
