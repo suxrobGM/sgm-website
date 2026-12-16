@@ -21,11 +21,11 @@
   private DesktopIcon[] Icons =>
   [
     FromSection(XpSections.All[0]),
-    new("Industry Resume", AssetVersion.Url("resume-aiml.pdf"), "fas fa-file-pdf", "xp-icon-red"),
-    new("Research CV", AssetVersion.Url("resume-phd.pdf"), "fas fa-file-pdf", "xp-icon-red"),
+    new("Industry Resume", AssetVersion.Url(SiteLinks.IndustryResume), "fas fa-file-pdf", "xp-icon-red"),
+    new("Research CV", AssetVersion.Url(SiteLinks.ResearchCv), "fas fa-file-pdf", "xp-icon-red"),
     .. XpSections.All.Skip(1).Select(FromSection),
-    new("GitHub", "https://github.com/suxrobgm", "fab fa-github"),
-    new("LinkedIn", "https://linkedin.com/in/suxrobgm", "fab fa-linkedin", "xp-icon-linkedin"),
+    new("GitHub", SiteLinks.GitHub, "fab fa-github"),
+    new("LinkedIn", SiteLinks.LinkedIn, "fab fa-linkedin", "xp-icon-linkedin"),
   ];
 
   private static DesktopIcon FromSection(XpSection s) => new(s.Label, s.Href, s.Icon, s.IconClass, External: false);

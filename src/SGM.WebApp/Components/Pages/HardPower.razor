@@ -1,21 +1,17 @@
 @page "/hardpower"
 @inject StaticAssetVersion AssetVersion
 
-<PageTitle>@HardPowerData.Title</PageTitle>
-
-<HeadContent>
-  <meta name="description" content="@HardPowerData.Description" />
-  <meta property="og:url" content="https://suxrobgm.net/hardpower" />
-  <meta property="og:title" content="@HardPowerData.Title" />
-  <meta property="og:description" content="@HardPowerData.Description" />
-  <OgImage Path="images/og/hardpower.jpg" Alt="The Hard Power logo over a US base" />
-  <link rel="canonical" href="https://suxrobgm.net/hardpower" />
+<PageHead Title="@HardPowerData.Title"
+          Description="@HardPowerData.Description"
+          Path="hardpower"
+          Image="images/og/hardpower.jpg"
+          ImageAlt="The Hard Power logo over a US base">
   <link rel="icon" href="images/hardpower/favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" href="images/hardpower/favicon-32.png" sizes="32x32" />
   <link rel="apple-touch-icon" href="images/hardpower/apple-touch-icon.png" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@600;700&family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" />
   <link rel="stylesheet" href="@AssetVersion.Url("css/hardpower.css")" />
-</HeadContent>
+</PageHead>
 
 <div class="hp">
 
@@ -202,7 +198,7 @@
           }
           else
           {
-            <a class="hp-link" href="@l.Url" target="_blank" rel="noopener"><i class="@l.Icon" aria-hidden="true"></i> @l.Label</a>
+            <ExternalLink Href="@l.Url" class="hp-link"><i class="@l.Icon" aria-hidden="true"></i> @l.Label</ExternalLink>
           }
         }
       </div>

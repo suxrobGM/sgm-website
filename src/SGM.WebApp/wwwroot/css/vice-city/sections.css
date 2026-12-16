@@ -91,7 +91,7 @@
   gap: 8px;
 }
 
-.chips span {
+.chips li {
   font-family: var(--font-cond);
   font-weight: 600;
   font-size: 0.95rem;
@@ -104,7 +104,7 @@
   border: 1px solid rgba(47, 227, 212, 0.35);
 }
 
-.chips-small span {
+.chips-small li {
   font-size: 0.88rem;
   padding: 6px 9px;
 }

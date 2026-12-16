@@ -1,5 +1,3 @@
-@inject StaticAssetVersion AssetVersion
-
 <div class="pause-menu" id="pauseMenu" role="dialog" aria-modal="true" aria-label="Menu" hidden>
   <div class="pause-backdrop" data-close-menu></div>
   <div class="pause-panel">
@@ -24,8 +22,8 @@
     <div class="pause-foot">
       <div class="pause-links">
         <a href="/research"><i class="fa-solid fa-flask"></i> Research page</a>
-        <a href="@AssetVersion.Url("resume-aiml.pdf")" target="_blank" rel="noopener"><i class="fa-solid fa-file-pdf"></i> Industry resume</a>
-        <a href="@AssetVersion.Url("resume-phd.pdf")" target="_blank" rel="noopener"><i class="fa-solid fa-file-pdf"></i> Research CV</a>
+        <ResumeLink File="@SiteLinks.IndustryResume"><i class="fa-solid fa-file-pdf"></i> Industry resume</ResumeLink>
+        <ResumeLink File="@SiteLinks.ResearchCv"><i class="fa-solid fa-file-pdf"></i> Research CV</ResumeLink>
       </div>
       <ThemeSwitcher CurrentTheme="vice-city" />
     </div>

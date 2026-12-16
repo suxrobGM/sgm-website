@@ -13,7 +13,10 @@
     <div class="hud-clock" id="hudClock">00:00</div>
     <div class="hud-money" id="hudMoney">$00000000</div>
     <div class="hud-stars" id="hudStars">
-      <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+      @for (var i = 0; i < 5; i++)
+      {
+        <i class="fa-solid fa-star"></i>
+      }
     </div>
   </div>
 </div>

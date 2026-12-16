@@ -1,20 +1,13 @@
 @page "/xp"
 @inherits HomePageBase
-@code {
-  // Rendered twice below, as <PageTitle> and as og:title.
-  private const string Title = "Sukhrob Ilyosbekov | ML Engineer (Windows XP)";
-}
 
-<PageTitle>@Title</PageTitle>
-
-<HeadContent>
-  <meta name="description" content="@Description" />
-  <meta property="og:title" content="@Title" />
-  <meta property="og:description" content="@Description" />
-  <meta property="og:url" content="https://suxrobgm.net/xp" />
-  <OgImage Path="images/og/xp.jpg" Alt="A Windows XP window with Sukhrob Ilyosbekov's portrait over the green-hill wallpaper" />
+<PageHead Title="Sukhrob Ilyosbekov | ML Engineer (Windows XP)"
+          Description="@PortfolioData.PageDescription"
+          Path="xp"
+          Image="images/og/xp.jpg"
+          ImageAlt="A Windows XP window with Sukhrob Ilyosbekov's portrait over the green-hill wallpaper">
   <link rel="stylesheet" href="@AssetVersion.Url("css/windows-xp.css")" />
-</HeadContent>
+</PageHead>
 
 @* Content comes from Data/PortfolioData.cs; the desktop, quick launch and taskbar links from XpSections.cs. *@
 <div class="xp-bliss-bg"></div>

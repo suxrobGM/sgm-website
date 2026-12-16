@@ -9,10 +9,10 @@
       <div class="xp-folder-grid">
         @foreach (var project in PortfolioData.Projects)
         {
-          <a href="@(project.SiteUrl ?? project.RepoUrl)" target="_blank" rel="noopener" class="xp-folder-item">
+          <ExternalLink Href="@(project.SiteUrl ?? project.RepoUrl)" class="xp-folder-item">
             <i class="@project.Icon xp-folder-icon is-@project.Slug"></i>
             <span class="xp-folder-label">@project.Title</span>
-          </a>
+          </ExternalLink>
         }
       </div>
       @foreach (var project in PortfolioData.Projects)
@@ -29,11 +29,11 @@
             <div class="xp-links">
               @if (project.SiteUrl is not null)
               {
-                <a href="@project.SiteUrl" target="_blank" rel="noopener"><i class="fas fa-external-link-alt"></i> Live Site</a>
+                <ExternalLink Href="@project.SiteUrl"><i class="fas fa-external-link-alt"></i> Live Site</ExternalLink>
               }
               @if (project.RepoUrl is not null)
               {
-                <a href="@project.RepoUrl" target="_blank" rel="noopener"><i class="fab fa-github"></i> GitHub</a>
+                <ExternalLink Href="@project.RepoUrl"><i class="fab fa-github"></i> GitHub</ExternalLink>
               }
             </div>
           </div>

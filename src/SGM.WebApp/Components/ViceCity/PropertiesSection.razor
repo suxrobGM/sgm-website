@@ -14,15 +14,15 @@
           <h3 class="property-title">@project.Title</h3>
           <p class="property-stat">@project.Highlight</p>
           <p class="property-desc">@project.Summary</p>
-          <Chips Items="project.Tags" Small />
+          <TagList Items="project.Tags" Class="chips chips-small" />
           <div class="links">
             @if (project.RepoUrl is not null)
             {
-              <a href="@project.RepoUrl" target="_blank" rel="noopener"><i class="fab fa-github"></i> GitHub</a>
+              <ExternalLink Href="@project.RepoUrl"><i class="fab fa-github"></i> GitHub</ExternalLink>
             }
             @if (project.SiteUrl is not null)
             {
-              <a href="@project.SiteUrl" target="_blank" rel="noopener"><i class="fas fa-globe"></i> Live App</a>
+              <ExternalLink Href="@project.SiteUrl"><i class="fas fa-globe"></i> Live App</ExternalLink>
             }
           </div>
         </div>

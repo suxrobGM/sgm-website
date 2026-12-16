@@ -3,7 +3,7 @@
   <div class="xp-social-links">
     @foreach (var link in PortfolioData.Socials)
     {
-      <a href="@link.Url" target="_blank" rel="noopener" aria-label="@link.Label"><i class="@link.Icon"></i></a>
+      <ExternalLink Href="@link.Url" aria-label="@link.Label"><i class="@link.Icon"></i></ExternalLink>
     }
   </div>
   <p class="xp-footer-copyright">&copy; @DateTime.Now.Year @PortfolioData.FullName. All rights reserved.</p>

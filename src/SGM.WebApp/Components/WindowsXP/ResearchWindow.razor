@@ -18,11 +18,11 @@
               <div class="xp-links">
                 @if (item.RepoUrl is not null)
                 {
-                  <a href="@item.RepoUrl" target="_blank" rel="noopener"><i class="fab fa-github"></i> View Repository</a>
+                  <ExternalLink Href="@item.RepoUrl"><i class="fab fa-github"></i> View Repository</ExternalLink>
                 }
                 @if (item.PaperUrl is not null)
                 {
-                  <a href="@item.PaperUrl" target="_blank" rel="noopener"><i class="fas fa-file-alt"></i> arXiv Paper</a>
+                  <ExternalLink Href="@item.PaperUrl"><i class="fas fa-file-alt"></i> arXiv Paper</ExternalLink>
                 }
               </div>
             </div>

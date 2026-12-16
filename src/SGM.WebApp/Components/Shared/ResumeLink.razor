@@ -1,0 +1,17 @@
+@inject StaticAssetVersion AssetVersion
+
+<ExternalLink Href="@AssetVersion.Url(File)" @attributes="Attributes">@ChildContent</ExternalLink>
+
+@code {
+
+  /// <summary><see cref="SiteLinks.IndustryResume"/> or <see cref="SiteLinks.ResearchCv"/>.</summary>
+  [Parameter, EditorRequired]
+  public required string File { get; set; }
+
+  [Parameter]
+  public RenderFragment? ChildContent { get; set; }
+
+  [Parameter(CaptureUnmatchedValues = true)]
+  public Dictionary<string, object>? Attributes { get; set; }
+
+}

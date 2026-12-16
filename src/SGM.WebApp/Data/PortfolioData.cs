@@ -90,7 +90,10 @@ public static class PortfolioData
     public const string Location = "Portland, ME";
     public const string YearsOfExperience = "9+";
     public const string ProjectsCompleted = "50+";
-    public const string UpworkUrl = "https://www.upwork.com/freelancers/suxrobgm";
+
+    public const string PageDescription =
+        "Sukhrob Ilyosbekov is a software engineer and computer vision researcher in Portland, " +
+        "Maine. Projects, papers, and a way to get in touch.";
 
     /// <summary>About-me paragraphs shown by every theme. Trusted HTML (the last one links to /research).</summary>
     public static readonly string[] About =
@@ -404,16 +407,16 @@ public static class PortfolioData
     public static readonly IReadOnlyList<ContactLink> Contacts =
     [
         new ContactLink { Label = "Email", Display = "silyosbekov@gmail.com", Url = "mailto:silyosbekov@gmail.com", Icon = "fas fa-envelope" },
-        new ContactLink { Label = "LinkedIn", Display = "linkedin.com/in/suxrobgm", Url = "https://linkedin.com/in/suxrobgm", Icon = "fab fa-linkedin" },
-        new ContactLink { Label = "GitHub", Display = "github.com/suxrobgm", Url = "https://github.com/suxrobgm", Icon = "fab fa-github" },
-        new ContactLink { Label = "Telegram", Display = "@suxrobgm", Url = "https://t.me/suxrobgm", Icon = "fab fa-telegram" },
+        new ContactLink { Label = "LinkedIn", Display = "linkedin.com/in/suxrobgm", Url = SiteLinks.LinkedIn, Icon = "fab fa-linkedin" },
+        new ContactLink { Label = "GitHub", Display = "github.com/suxrobgm", Url = SiteLinks.GitHub, Icon = "fab fa-github" },
+        new ContactLink { Label = "Telegram", Display = "@suxrobgm", Url = SiteLinks.Telegram, Icon = "fab fa-telegram" },
     ];
 
     public static readonly IReadOnlyList<ContactLink> Socials =
     [
-        new ContactLink { Label = "GitHub", Display = "GitHub", Url = "https://github.com/suxrobgm", Icon = "fab fa-github" },
-        new ContactLink { Label = "LinkedIn", Display = "LinkedIn", Url = "https://linkedin.com/in/suxrobgm", Icon = "fab fa-linkedin" },
-        new ContactLink { Label = "Instagram", Display = "Instagram", Url = "https://instagram.com/suxrob_gm", Icon = "fab fa-instagram" },
-        new ContactLink { Label = "Telegram", Display = "Telegram", Url = "https://t.me/suxrobgm", Icon = "fab fa-telegram" },
+        new ContactLink { Label = "GitHub", Display = "GitHub", Url = SiteLinks.GitHub, Icon = "fab fa-github" },
+        new ContactLink { Label = "LinkedIn", Display = "LinkedIn", Url = SiteLinks.LinkedIn, Icon = "fab fa-linkedin" },
+        new ContactLink { Label = "Instagram", Display = "Instagram", Url = SiteLinks.Instagram, Icon = "fab fa-instagram" },
+        new ContactLink { Label = "Telegram", Display = "Telegram", Url = SiteLinks.Telegram, Icon = "fab fa-telegram" },
     ];
 }

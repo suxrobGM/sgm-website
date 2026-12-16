@@ -14,12 +14,11 @@
           <ul class="xp-contact-info-list">
             @foreach (var link in PortfolioData.Contacts)
             {
-              var external = link.Url.StartsWith("http");
               <li class="xp-contact-info-item">
                 <div class="xp-contact-info-icon"><i class="@link.Icon"></i></div>
                 <div class="xp-contact-info-text">
                   <p>@link.Label</p>
-                  <a href="@link.Url" target="@(external ? "_blank" : null)" rel="@(external ? "noopener" : null)">@link.Display</a>
+                  <ExternalLink Href="@link.Url">@link.Display</ExternalLink>
                 </div>
               </li>
             }

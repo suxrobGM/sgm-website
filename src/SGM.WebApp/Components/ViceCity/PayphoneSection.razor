@@ -7,12 +7,11 @@
       <ul class="phonebook">
         @foreach (var link in PortfolioData.Contacts)
         {
-          var external = link.Url.StartsWith("http");
           <li>
             <span class="phonebook-icon"><i class="@link.Icon"></i></span>
             <span>
               <small>@link.Label</small>
-              <a href="@link.Url" target="@(external ? "_blank" : null)" rel="@(external ? "noopener" : null)">@link.Display</a>
+              <ExternalLink Href="@link.Url">@link.Display</ExternalLink>
             </span>
           </li>
         }

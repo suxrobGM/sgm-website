@@ -5,15 +5,15 @@
   <p class="rp-actions">
     @if (Project.SiteUrl is not null)
     {
-      <a href="@Project.SiteUrl" target="_blank" rel="noopener">
+      <ExternalLink Href="@Project.SiteUrl">
         <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i> Site
-      </a>
+      </ExternalLink>
     }
     @if (Project.RepoUrl is not null)
     {
-      <a href="@Project.RepoUrl" target="_blank" rel="noopener">
+      <ExternalLink Href="@Project.RepoUrl">
         <i class="fab fa-github" aria-hidden="true"></i> Code
-      </a>
+      </ExternalLink>
     }
   </p>
 </article>

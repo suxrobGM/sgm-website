@@ -2,7 +2,10 @@
 <StationSection Id="hire" Class="wanted-section">
   <div class="wanted-banner reveal">
     <div class="wanted-stars" id="wantedStars" aria-label="Wanted level: five stars">
-      <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+      @for (var i = 0; i < 5; i++)
+      {
+        <i class="fa-solid fa-star"></i>
+      }
     </div>
     <p class="wanted-kicker">Wanted level raised</p>
     <h2 class="wanted-title">Have a Project in Mind?</h2>
@@ -15,9 +18,9 @@
     </div>
     <div class="btn-row">
       <a href="#contact" class="btn btn-pink"><i class="fa-solid fa-envelope"></i> Get In Touch</a>
-      <a href="@PortfolioData.UpworkUrl" target="_blank" rel="noopener" class="btn btn-navy">
+      <ExternalLink Href="@SiteLinks.Upwork" class="btn btn-navy">
         <i class="fa-brands fa-upwork"></i> Hire on Upwork
-      </a>
+      </ExternalLink>
     </div>
   </div>
 </StationSection>

@@ -14,15 +14,15 @@
         <div class="tape-insert">
           <h3>@item.Title</h3>
           <p>@item.Summary</p>
-          <Chips Items="item.Tags" Small />
+          <TagList Items="item.Tags" Class="chips chips-small" />
           <div class="links">
             @if (item.RepoUrl is not null)
             {
-              <a href="@item.RepoUrl" target="_blank" rel="noopener"><i class="fab fa-github"></i> Repository</a>
+              <ExternalLink Href="@item.RepoUrl"><i class="fab fa-github"></i> Repository</ExternalLink>
             }
             @if (item.PaperUrl is not null)
             {
-              <a href="@item.PaperUrl" target="_blank" rel="noopener"><i class="fas fa-file-alt"></i> arXiv Paper</a>
+              <ExternalLink Href="@item.PaperUrl"><i class="fas fa-file-alt"></i> arXiv Paper</ExternalLink>
             }
           </div>
         </div>

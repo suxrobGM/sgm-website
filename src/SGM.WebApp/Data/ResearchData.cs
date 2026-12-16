@@ -45,9 +45,6 @@ public sealed record Project
 /// </summary>
 public static class ResearchData
 {
-    public const string ScholarUrl = "https://scholar.google.com/citations?user=p7ujRHoAAAAJ&hl=en";
-    public const string GitHubUrl = "https://github.com/suxrobgm";
-    public const string LinkedInUrl = "https://www.linkedin.com/in/suxrobgm";
     public const string Email = "ilyosbekov.s@northeastern.edu";
 
     public const string PageDescription =

@@ -2,17 +2,13 @@
 @using System.Text.Json
 @inject StaticAssetVersion AssetVersion
 
-<PageTitle>@Title</PageTitle>
-
-<HeadContent>
-  <meta name="description" content="@ResearchData.PageDescription" />
-  <meta property="og:url" content="https://suxrobgm.net/research" />
-  <meta property="og:title" content="@Title" />
-  <meta property="og:description" content="@ResearchData.PageDescription" />
-  <OgImage Path="images/og/research.jpg" Alt="Ink portrait of Sukhrob Ilyosbekov beside a chest X-ray and brain MRI with saliency heatmaps" />
-  <link rel="canonical" href="https://suxrobgm.net/research" />
+<PageHead Title="Sukhrob Ilyosbekov | Computer Vision Research"
+          Description="@ResearchData.PageDescription"
+          Path="research"
+          Image="images/og/research.jpg"
+          ImageAlt="Ink portrait of Sukhrob Ilyosbekov beside a chest X-ray and brain MRI with saliency heatmaps">
   <link rel="stylesheet" href="@AssetVersion.Url("css/research.css")" />
-</HeadContent>
+</PageHead>
 
 <div class="rp">
   <div class="rp-inner">
@@ -25,23 +21,23 @@
         <a href="mailto:@ResearchData.Email">
           <i class="fas fa-envelope" aria-hidden="true"></i> Email
         </a>
-        <a href="@ResearchData.ScholarUrl" target="_blank" rel="noopener">
+        <ExternalLink Href="@SiteLinks.Scholar">
           <i class="fas fa-graduation-cap" aria-hidden="true"></i> Google Scholar
-        </a>
-        <a href="@ResearchData.GitHubUrl" target="_blank" rel="noopener">
+        </ExternalLink>
+        <ExternalLink Href="@SiteLinks.GitHub">
           <i class="fab fa-github" aria-hidden="true"></i> GitHub
-        </a>
-        <a href="@ResearchData.LinkedInUrl" target="_blank" rel="noopener">
+        </ExternalLink>
+        <ExternalLink Href="@SiteLinks.LinkedIn">
           <i class="fab fa-linkedin" aria-hidden="true"></i> LinkedIn
-        </a>
+        </ExternalLink>
       </nav>
       <div class="rp-cvs">
-        <a class="rp-btn rp-btn-primary" href="@AssetVersion.Url("resume-phd.pdf")" target="_blank" rel="noopener">
+        <ResumeLink File="@SiteLinks.ResearchCv" class="rp-btn rp-btn-primary">
           <i class="fas fa-file-pdf" aria-hidden="true"></i> Research CV
-        </a>
-        <a class="rp-btn" href="@AssetVersion.Url("resume-aiml.pdf")" target="_blank" rel="noopener">
+        </ResumeLink>
+        <ResumeLink File="@SiteLinks.IndustryResume" class="rp-btn">
           <i class="fas fa-file-pdf" aria-hidden="true"></i> ML Engineering Résumé
-        </a>
+        </ResumeLink>
       </div>
     </header>
 
@@ -57,7 +53,7 @@
       {
         <article class="rp-pub">
           <h3>
-            <a href="@pub.PdfUrl" target="_blank" rel="noopener">@pub.Title</a>
+            <ExternalLink Href="@pub.PdfUrl">@pub.Title</ExternalLink>
           </h3>
           <p class="rp-authors">@BoldSelf(pub.Authors)</p>
           <p class="rp-venue">@pub.Venue &middot; arXiv:@pub.ArxivId</p>
@@ -65,14 +61,14 @@
           <TagList Items="pub.Tags" Class="rp-tags" />
 
           <p class="rp-actions">
-            <a href="@pub.PdfUrl" target="_blank" rel="noopener">
+            <ExternalLink Href="@pub.PdfUrl">
               <i class="fas fa-file-lines" aria-hidden="true"></i> Paper
-            </a>
+            </ExternalLink>
             @if (pub.RepoUrl is not null)
             {
-              <a href="@pub.RepoUrl" target="_blank" rel="noopener">
+              <ExternalLink Href="@pub.RepoUrl">
                 <i class="fab fa-github" aria-hidden="true"></i> Code
-              </a>
+              </ExternalLink>
             }
           </p>
 
@@ -127,8 +123,6 @@
 
 @code {
 
-  private const string Title = "Sukhrob Ilyosbekov | Computer Vision Research";
-
   // Safe as raw markup: author lists are static, never user data.
   private static MarkupString BoldSelf(string authors) =>
       (MarkupString)authors.Replace("S. Ilyosbekov", "<strong>S. Ilyosbekov</strong>");
@@ -144,7 +138,7 @@
       ["@context"] = "https://schema.org",
       ["@type"] = "Person",
       ["name"] = "Sukhrob Ilyosbekov",
-      ["url"] = "https://suxrobgm.net/research",
+      ["url"] = $"{SiteLinks.Root}/research",
       ["email"] = ResearchData.Email,
       ["jobTitle"] = "Machine Learning Engineer",
       ["alumniOf"] = new Dictionary<string, object?>
@@ -152,7 +146,7 @@
         ["@type"] = "CollegeOrUniversity",
         ["name"] = "Northeastern University",
       },
-      ["sameAs"] = new[] { ResearchData.ScholarUrl, ResearchData.GitHubUrl, ResearchData.LinkedInUrl },
+      ["sameAs"] = new[] { SiteLinks.Scholar, SiteLinks.GitHub, SiteLinks.LinkedIn },
       ["knowsAbout"] = new[]
       {
         "Computer Vision", "Deep Learning", "Explainable AI",
