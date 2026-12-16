@@ -2,7 +2,7 @@
   transition: transform 0.3s ease;
 }
 
-/* Built from spans so it can live inside a <button>; low specificity so the rules below win */
+/* Spans, so it can sit inside a button */
 :where(.cassette-player) span {
   display: block;
 }

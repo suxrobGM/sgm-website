@@ -27,7 +27,7 @@ public sealed record SkillGroup
     public required string[] Skills { get; init; }
 }
 
-/// <summary>A research item as shown on the home pages, with a shorter blurb than <see cref="ResearchData"/>.</summary>
+/// <summary>Short version of a <see cref="ResearchData"/> entry for the home pages.</summary>
 public sealed record ResearchHighlight
 {
     public required string Title { get; init; }
@@ -79,10 +79,7 @@ public sealed record ContactLink
     public required string Icon { get; init; }
 }
 
-/// <summary>
-/// Source of truth for the themed home pages. Each theme renders these lists its own way;
-/// the research page has fuller write-ups in <see cref="ResearchData"/>.
-/// </summary>
+/// <summary>Content of the themed home pages.</summary>
 public static class PortfolioData
 {
     public const string FullName = "Sukhrob Ilyosbekov";
@@ -95,7 +92,7 @@ public static class PortfolioData
         "Sukhrob Ilyosbekov is a software engineer and computer vision researcher in Portland, " +
         "Maine. Projects, papers, and a way to get in touch.";
 
-    /// <summary>About-me paragraphs shown by every theme. Trusted HTML (the last one links to /research).</summary>
+    /// <summary>Trusted HTML.</summary>
     public static readonly string[] About =
     [
         "I'm a software engineer and ML researcher. I build web products in .NET and TypeScript and train models in " +

@@ -1,4 +1,4 @@
-/* Roadmap: the game's loading bar. The ember line runs as far as the work has. */
+/* The ember line runs as far as the work has. */
 .hp-roadmap {
   display: grid;
   grid-template-columns: repeat(5, 1fr);

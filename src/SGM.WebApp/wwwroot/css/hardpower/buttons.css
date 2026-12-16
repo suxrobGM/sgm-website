@@ -1,4 +1,4 @@
-/* Buttons: a solid bone plate for the primary action, an outline for the rest. */
+/* Solid for the primary action, outlined for the rest */
 .hp-btn {
   --hp-cut: 10px;
   position: relative;

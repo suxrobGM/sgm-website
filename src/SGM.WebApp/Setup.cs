@@ -46,9 +46,7 @@ internal static class Setup
         {
             OnPrepareResponse = ctx =>
             {
-                // StaticAssetVersion URLs change with the file's content, so browsers can keep them for good.
-                // Without a version, files that get replaced in place (such as a resume PDF someone
-                // bookmarked) must be revalidated; unchanged files still 304 via ETag.
+                // A versioned URL changes with the file; everything else must be revalidated.
                 if (ctx.Context.Request.Query.ContainsKey(StaticAssetVersion.QueryKey))
                 {
                     ctx.Context.Response.Headers.CacheControl = "public, max-age=31536000, immutable";

@@ -26,10 +26,7 @@ public sealed record Publication
     public string PdfUrl => $"https://arxiv.org/pdf/{ArxivId}";
 }
 
-/// <summary>
-/// Projects that are not papers. Kept separate from <see cref="Publication"/> on purpose;
-/// which list an entry sits in is what distinguishes the two kinds.
-/// </summary>
+/// <summary>A project that is not a paper.</summary>
 public sealed record Project
 {
     public required string Title { get; init; }
@@ -39,10 +36,7 @@ public sealed record Project
     public required string[] Tags { get; init; }
 }
 
-/// <summary>
-/// Source of truth for the research page. The themed home pages show shorter blurbs of the
-/// same work from <see cref="PortfolioData.Research"/>; keep the two in step when a paper changes.
-/// </summary>
+/// <summary>Content of /research. Keep papers in step with <see cref="PortfolioData.Research"/>.</summary>
 public static class ResearchData
 {
     public const string Email = "ilyosbekov.s@northeastern.edu";

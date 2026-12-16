@@ -1,7 +1,4 @@
-/* Hard Power marketing page, in the game's own interface language: matte graphite plates with cut
- corners and a hairline edge, bone white for whatever is primary, and ember orange only on the logo
- and the progress line. Linked from HardPower.razor rather than CSS-isolated: the scoped
- bundle in App.razor is served to every page. One file per Components/HardPower section. */
+/* The game's interface style: graphite plates, bone white, ember only on the logo and progress line. */
 
 body {
   margin: 0;
@@ -32,7 +29,7 @@ body {
   overflow-x: clip;
 }
 
-/* Declared on every element, so a smaller --hp-cut on a button reshapes its own corners. */
+/* Set on every element so each one can change its own --hp-cut. */
 .hp *,
 .hp *::before,
 .hp *::after {
@@ -51,7 +48,7 @@ body {
   color: inherit;
 }
 
-/* Headings, buttons and names. Elements set their own size and tracking. */
+/* Headings, buttons and names */
 .hp h1,
 .hp h2,
 .hp h3,
@@ -61,7 +58,7 @@ body {
   text-transform: uppercase;
 }
 
-/* Small monospace captions: the line above a title, "Signature", roadmap states. */
+/* Small monospace captions */
 .hp-label {
   font-family: var(--hp-mono);
   font-size: 13px;
@@ -89,8 +86,7 @@ body {
   padding: 0 24px;
 }
 
-/* A plate: the game's panel. Two clipped layers draw the hairline edge, since a border would be
- cut off with the corners. */
+/* Two clipped layers draw the edge; a border would be cut off at the corners. */
 .hp-plate {
   position: relative;
   isolation: isolate;

@@ -13,7 +13,7 @@ public sealed record XpSection(
     string? IconClass = null,
     string? TaskLabel = null)
 {
-    /// <summary>Includes the page path because the base href would send a bare "#id" to the home page.</summary>
+    /// <summary>A bare "#id" would go to the home page because of the base href.</summary>
     public string Href => $"xp#{Id}";
 }
 

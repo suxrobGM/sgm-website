@@ -1,7 +1,4 @@
-/**
- * Vice City theme behavior. Loaded on every page as a module from App.razor; it does nothing unless
- * the page has a `[data-vc]` root, and re-runs after Blazor enhanced navigation, tearing down the previous run.
- */
+/** Vice City behavior. Does nothing on pages without a [data-vc] root. */
 const TIPS = [
   "Tip: Press Esc anytime to open the menu.",
   "Tip: Click the blips on the radar to fast travel.",
@@ -168,10 +165,7 @@ function setupReveals(root, game, cleanups) {
   cleanups.push(() => observer.disconnect());
 }
 
-/**
- * Tracks which section is under the middle of the viewport: shows the station banner,
- * marks the pause menu entry, and scrolls the radar map so the player arrow sits on it.
- */
+/** Follows the section in view: station banner, pause menu and radar. */
 function setupStations(root, cleanups, signal) {
   const sections = [...root.querySelectorAll("[data-station]")];
   const radar = document.querySelector(".radar");

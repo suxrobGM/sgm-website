@@ -1,4 +1,3 @@
-@* A page section: heading block and content in the centered column. *@
 <section id="@Id" class="hp-section @(Dark ? "hp-section-dark" : null) @Class">
   <div class="hp-wrap">
     @if (Eyebrow is not null)
@@ -39,7 +38,7 @@
   [Parameter]
   public RenderFragment? ChildContent { get; set; }
 
-  /// <summary>Rendered after the column, for content that runs to the screen edges.</summary>
+  /// <summary>Content that runs to the screen edges, below the column.</summary>
   [Parameter]
   public RenderFragment? FullWidth { get; set; }
 

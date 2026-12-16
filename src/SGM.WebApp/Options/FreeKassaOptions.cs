@@ -1,10 +1,6 @@
 namespace SGM.WebApp.Options;
 
-/// <summary>
-/// suxrobgm.net is the registered FreeKassa merchant (meat.gg cannot verify its own antibot-protected
-/// domain), so it owns both secret words. <see cref="ProxySecret"/> is a separate HMAC key used only
-/// for the meat.gg &lt;-&gt; suxrobgm.net hop.
-/// </summary>
+/// <summary><see cref="ProxySecret"/> signs only the meat.gg &lt;-&gt; suxrobgm.net hop.</summary>
 public record FreeKassaOptions
 {
     /// <summary>The <c>m</c> form parameter.</summary>

@@ -1,4 +1,4 @@
-/* Arsenal: the game's unit cards in a strip that scrolls sideways. */
+/* Strip that scrolls sideways */
 .hp-units {
   display: flex;
   gap: 14px;

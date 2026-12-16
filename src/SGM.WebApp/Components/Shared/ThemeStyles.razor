@@ -1,5 +1,4 @@
-@* One versioned <link> per stylesheet, in cascade order. Render it inside PageHead. Separate links load in
-   parallel and cache individually, which @@import from one parent file does not allow. *@
+@* One versioned link per stylesheet, in cascade order. *@
 @inject StaticAssetVersion AssetVersion
 
 @foreach (var file in Files)

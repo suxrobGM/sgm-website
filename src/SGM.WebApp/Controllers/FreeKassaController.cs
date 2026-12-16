@@ -3,19 +3,14 @@ using SGM.WebApp.Services;
 
 namespace SGM.WebApp.Controllers;
 
-/// <summary>
-/// suxrobgm.net is the registered FreeKassa merchant and relays verified confirmations to meat.gg.
-/// </summary>
+/// <summary>Receives FreeKassa payment notifications and relays them to meat.gg.</summary>
 [ApiController]
 [Route("api/freekassa")]
 public sealed class FreeKassaController(
     IFreeKassaService freeKassa,
     ILogger<FreeKassaController> logger) : ControllerBase
 {
-    /// <summary>
-    /// FreeKassa notification webhook. Answering "YES" marks the order paid. Accepts GET and POST
-    /// because the notification method is configurable in the FreeKassa dashboard.
-    /// </summary>
+    /// <summary>Answering "YES" marks the order paid. The HTTP method is set in the FreeKassa dashboard.</summary>
     [HttpGet("notify")]
     [HttpPost("notify")]
     public async Task<IActionResult> Notify()
@@ -34,8 +29,7 @@ public sealed class FreeKassaController(
             return Content("NO");
         }
 
-        // Links minted on suxrobgm.net itself ("gen-" prefix) have no meat.gg order to relay to.
-        // meat.gg order ids are numeric, so the prefix can never collide.
+        // "gen-" orders come from /pay/new and have no meat.gg order. meat.gg ids are numeric.
         if (orderId.StartsWith("gen-", StringComparison.Ordinal))
         {
             logger.LogInformation("FreeKassa notify: generic link paid (order {Order})", orderId);

@@ -3,10 +3,7 @@ using System.Security.Cryptography;
 
 namespace SGM.WebApp.Services;
 
-/// <summary>
-/// Appends a content hash to static asset URLs (<c>resume.pdf?v=1a2b3c4d</c>) so a
-/// republished file gets a new URL and browsers and CDNs stop serving the old copy.
-/// </summary>
+/// <summary>Adds a content hash to asset URLs, e.g. <c>resume.pdf?v=1a2b3c4d</c>.</summary>
 public sealed class StaticAssetVersion(IWebHostEnvironment env)
 {
     public const string QueryKey = "v";

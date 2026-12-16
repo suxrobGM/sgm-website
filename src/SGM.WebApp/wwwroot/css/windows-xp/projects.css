@@ -43,7 +43,7 @@
   filter: drop-shadow(1px 1px 2px rgba(0, 0, 0, 0.2));
 }
 
-/* Per project slug; a project without a rule keeps the default folder yellow. */
+/* Projects without a rule stay folder yellow. */
 .xp-folder-icon.is-logisticsx { color: #3a6ea5; }
 
 .xp-folder-icon.is-jobpilot { color: #ff6a3d; }
@@ -73,7 +73,7 @@
   align-items: flex-start;
 }
 
-/* Etched line between projects: a dark and a light row above the border. */
+/* Etched line between projects */
 .xp-project-detail + .xp-project-detail {
   margin-top: 2px;
   box-shadow: 0 -1px var(--xp-btn-highlight), 0 -2px var(--xp-btn-shadow);

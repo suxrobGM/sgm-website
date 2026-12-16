@@ -1,21 +1,12 @@
 namespace SGM.WebApp.Services;
 
-/// <summary>
-/// FreeKassa payment proxy: validates signed redirects from meat.gg, builds the signed SCI checkout
-/// URL, verifies FreeKassa notifications and relays verified confirmations back to meat.gg.
-/// </summary>
+/// <summary>Payment proxy between meat.gg and FreeKassa.</summary>
 public interface IFreeKassaService
 {
-    /// <summary>
-    /// HMAC signature for a payment link. Mints links on suxrobgm.net and, via
-    /// <see cref="VerifyProxyRedirect"/>, verifies links minted by meat.gg.
-    /// </summary>
+    /// <summary>HMAC signature of a payment link, shared with meat.gg.</summary>
     string SignProxyRedirect(string order, string amount, string currency, string ret);
 
-    /// <summary>
-    /// <paramref name="amount"/> and <paramref name="ret"/> must be the raw (decoded) query values,
-    /// exactly as meat.gg signed them.
-    /// </summary>
+    /// <summary>Takes the decoded query values, exactly as they were signed.</summary>
     bool VerifyProxyRedirect(string order, string amount, string currency, string ret, string sign);
 
     /// <summary>Constant-time check of the passphrase that unlocks the <c>/pay/new</c> link generator.</summary>

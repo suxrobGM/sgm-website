@@ -1,6 +1,5 @@
 namespace SGM.WebApp.Data;
 
-/// <summary>Links used in more than one place. Edit them here, not in markup.</summary>
 public static class SiteLinks
 {
     public const string Root = "https://suxrobgm.net";
@@ -12,7 +11,7 @@ public static class SiteLinks
     public const string Upwork = "https://www.upwork.com/freelancers/suxrobgm";
     public const string Scholar = "https://scholar.google.com/citations?user=p7ujRHoAAAAJ&hl=en";
 
-    // PDFs under wwwroot, built by resume/build.ps1. Link to them with ResumeLink, which versions the URL.
+    // PDFs in wwwroot. Link to them with ResumeLink.
     public const string IndustryResume = "resume-aiml.pdf";
     public const string ResearchCv = "resume-phd.pdf";
 }

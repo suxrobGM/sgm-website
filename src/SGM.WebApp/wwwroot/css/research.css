@@ -1,9 +1,3 @@
-/* Sober counterpart to the themed pages. Linked from Research.razor rather than
- CSS-isolated: every selector is already .rp-scoped, and the scoped bundle in
- App.razor is served to every page on the site. */
-
-/* No global reset or base typography exists outside the three theme stylesheets,
- so this page sets up the body surface itself. */
 body {
   margin: 0;
   background: #fbfaf8;
@@ -19,8 +13,6 @@ body {
   --rp-accent-soft: #eef2f9;
   --rp-tag: #f1efeb;
 
-  /* Normal flow, unlike the fixed .pay-wrap: an inner scroll container would break
-   printing, anchor links, and mobile URL-bar behaviour. */
   min-height: 100vh;
   box-sizing: border-box;
   padding: 56px 24px 72px;

@@ -1,5 +1,4 @@
-@* Title, description, canonical URL and link-preview tags for a public page. ChildContent holds the page's
-   own links. Only one HeadContent per page is rendered, so a page using this must not add another. *@
+@* Blazor renders one HeadContent per page, so put extra head tags in ChildContent. *@
 @inject StaticAssetVersion AssetVersion
 
 <PageTitle>@Title</PageTitle>
@@ -10,7 +9,6 @@
   <meta property="og:url" content="@Url" />
   <meta property="og:title" content="@Title" />
   <meta property="og:description" content="@Description" />
-  @* The ?v= hash makes social sites refetch the card when the file changes. *@
   <meta property="og:image" content="@($"{SiteLinks.Root}/{AssetVersion.Url(Image)}")" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />

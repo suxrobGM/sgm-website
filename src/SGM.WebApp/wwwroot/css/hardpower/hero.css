@@ -1,5 +1,4 @@
-/* Hero: the game's main menu. Key art, the logo at the left and a row of facts along the bottom
- under a hairline, where the menu has its entries. */
+/* Laid out like the game's main menu */
 .hp-hero {
   position: relative;
   min-height: 100svh;

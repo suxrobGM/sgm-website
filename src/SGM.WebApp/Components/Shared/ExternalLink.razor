@@ -1,4 +1,4 @@
-@* Opens in a new tab, except mailto: links, which open the mail app. Extra attributes go to the <a>. *@
+@* Opens in a new tab, except mailto: links. *@
 <a href="@Href" target="@(IsMail ? null : "_blank")" rel="@(IsMail ? null : "noopener")" @attributes="Attributes">@ChildContent</a>
 
 @code {

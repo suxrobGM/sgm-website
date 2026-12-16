@@ -12,8 +12,7 @@ public partial class PayStatus
     private string returnUrl = "https://suxrobgm.net";
     private string returnLabel = "Back to suxrobgm.net";
 
-    // Open-redirect guard: follow us_ret only when it's an https url on one of our domains.
-    // meat.gg payments round-trip a meat.gg url; links minted on suxrobgm.net round-trip a suxrobgm.net url.
+    // Open-redirect guard: only follow https links to our own domains.
     protected override void OnParametersSet()
     {
         if (!Uri.TryCreate(Ret, UriKind.Absolute, out var uri) || uri.Scheme != Uri.UriSchemeHttps)
