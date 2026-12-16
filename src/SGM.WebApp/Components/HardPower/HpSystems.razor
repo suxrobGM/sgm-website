@@ -1,4 +1,4 @@
-<HpSection Id="systems" Dark Title="Things that work differently here">
+<HpSection Id="gameplay" Title="Gameplay">
   <div class="hp-systems">
     @foreach (var system in HardPowerData.Systems)
     {
@@ -9,10 +9,7 @@
         </figure>
         <div>
           <h3>@system.Title</h3>
-          @foreach (var paragraph in system.Text)
-          {
-            <p>@paragraph</p>
-          }
+          <p>@system.Text</p>
         </div>
       </article>
     }

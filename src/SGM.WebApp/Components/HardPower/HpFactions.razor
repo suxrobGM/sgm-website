@@ -1,5 +1,5 @@
-<HpSection Id="factions" Dark Title="USA and Russia first"
-           Lead="These two are playable. China is next, and the other three come during Early Access.">
+<HpSection Id="factions" Title="Factions"
+           Lead="The United States and Russia are playable now. Four more are planned.">
   <div class="hp-factions">
     @foreach (var faction in HardPowerData.Factions)
     {
@@ -10,11 +10,11 @@
           <h3><img class="hp-flag" src="@faction.Flag" alt="" width="36" loading="lazy" /> @faction.Name</h3>
           <p>@faction.Plan</p>
           <dl>
-            <dt>Good at</dt>
+            <dt>Strengths</dt>
             <dd>@detail.Strength</dd>
-            <dt>Bad at</dt>
+            <dt>Weaknesses</dt>
             <dd>@detail.Weakness</dd>
-            <dt>Not in yet</dt>
+            <dt>Planned</dt>
             <dd>@detail.Coming</dd>
           </dl>
         </article>

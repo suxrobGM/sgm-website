@@ -1,18 +1,9 @@
 namespace SGM.WebApp.Data;
 
-/// <summary>One stretch of a match, in the order it happens.</summary>
-public sealed record GameMatchStep
-{
-    /// <summary>Match clock at which it starts, such as "4:00".</summary>
-    public required string Time { get; init; }
-    public required string Title { get; init; }
-    public required string Text { get; init; }
-}
-
 public sealed record GameSystem
 {
     public required string Title { get; init; }
-    public required string[] Text { get; init; }
+    public required string Text { get; init; }
 
     /// <summary>Path under wwwroot.</summary>
     public required string Image { get; init; }
@@ -94,106 +85,60 @@ public static class HardPowerData
     public const string Title = "Hard Power | Modern warfare RTS by Volty Games";
 
     public const string Description =
-        "A modern-warfare RTS with base building, supply trucks and a front line, for 1v1 to 4v4. " +
-        "USA and Russia are playable now. In development for PC by one developer.";
+        "Hard Power is a modern warfare real-time strategy game for PC with base building and multiplayer " +
+        "from 1v1 to 4v4. Play as the United States or Russia. In development.";
 
-    public const string Tagline = "Base building is back, and so is the front line.";
+    public const string Tagline = "Modern warfare real-time strategy";
 
     public const string Pitch =
-        "Hard Power is an RTS for people who still miss Generals. You run supply trucks, put up a power plant and a " +
-        "barracks, and send Abrams and T-90s down the road at each other. Multiplayer and bots only, no campaign.";
-
-    public static readonly GameMatchStep[] Match =
-    [
-        new()
-        {
-            Time = "0:00",
-            Title = "One bulldozer, two trucks",
-            Text = "You start with a headquarters and a little supply. Power plant first, then a barracks, " +
-                   "while the trucks start hauling crates.",
-        },
-        new()
-        {
-            Time = "1:30",
-            Title = "First contact",
-            Text = "A vehicle factory goes up and scout cars go out. The first fights are small: a JLTV chasing a " +
-                   "supply truck, or two squads after the same fuel depot.",
-        },
-        new()
-        {
-            Time = "4:00",
-            Title = "Tanks and gunships",
-            Text = "The second tier brings main battle tanks, rocket artillery and helicopters. If you haven't built " +
-                   "air defense by now, you find out.",
-        },
-        new()
-        {
-            Time = "7:00",
-            Title = "Fighting over the far fields",
-            Text = "The supply near your base is running out. The fields that still pay are in the middle of the map, " +
-                   "and so is the other player.",
-        },
-        new()
-        {
-            Time = "12:00",
-            Title = "Someone breaks",
-            Text = "A strategic strike can flatten about 80 meters of a base. Everyone gets the warning while it is in " +
-                   "the air. Most 1v1s should be over by minute fifteen.",
-        },
-    ];
+        "Build a base, protect your supply trucks and command tanks, infantry, artillery and helicopters as the " +
+        "United States or Russia. Play online from 1v1 to 4v4, or against AI bots.";
 
     public static readonly GameSystem[] Systems =
     [
         new()
         {
-            Title = "Rocket artillery shoots where you tell it",
-            Text =
-            [
-                "A HIMARS never picks its own targets. You choose a piece of ground up to 120 meters away, it turns, " +
-                "deploys and empties the whole pod on it. Then comes a long reload.",
-                "It can fire into the fog of war, but it only sees 20 meters itself. Put a scout or an observation " +
-                "post near the target first, or you are shelling a field.",
-            ],
+            Title = "Base building",
+            Text = "Trucks carry crates from supply fields to your base, and that supply pays for everything. Power " +
+                   "plants run the factories, radar and defenses. If you run short of power, production drops to half " +
+                   "speed and powered defenses shut down.",
+            Image = "images/hardpower/base-building.webp",
+            Caption = "A US base with a vehicle factory, from the match camera",
+        },
+        new()
+        {
+            Title = "Rocket artillery",
+            Text = "The M142 HIMARS fires a full pod of rockets at ground you pick, up to 120 meters away, even in the " +
+                   "fog of war. It can only see 20 meters by itself, so it depends on scouts and observation posts to " +
+                   "find targets.",
             Image = "images/hardpower/himars-battery.webp",
-            Caption = "Three HIMARS on one fire mission",
+            Caption = "Three HIMARS launchers firing",
         },
         new()
         {
-            Title = "Houses are worth fighting for",
-            Text =
-            [
-                "Put a squad in a house and each soldier takes a window. They can only shoot out of that side, so " +
-                "walking around the back works. After 30 seconds they stack sandbags in the windows.",
-                "Shells knock walls out, and a wall that is gone takes its window with it. A hit can also start a " +
-                "fire, which climbs room by room until the squad has to run for it.",
-            ],
+            Title = "Fighting in buildings",
+            Text = "Infantry can occupy houses. Each soldier fires from one window and covers the ground in front of " +
+                   "it. Explosives break walls and can start a fire that spreads through the house and forces the " +
+                   "squad out.",
             Image = "images/hardpower/road-firefight.webp",
-            Caption = "A rifle squad holding a road out of the village",
+            Caption = "A US rifle squad in a firefight on a road",
         },
         new()
         {
-            Title = "You can see who is winning",
-            Text =
-            [
-                "The minimap draws a line where your army's reach ends and theirs begins. Infantry and buildings move " +
-                "it. A tank raid on its own hardly does, because a raid isn't the same as holding ground.",
-                "It only knows what your team has seen. If the line looks quiet, maybe it is, or maybe nobody has " +
-                "looked.",
-            ],
+            Title = "Front line",
+            Text = "The minimap draws a front line between the two sides from the units and buildings your team has " +
+                   "seen. Infantry and buildings move the line the most. Tanks count for less, and aircraft don't " +
+                   "count.",
             Image = "images/hardpower/tank-battle.webp",
-            Caption = "A tank fight from the match camera, with the front line on the minimap",
+            Caption = "A tank battle, with the front line on the minimap",
         },
         new()
         {
-            Title = "No dice",
-            Text =
-            [
-                "Weapons don't roll to hit and damage has no random range. A shell misses because the target moved.",
-                "Tanks take 50% more damage from the side and rear, so a cheaper force that gets around the flank " +
-                "beats a better one that sits still.",
-            ],
+            Title = "Damage",
+            Text = "There is no hit chance and no random damage. A moving unit can dodge a shell. Tanks and infantry " +
+                   "fighting vehicles take 50% more damage from the sides and rear.",
             Image = "images/hardpower/t90-platoon.webp",
-            Caption = "T-90Ms with their fronts to the enemy, as they should be",
+            Caption = "A platoon of T-90M tanks",
         },
     ];
 
@@ -203,51 +148,51 @@ public static class HardPowerData
         {
             Name = "United States",
             Flag = "images/hardpower/icons/flag-usa.webp",
-            Plan = "A small, expensive army that wants to see you first and hit you from far away. Losing one Abrams hurts.",
+            Plan = "Long range, good vision and strong air power. Units are expensive and armies are small.",
             Detail = new()
             {
                 Image = "images/hardpower/abrams-platoon.webp",
-                Strength = "Range, air power and the best vision. HIMARS, Patriot and Apache are all in the game.",
-                Weakness = "Everything costs more, there is never enough infantry, and the base eats power.",
-                Coming = "Forward observers who mark a target with a laser, so guided weapons hit it harder.",
+                Strength = "HIMARS, Patriot, Apache, long vision",
+                Weakness = "High unit cost, few infantry, high power use",
+                Coming = "Forward observers with laser designators",
             },
         },
         new()
         {
             Name = "Russia",
             Flag = "images/hardpower/icons/flag-russia.webp",
-            Plan = "Heavy armor and a lot of artillery, moving forward slowly. It wants a head-on fight at medium range.",
+            Plan = "Heavy armor backed by artillery and electronic warfare. Slow, and strongest at close and medium range.",
             Detail = new()
             {
                 Image = "images/hardpower/russian-base.webp",
-                Strength = "The toughest tanks, howitzers behind them, and jamming that hides units from the minimap.",
-                Weakness = "The slowest army. It sees less, and it hates being flanked or raided.",
-                Coming = "Reactive armor that stops a set number of missiles, and jamming that brings down drones.",
+                Strength = "T-90M, 2S19 howitzer, Iskander-M, radar jamming",
+                Weakness = "Slow units, shorter vision, weak against flanking",
+                Coming = "Reactive armor and anti-drone jamming",
             },
         },
         new()
         {
             Name = "China",
             Flag = "images/hardpower/icons/flag-china.webp",
-            Plan = "Builds faster than anyone. Units fight better near a network node, so you go after the nodes.",
+            Plan = "Fast production. Units near a network node gain range and rate of fire.",
         },
         new()
         {
             Name = "Ukraine",
             Flag = "images/hardpower/icons/flag-ukraine.webp",
-            Plan = "More drones than anyone, good trenches, and foreign equipment called in when it counts.",
+            Plan = "Drones, trenches and foreign equipment called in during the match.",
         },
         new()
         {
             Name = "Iran",
             Flag = "images/hardpower/icons/flag-iran.webp",
-            Plan = "Hides its launchers until they fire. You have to find the base before you can hit it.",
+            Plan = "Ballistic missiles, one-way drones and hidden launch sites.",
         },
         new()
         {
             Name = "North Korea",
             Flag = "images/hardpower/icons/flag-northkorea.webp",
-            Plan = "Cheap infantry, bunkers, and tunnels that move a squad across the map.",
+            Plan = "Mass infantry, artillery, bunkers and tunnels.",
         },
     ];
 
@@ -256,62 +201,62 @@ public static class HardPowerData
         new()
         {
             Name = "M1A2 Abrams", Role = "Main battle tank", Image = "images/hardpower/units/m1a2.webp",
-            Text = "Reaches 42 meters and carries smoke for when that goes wrong. Keep the front toward the enemy.",
+            Text = "120 mm cannon with a range of 42 meters. Can lay a smoke screen.",
         },
         new()
         {
             Name = "M2A3 Bradley", Role = "Infantry fighting vehicle", Image = "images/hardpower/units/m2a3.webp",
-            Text = "Its 25 mm gun shreds infantry and light vehicles. Tanks barely notice it.",
+            Text = "25 mm autocannon for use against infantry and light vehicles.",
         },
         new()
         {
             Name = "M142 HIMARS", Role = "Rocket artillery", Image = "images/hardpower/units/himars.webp",
-            Text = "One pod, one patch of ground, 120 meters away. Nearly blind, so it needs a spotter.",
+            Text = "Fires a pod of rockets at a chosen area up to 120 meters away.",
         },
         new()
         {
             Name = "Patriot", Role = "Long-range air defense", Image = "images/hardpower/units/patriot.webp",
-            Text = "Has to deploy before it can fire and pack up before it can leave. Guard it.",
+            Text = "Shoots down aircraft and missiles. Must deploy before firing.",
         },
         new()
         {
             Name = "AH-64E Apache", Role = "Attack helicopter", Image = "images/hardpower/units/ah64e.webp",
-            Text = "Kills tanks with Hellfires. One M-SHORAD in the wrong place ruins its day.",
+            Text = "Carries Hellfire missiles for use against tanks.",
         },
         new()
         {
             Name = "M-SHORAD", Role = "Short-range air defense", Image = "images/hardpower/units/mshorad.webp",
-            Text = "Travels with the tanks and keeps helicopters off them. No good against the tanks themselves.",
+            Text = "Protects advancing units from helicopters.",
         },
         new()
         {
-            Name = "Rifle Squad", Role = "Line infantry", Image = "images/hardpower/units/rifle-squad.webp",
-            Text = "Captures points, holds houses, and digs trenches or strings wire while it waits.",
+            Name = "Rifle Squad", Role = "Infantry", Image = "images/hardpower/units/rifle-squad.webp",
+            Text = "Captures points, occupies buildings and digs trenches.",
         },
         new()
         {
-            Name = "JLTV", Role = "Scout car", Image = "images/hardpower/units/jltv.webp",
-            Text = "Sees 50 meters, farther than it can shoot. Carries a squad and hunts supply trucks.",
+            Name = "JLTV", Role = "Scout vehicle", Image = "images/hardpower/units/jltv.webp",
+            Text = "Sees 50 meters and carries one squad.",
         },
         new()
         {
-            Name = "Iskander-M", Role = "Tactical missile launcher", Image = "images/hardpower/units/iskander.webp",
-            Text = "One nuclear missile aimed at one strongpoint, then four minutes of reloading. You only get one launcher.",
+            Name = "Iskander-M", Role = "Missile launcher", Image = "images/hardpower/units/iskander.webp",
+            Text = "Fires a tactical nuclear missile. Limited to one per player.",
         },
         new()
         {
-            Name = "Motor Rifle Squad", Role = "Line infantry", Image = "images/hardpower/units/motor-rifle-squad.webp",
-            Text = "Russia's answer to the rifle squad. It digs the same trenches and takes the same houses.",
+            Name = "Motor Rifle Squad", Role = "Infantry", Image = "images/hardpower/units/motor-rifle-squad.webp",
+            Text = "Captures points, occupies buildings and digs trenches.",
         },
         new()
         {
             Name = "Kornet Team", Role = "Anti-tank missile team", Image = "images/hardpower/units/kornet.webp",
-            Text = "Outranges a tank by three meters, which is enough if it is already set up and facing the right way.",
+            Text = "Guided missile with a range of 45 meters, longer than any tank gun.",
         },
         new()
         {
             Name = "Dug-in Tank", Role = "Anti-tank defense", Image = "images/hardpower/units/dug-in-tank.webp",
-            Text = "An old T-72 parked in a hole behind a berm. Only the turret shows, and it isn't going anywhere.",
+            Text = "A T-72 in a fixed position, protected by an earth berm.",
         },
     ];
 
@@ -351,20 +296,20 @@ public static class HardPowerData
 
     public static readonly string[] Working =
     [
-        "USA and Russia, each with a full base and its own units",
-        "Matches online, on a LAN or against bots that build and attack",
-        "Capturing points, garrisons, trenches, wire and tank traps",
-        "Fire missions, smoke, missile interception and strategic strikes",
-        "Houses that lose walls, burn and collapse",
+        "United States and Russia, with bases and units",
+        "Online, LAN and AI bot matches",
+        "Strategic points, occupied buildings, trenches and wire",
+        "Artillery, smoke, missile defense and nuclear strikes",
+        "Destructible buildings and fire",
     ];
 
     public static readonly string[] Missing =
     [
-        "Drones. The jammers are in, but there is nothing to jam yet",
-        "Support powers you earn by fighting",
-        "China, then Ukraine, Iran and North Korea",
-        "Ranked play",
-        "More maps. There is one so far",
+        "Drones",
+        "Support powers",
+        "China, Ukraine, Iran and North Korea",
+        "Ranked matches",
+        "More maps (one so far)",
     ];
 
     public static readonly GameMilestone[] Roadmap =
