@@ -85,14 +85,15 @@ public static class HardPowerData
     public const string Title = "Hard Power | Modern warfare RTS by Volty Games";
 
     public const string Description =
-        "Hard Power is a modern warfare real-time strategy game for PC with base building and multiplayer " +
-        "from 1v1 to 4v4. Play as the United States or Russia. In development.";
+        "Hard Power is a modern warfare real-time strategy game for PC, built to look real, with base building " +
+        "and multiplayer from 1v1 to 4v4 and free-for-all. Play as the United States or Russia. In development.";
 
     public const string Tagline = "Modern warfare real-time strategy";
 
     public const string Pitch =
         "Build a base, protect your supply trucks and command tanks, infantry, artillery and helicopters as the " +
-        "United States or Russia. Play online from 1v1 to 4v4, or against AI bots.";
+        "United States or Russia, on battlefields built to look real. Play 1v1 to 4v4 or free-for-all, online or " +
+        "against AI bots.";
 
     public static readonly GameSystem[] Systems =
     [
@@ -107,38 +108,46 @@ public static class HardPowerData
         },
         new()
         {
-            Title = "Rocket artillery",
-            Text = "The M142 HIMARS fires a full pod of rockets at ground you pick, up to 120 meters away, even in the " +
-                   "fog of war. It can only see 20 meters by itself, so it depends on scouts and observation posts to " +
-                   "find targets.",
+            Title = "Blind-fire artillery",
+            Text = "The M142 HIMARS fires a full pod of rockets at any ground in range, even in the fog of war. It sees " +
+                   "almost nothing by itself, so it depends on scouts and observation posts to find targets.",
             Image = "images/hardpower/himars-battery.webp",
             Caption = "Three HIMARS launchers firing",
         },
         new()
         {
-            Title = "Fighting in buildings",
-            Text = "Infantry can occupy houses. Each soldier fires from one window and covers the ground in front of " +
-                   "it. Explosives break walls and can start a fire that spreads through the house and forces the " +
-                   "squad out.",
+            Title = "Destructible cover",
+            Text = "Squads garrison houses, and each soldier fires from a window and covers the ground in front of it. " +
+                   "Explosives blow holes in the walls and can start a fire that spreads through the house and drives " +
+                   "the squad out.",
             Image = "images/hardpower/road-firefight.webp",
             Caption = "A US rifle squad in a firefight on a road",
         },
         new()
         {
-            Title = "Front line",
+            Title = "Dynamic front lines",
             Text = "The minimap draws a front line between the two sides from the units and buildings your team has " +
-                   "seen. Infantry and buildings move the line the most. Tanks count for less, and aircraft don't " +
+                   "spotted. Infantry and buildings move the line the most. Tanks count for less, and aircraft don't " +
                    "count.",
             Image = "images/hardpower/tank-battle.webp",
             Caption = "A tank battle, with the front line on the minimap",
         },
         new()
         {
-            Title = "Damage",
-            Text = "There is no hit chance and no random damage. A moving unit can dodge a shell. Tanks and infantry " +
-                   "fighting vehicles take 50% more damage from the sides and rear.",
+            Title = "No dice rolls",
+            Text = "There is no hit chance and no random damage. Shells land where they were aimed, so a moving unit " +
+                   "can dodge one, and tanks and infantry fighting vehicles are weaker at the sides and rear.",
             Image = "images/hardpower/t90-platoon.webp",
             Caption = "A platoon of T-90M tanks",
+        },
+        new()
+        {
+            Title = "Built to look real",
+            Text = "Most RTS games are stylized. Hard Power has true-scale vehicles in real camouflage, buildings that " +
+                   "crumble and burn, fields torn up by craters and wrecks, and weather from clear skies to snow and " +
+                   "night.",
+            Image = "images/hardpower/abrams-dawn.webp",
+            Caption = "Abrams tanks fire at first light",
         },
     ];
 
@@ -201,7 +210,7 @@ public static class HardPowerData
         new()
         {
             Name = "M1A2 Abrams", Role = "Main battle tank", Image = "images/hardpower/units/m1a2.webp",
-            Text = "120 mm cannon with a range of 42 meters. Can lay a smoke screen.",
+            Text = "120 mm cannon. Can lay a smoke screen.",
         },
         new()
         {
@@ -211,7 +220,7 @@ public static class HardPowerData
         new()
         {
             Name = "M142 HIMARS", Role = "Rocket artillery", Image = "images/hardpower/units/himars.webp",
-            Text = "Fires a pod of rockets at a chosen area up to 120 meters away.",
+            Text = "Fires a pod of rockets at a chosen area, even in the fog of war.",
         },
         new()
         {
@@ -236,7 +245,7 @@ public static class HardPowerData
         new()
         {
             Name = "JLTV", Role = "Scout vehicle", Image = "images/hardpower/units/jltv.webp",
-            Text = "Sees 50 meters and carries one squad.",
+            Text = "Sees far ahead of the army and carries one squad.",
         },
         new()
         {
@@ -251,7 +260,7 @@ public static class HardPowerData
         new()
         {
             Name = "Kornet Team", Role = "Anti-tank missile team", Image = "images/hardpower/units/kornet.webp",
-            Text = "Guided missile with a range of 45 meters, longer than any tank gun.",
+            Text = "Guided missile that outranges any tank gun.",
         },
         new()
         {
@@ -297,7 +306,7 @@ public static class HardPowerData
     public static readonly string[] Working =
     [
         "United States and Russia, with bases and units",
-        "Online, LAN and AI bot matches",
+        "1v1 to 4v4 and free-for-all, online, on LAN or against bots",
         "Strategic points, occupied buildings, trenches and wire",
         "Artillery, smoke, missile defense and nuclear strikes",
         "Destructible buildings and fire",
@@ -310,6 +319,7 @@ public static class HardPowerData
         "China, Ukraine, Iran and North Korea",
         "Ranked matches",
         "More maps (one so far)",
+        "Mods, with a map editor, Steam Workshop and a Mod SDK",
     ];
 
     public static readonly GameMilestone[] Roadmap =
