@@ -28,9 +28,13 @@ function update() {
     const { top, height } = chapter.section.getBoundingClientRect();
     const done = clamp((line - top) / height, 0, 1);
     chapter.part.style.setProperty("--done", done.toFixed(4));
-    if (done > 0) current = chapter;
+    if (done > 0) {
+      current = chapter;
+    }
   }
-  for (const chapter of chapters) chapter.link.ariaCurrent = chapter === current ? "true" : null;
+  for (const chapter of chapters) {
+    chapter.link.ariaCurrent = chapter === current ? "true" : null;
+  }
   now.textContent = alertText || current.name;
 }
 

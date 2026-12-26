@@ -10,32 +10,33 @@ const LIFETIME = 60000;
 /** @typedef {import("../shared/math.js").Point} Point */
 /** @typedef {import("./plans.js").MarkType} MarkType */
 /** @typedef {import("./plans-bots.js").Mark & { element: SVGGElement }} PlacedMark */
-/**
- * @typedef {object} Marks
- * @property {(type: MarkType, from: Point, to: Point) => void} draw
- * @property {() => void} removeDraft
- * @property {(type: MarkType, from: Point, to: Point | undefined, scale: number) => boolean} put
- */
 
-/** @param {SVGGElement} layer @param {import("./plans-bots.js").Bots} bots They answer the marks. @returns {Marks} */
-export function createMarks(layer, bots) {
+export class Marks {
+  #layer;
+  #bots;
   /** @type {PlacedMark[]} Oldest first. */
-  let marks = [];
+  #marks = [];
   /** @type {SVGGElement | null} */
-  let draft = null;
+  #draft = null;
 
-  return { draw, removeDraft, put };
-
-  /** Shows the shape as a draft. @param {MarkType} type @param {Point} from @param {Point} to @returns {void} */
-  function draw(type, from, to) {
-    if (distance(from, to) < MIN_LENGTH) return;
-    draft ??= createElement("is-draft");
-    draft.innerHTML = drawShape(type.shape, ...fitEnds(type, from, to));
+  /** @param {SVGGElement} layer @param {import("./plans-bots.js").Bots} bots They answer the marks. */
+  constructor(layer, bots) {
+    this.#layer = layer;
+    this.#bots = bots;
   }
 
-  function removeDraft() {
-    draft?.remove();
-    draft = null;
+  /** Shows the shape as a draft. @param {MarkType} type @param {Point} from @param {Point} to @returns {void} */
+  draw(type, from, to) {
+    if (distance(from, to) < MIN_LENGTH) {
+      return;
+    }
+    this.#draft ??= this.#createElement("is-draft");
+    this.#draft.innerHTML = drawShape(type.shape, ...this.#fitEnds(type, from, to));
+  }
+
+  removeDraft() {
+    this.#draft?.remove();
+    this.#draft = null;
   }
 
   /**
@@ -45,11 +46,13 @@ export function createMarks(layer, bots) {
    * @param {number} scale Size of a mark without a shape
    * @returns {boolean} False when the shape is too short.
    */
-  function put(type, from, to, scale) {
+  put(type, from, to, scale) {
     const isPoint = type.shape === "point";
-    if (!isPoint && distance(from, to) < MIN_LENGTH) return false;
-    const [first, last] = isPoint ? [from, from] : fitEnds(type, from, to);
-    const element = createElement(`is-${type.shape}`);
+    if (!isPoint && distance(from, to) < MIN_LENGTH) {
+      return false;
+    }
+    const [first, last] = isPoint ? [from, from] : this.#fitEnds(type, from, to);
+    const element = this.#createElement(`is-${type.shape}`);
     if (isPoint) {
       element.setAttribute("transform", `translate(${from.x} ${from.y}) scale(${scale})`);
       element.innerHTML = '<ellipse rx="11" ry="6"/><path d="M0 0V-24"/>';
@@ -59,24 +62,29 @@ export function createMarks(layer, bots) {
       element.innerHTML = drawShape(type.shape, first, last);
     }
     const mark = { id: type.id, from: first, to: last, element };
-    marks.push(mark);
-    setTimeout(() => remove(mark), LIFETIME);
-    if (marks.length > MARKS_PER_PLAYER) remove(marks[0]);
-    else bots.follow(marks);
+    this.#marks.push(mark);
+    setTimeout(() => this.#remove(mark), LIFETIME);
+    if (this.#marks.length > MARKS_PER_PLAYER) {
+      this.#remove(this.#marks[0]);
+    } else {
+      this.#bots.follow(this.#marks);
+    }
     return true;
   }
 
   /** @param {PlacedMark} mark @returns {void} */
-  function remove(mark) {
-    if (!marks.includes(mark)) return;
+  #remove(mark) {
+    if (!this.#marks.includes(mark)) {
+      return;
+    }
     mark.element.remove();
-    marks = marks.filter((other) => other !== mark);
-    bots.follow(marks);
+    this.#marks = this.#marks.filter((other) => other !== mark);
+    this.#bots.follow(this.#marks);
   }
 
   /** @param {string} name @returns {SVGGElement} */
-  function createElement(name) {
-    const element = layer.appendChild(document.createElementNS(layer.namespaceURI, "g"));
+  #createElement(name) {
+    const element = this.#layer.appendChild(document.createElementNS(this.#layer.namespaceURI, "g"));
     element.setAttribute("class", `gp-plan-mark ${name}`);
     return element;
   }
@@ -88,9 +96,9 @@ export function createMarks(layer, bots) {
    * @param {Point} to
    * @returns {[Point, Point]}
    */
-  function fitEnds({ shape }, from, to) {
+  #fitEnds({ shape }, from, to) {
     const { length, at } = axis(from, to);
     const end = at(Math.min(length, MAX_LENGTH[shape]));
-    return shape === "line" && !bots.isEnemyOnLeft(from, end) ? [end, from] : [from, end];
+    return shape === "line" && !this.#bots.isEnemyOnLeft(from, end) ? [end, from] : [from, end];
   }
 }

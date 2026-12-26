@@ -13,7 +13,9 @@ const wide = matchMedia("(min-width: 1000px)");
 
 function update() {
   const picked = board.querySelector("input:checked").value;
-  for (const item of cases) item.hidden = item.dataset.case !== picked;
+  for (const item of cases) {
+    item.hidden = item.dataset.case !== picked;
+  }
   const getTop = (reason) => tiles.get(reason.dataset.from).getBoundingClientRect().top;
   // In the order of the units, so that the lines cross as little as possible.
   const reasons = [...cases.find((item) => !item.hidden).querySelectorAll("[data-from]")].sort((a, b) => getTop(a) - getTop(b));
@@ -21,7 +23,9 @@ function update() {
   const enemies = reasons.map((reason) => reason.dataset.from);
   tiles.forEach((tile, id) => tile.classList.toggle("is-enemy", enemies.includes(id)));
   board.querySelector(".ar-lines")?.remove();
-  if (wide.matches) board.append(drawLines(tiles.get(picked), reasons));
+  if (wide.matches) {
+    board.append(drawLines(tiles.get(picked), reasons));
+  }
 }
 
 /**

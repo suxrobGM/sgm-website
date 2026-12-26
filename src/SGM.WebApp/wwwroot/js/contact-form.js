@@ -39,7 +39,9 @@ const focusAnswer = () => form.querySelector(".invalid, .status-message")?.focus
 // Loads reCAPTCHA once the form is within a screen of the viewport.
 const observer = new IntersectionObserver(
   ([entry]) => {
-    if (!entry.isIntersecting) return;
+    if (!entry.isIntersecting) {
+      return;
+    }
     observer.disconnect();
     getWidget().catch(console.error);
   },
@@ -51,7 +53,9 @@ observer.observe(form);
 addEventListener(
   "popstate",
   (event) => {
-    if (!location.hash) event.stopImmediatePropagation();
+    if (!location.hash) {
+      event.stopImmediatePropagation();
+    }
   },
   { capture: true },
 );

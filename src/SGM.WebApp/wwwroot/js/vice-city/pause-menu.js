@@ -12,12 +12,16 @@ function open() {
 button.addEventListener("click", open);
 menu.addEventListener("close", () => button.setAttribute("aria-expanded", "false"));
 menu.addEventListener("click", (e) => {
-  if (e.target.closest("a, [data-close-menu]")) menu.close();
+  if (e.target.closest("a, [data-close-menu]")) {
+    menu.close();
+  }
 });
 addEventListener("hashchange", () => menu.close());
 
 document.addEventListener("keydown", (e) => {
-  if (e.key !== "Escape" || menu.open || e.target.closest("input, textarea, select")) return;
+  if (e.key !== "Escape" || menu.open || e.target.closest("input, textarea, select")) {
+    return;
+  }
   e.preventDefault(); // the same key press would close the dialog again
   open();
 });

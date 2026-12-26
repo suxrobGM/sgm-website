@@ -70,7 +70,9 @@ const takeOver = runInView(field, () => {
   let angle = Number(input.value);
   return everyFrame((seconds) => {
     angle += seconds * 14;
-    if (angle > 180) angle -= 360;
+    if (angle > 180) {
+      angle -= 360;
+    }
     aim(angle, 0.66);
   });
 });

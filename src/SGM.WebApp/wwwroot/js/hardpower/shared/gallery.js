@@ -13,7 +13,9 @@ for (const gallery of document.querySelectorAll("[data-gallery]")) {
 
   /** @param {number} index @returns {void} */
   function show(index) {
-    if (index === current) return;
+    if (index === current) {
+      return;
+    }
     current = index;
     const { href, dataset } = links[current];
     part("version").textContent = dataset.version ?? "";
@@ -22,7 +24,9 @@ for (const gallery of document.querySelectorAll("[data-gallery]")) {
     part("download").href = href;
     for (const near of [current, current + 1, current - 1]) {
       const picture = reel.children[near]?.firstChild;
-      if (picture) picture.src ||= links[near].href;
+      if (picture) {
+        picture.src ||= links[near].href;
+      }
     }
   }
 
@@ -52,20 +56,28 @@ for (const gallery of document.querySelectorAll("[data-gallery]")) {
 
   gallery.addEventListener("click", (event) => {
     const link = event.target.closest("a[data-caption]");
-    if (!link || isForNewTab(event)) return;
+    if (!link || isForNewTab(event)) {
+      return;
+    }
     event.preventDefault();
     open(link);
   });
 
   viewer.addEventListener("click", (event) => {
     const button = event.target.closest("button");
-    if (button?.dataset.show) goTo(current + Number(button.dataset.show));
-    if (button?.hasAttribute("data-close") || reel.contains(event.target)) viewer.close();
+    if (button?.dataset.show) {
+      goTo(current + Number(button.dataset.show));
+    }
+    if (button?.hasAttribute("data-close") || reel.contains(event.target)) {
+      viewer.close();
+    }
   });
 
   viewer.addEventListener("keydown", (event) => {
     const [step] = getArrowStep(event);
-    if (!step) return;
+    if (!step) {
+      return;
+    }
     event.preventDefault();
     goTo(current + step);
   });
@@ -77,9 +89,13 @@ for (const gallery of document.querySelectorAll("[data-gallery]")) {
 
   const strip = gallery.querySelector(".hp-gallery-strip");
   const steps = gallery.querySelector(".hp-gallery-steps");
-  if (!steps) continue;
+  if (!steps) {
+    continue;
+  }
   steps.addEventListener("click", (event) => {
     const button = event.target.closest("button");
-    if (button) strip.scrollBy({ left: Number(button.dataset.step) * strip.clientWidth * 0.7, behavior: "smooth" });
+    if (button) {
+      strip.scrollBy({ left: Number(button.dataset.step) * strip.clientWidth * 0.7, behavior: "smooth" });
+    }
   });
 }

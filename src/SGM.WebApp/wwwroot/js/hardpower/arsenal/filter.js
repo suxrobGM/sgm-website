@@ -50,15 +50,21 @@ function apply() {
 function readAddress() {
   const query = new URLSearchParams(location.search);
   form.reset();
-  if (query.has("side")) side.value = query.get("side");
-  if (query.has("class")) type.value = query.get("class");
+  if (query.has("side")) {
+    side.value = query.get("side");
+  }
+  if (query.has("class")) {
+    type.value = query.get("class");
+  }
   find.value = query.get("find") ?? "";
 }
 
 function writeAddress() {
   const query = new URLSearchParams();
   for (const [name, value] of [["side", side.value], ["class", type.value], ["find", find.value.trim()]]) {
-    if (value) query.set(name, value);
+    if (value) {
+      query.set(name, value);
+    }
   }
   history.replaceState(null, "", `${location.pathname}${query.size > 0 ? `?${query}` : ""}${location.hash}`);
 }
@@ -77,7 +83,9 @@ function change() {
   writeAddress();
   armory.dispatchEvent(new Event("hp:filter"));
   // A shorter list must not leave the visitor below its end.
-  if (isBelowTop) racks.scrollIntoView({ behavior: "instant" });
+  if (isBelowTop) {
+    racks.scrollIntoView({ behavior: "instant" });
+  }
 }
 
 form.addEventListener("input", change);

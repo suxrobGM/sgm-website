@@ -5,8 +5,8 @@ import { placeOn } from "../shared/input.js";
 import { clamp, getAngle } from "../shared/math.js";
 import { isStill } from "../shared/still.js";
 import { onceInView } from "../shared/view.js";
-import { createMortars, explode } from "./scouting-fire.js";
-import { createSight } from "./scouting-sight.js";
+import { Mortars, explode } from "./scouting-fire.js";
+import { Sight } from "./scouting-sight.js";
 
 /** Where the jamming begins and where the drone goes from there. */
 const JAM_EDGE = 812;
@@ -40,8 +40,8 @@ const jammer = enemies.find(({ element }) => element.dataset.kind === "jammer");
 const width = Number(slider.max);
 const narrow = matchMedia("(max-width: 700px)");
 
-const sight = createSight(root);
-const mortars = createMortars(root.querySelector("[data-shells]"));
+const sight = new Sight(root);
+const mortars = new Mortars(root.querySelector("[data-shells]"));
 
 /** @typedef {(typeof enemies)[number]} Enemy */
 
@@ -60,7 +60,9 @@ function show() {
   for (const enemy of enemies) {
     const isSeen = !enemy.isHit && sight.canSee(eye, enemy);
     enemy.element.classList.toggle("is-seen", isSeen);
-    if (!isSeen || enemy.isTarget) continue;
+    if (!isSeen || enemy.isTarget) {
+      continue;
+    }
     enemy.isTarget = true;
     mortars.fireAt(enemy, () => hit(enemy));
   }
@@ -80,9 +82,13 @@ function moveScout(eye) {
 
 /** @returns {string} */
 function getIdleText() {
-  if (enemies.every((enemy) => enemy.isHit)) return status.dataset.done;
+  if (enemies.every((enemy) => enemy.isHit)) {
+    return status.dataset.done;
+  }
   const { idle, jammed } = choices.find((choice) => choice.dataset.choose === kind).dataset;
-  if (isJammed) return jammed;
+  if (isJammed) {
+    return jammed;
+  }
   return performance.now() - lastHit < HIT_TEXT ? status.dataset.hit : idle;
 }
 
@@ -90,7 +96,9 @@ function getIdleText() {
 function say(text) {
   // The first drive runs by itself, so nobody asked to hear about it.
   status.ariaLive = isTouring ? "off" : "polite";
-  if (status.textContent !== text) status.textContent = text;
+  if (status.textContent !== text) {
+    status.textContent = text;
+  }
 }
 
 /** @param {Enemy} enemy @returns {void} */
@@ -118,7 +126,9 @@ function tick(seconds) {
     isJammed = true;
     goal = DRONE_HOME;
   }
-  if (isTouring || isJammed) slider.value = x;
+  if (isTouring || isJammed) {
+    slider.value = x;
+  }
   show();
   isDriving = Math.abs(goal - x) > 0.5;
   return isDriving;
@@ -137,7 +147,9 @@ function go(to) {
     show();
     return;
   }
-  if (!isDriving) everyFrame(tick);
+  if (!isDriving) {
+    everyFrame(tick);
+  }
   isDriving = true;
 }
 
@@ -147,8 +159,12 @@ function choose(next) {
   isJammed = false;
   isTouring = false;
   choices.forEach((choice) => (choice.ariaPressed = choice.dataset.choose === kind));
-  for (const [name, scout] of Object.entries(scouts)) scout.classList.toggle("is-current", name === kind);
-  if (isInJamming()) x = goal = JAM_EDGE - 60;
+  for (const [name, scout] of Object.entries(scouts)) {
+    scout.classList.toggle("is-current", name === kind);
+  }
+  if (isInJamming()) {
+    x = goal = JAM_EDGE - 60;
+  }
   slider.value = x;
   go(goal);
   show();
@@ -174,7 +190,9 @@ slider.addEventListener("input", () => {
 
 /** The scout also follows a mouse that is pressed on the picture. @param {PointerEvent} event @returns {void} */
 function follow(event) {
-  if (event.pointerType !== "mouse" || event.buttons !== 1) return;
+  if (event.pointerType !== "mouse" || event.buttons !== 1) {
+    return;
+  }
   const { x: left, width: shown } = svg.viewBox.baseVal;
   slider.value = left + placeOn(svg, event).x * shown;
   slider.dispatchEvent(new Event("input"));

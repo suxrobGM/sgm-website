@@ -5,11 +5,10 @@ import { isStill } from "../shared/still.js";
 /** @typedef {import("../shared/math.js").Point} Point */
 /** @typedef {{ id: string, from: Point, to: Point }} Mark */
 /**
- * @typedef {object} Bots
- * @property {(marks: Mark[]) => void} follow
- * @property {(seconds: number) => void} tick
- * @property {(from: Point, to: Point) => boolean} isEnemyOnLeft
+ * @typedef {Point & { element: SVGGElement, side: string, kind: string, home: Point, path: Point[], hits: number,
+ * isLost: boolean, wait: number }} Unit
  */
+/** @typedef {{ units: Unit[], answers: string[], mark?: Mark | null }} Group */
 
 const SPEED = { tank: 120, squad: 85, antiair: 120 };
 const FIRE_RANGE = 110;
@@ -31,26 +30,29 @@ const isNorth = ({ x, y }) => y < RIVER[Math.round(clamp(x, 0, 1600) / 100)];
 /** @param {{ units: Point[] }} group @param {Point} place @param {number} range @returns {boolean} */
 const isNear = ({ units }, place, range) => units.some((unit) => distance(unit, place) < range);
 
-/** @param {SVGSVGElement} svg @returns {Bots} */
-export function createBots(svg) {
-  const shots = svg.querySelector("[data-shots]");
-  const units = [...svg.querySelectorAll("[data-side]")].map((element) => {
-    const [x, y] = element.getAttribute("transform").match(/-?\d+/g).map(Number);
-    const { side, kind } = element.dataset;
-    return { element, side, kind, x, y, home: { x, y }, path: [], hits: 0, isLost: false, wait: 0 };
-  });
-  const enemies = units.filter((unit) => unit.side === "enemy");
-  const groups = [
-    { units: units.filter((unit) => unit.side === "green" && unit.kind === "tank"), answers: ["attackaxis"] },
-    { units: units.filter((unit) => unit.side === "violet"), answers: ["defendline", "objective"] },
-    { units: units.filter((unit) => unit.side === "green" && unit.kind === "antiair"), answers: ["needaa"] },
-  ];
-  let closed = [];
+export class Bots {
+  #svg;
+  #shots;
+  #enemies;
+  #groups;
+  #closed = [];
 
-  /** @typedef {(typeof units)[number]} Unit */
-  /** @typedef {(typeof groups)[number]} Group */
-
-  return { follow, tick, isEnemyOnLeft };
+  /** @param {SVGSVGElement} svg */
+  constructor(svg) {
+    this.#svg = svg;
+    this.#shots = svg.querySelector("[data-shots]");
+    const units = [...svg.querySelectorAll("[data-side]")].map((element) => {
+      const [x, y] = element.getAttribute("transform").match(/-?\d+/g).map(Number);
+      const { side, kind } = element.dataset;
+      return { element, side, kind, x, y, home: { x, y }, path: [], hits: 0, isLost: false, wait: 0 };
+    });
+    this.#enemies = units.filter((unit) => unit.side === "enemy");
+    this.#groups = [
+      { units: units.filter((unit) => unit.side === "green" && unit.kind === "tank"), answers: ["attackaxis"] },
+      { units: units.filter((unit) => unit.side === "violet"), answers: ["defendline", "objective"] },
+      { units: units.filter((unit) => unit.side === "green" && unit.kind === "antiair"), answers: ["needaa"] },
+    ];
+  }
 
   /**
    * Which side of a line the enemy is on, so that its teeth can point there.
@@ -58,51 +60,61 @@ export function createBots(svg) {
    * @param {Point} to
    * @returns {boolean}
    */
-  function isEnemyOnLeft(from, to) {
-    const side = enemies.map((enemy) => (to.x - from.x) * (enemy.y - from.y) - (to.y - from.y) * (enemy.x - from.x));
+  isEnemyOnLeft(from, to) {
+    const side = this.#enemies.map(
+      (enemy) => (to.x - from.x) * (enemy.y - from.y) - (to.y - from.y) * (enemy.x - from.x),
+    );
     return side.reduce((sum, value) => sum + value, 0) < 0;
   }
 
   /** @param {Mark[]} marks Oldest first. @returns {void} */
-  function follow(marks) {
+  follow(marks) {
     const zones = marks.filter((mark) => mark.id === "dangerzone");
     const isInZone = (place) => zones.some((zone) => distance(zone.from, place) < distance(zone.from, zone.to));
     const nowClosed = CROSSINGS.filter(([, middle]) => isInZone(middle));
-    const hasChanged = nowClosed.length !== closed.length;
-    closed = nowClosed.length < CROSSINGS.length ? nowClosed : [];
-    for (const group of groups) {
+    const hasChanged = nowClosed.length !== this.#closed.length;
+    this.#closed = nowClosed.length < CROSSINGS.length ? nowClosed : [];
+    for (const group of this.#groups) {
       const mark = marks.findLast(({ id }) => group.answers.includes(id)) ?? null;
-      if (mark === group.mark && !hasChanged) continue;
+      if (mark === group.mark && !hasChanged) {
+        continue;
+      }
       group.mark = mark;
-      send(group);
+      this.#send(group);
     }
     // Without motion nobody shoots: an enemy next to a unit that answers a mark is beaten at once.
     if (isStill()) {
-      for (const enemy of enemies) {
-        setLost(enemy, groups.some((group) => group.mark && isNear(group, enemy, FIRE_RANGE)));
+      for (const enemy of this.#enemies) {
+        this.#setLost(enemy, this.#groups.some((group) => group.mark && isNear(group, enemy, FIRE_RANGE)));
       }
     }
   }
 
   /** @param {Group} group @returns {void} */
-  function send(group) {
+  #send(group) {
     group.units.forEach((unit, i) => {
-      const place = group.mark ? placeAt(group.mark, i, group.units.length) : unit.home;
+      const place = group.mark ? this.#placeAt(group.mark, i, group.units.length) : unit.home;
       const stops = group.mark?.id === "attackaxis" ? [group.mark.from, place] : [place];
-      unit.path = route(group.units[0], unit, stops);
+      unit.path = this.#route(group.units[0], unit, stops);
       if (isStill()) {
-        move(unit, place);
+        this.#move(unit, place);
         unit.path = [];
       }
     });
   }
 
   /** @param {Mark} mark @param {number} i @param {number} count @returns {Point} The place of one unit of the group. */
-  function placeAt({ id, from, to }, i, count) {
+  #placeAt({ id, from, to }, i, count) {
     const { length, at } = axis(from, to);
-    if (id === "attackaxis") return at(length - 62, (i - (count - 1) / 2) * 58);
-    if (id === "defendline") return at(((i + 0.5) / count) * length, 34);
-    if (count === 1) return { x: from.x, y: from.y + 46 };
+    if (id === "attackaxis") {
+      return at(length - 62, (i - (count - 1) / 2) * 58);
+    }
+    if (id === "defendline") {
+      return at(((i + 0.5) / count) * length, 34);
+    }
+    if (count === 1) {
+      return { x: from.x, y: from.y + 46 };
+    }
     const angle = Math.PI / 6 + (i / count) * 2 * Math.PI;
     return { x: from.x + Math.cos(angle) * 50, y: from.y + Math.sin(angle) * 50 };
   }
@@ -114,12 +126,12 @@ export function createBots(svg) {
    * @param {Point[]} stops
    * @returns {Point[]}
    */
-  function route(leader, unit, stops) {
+  #route(leader, unit, stops) {
     const path = [];
     let from = { x: leader.x, y: leader.y };
     for (const stop of stops) {
       if (isNorth(from) !== isNorth(stop)) {
-        const open = CROSSINGS.filter((crossing) => !closed.includes(crossing));
+        const open = CROSSINGS.filter((crossing) => !this.#closed.includes(crossing));
         const way = (crossing) => distance(from, crossing[1]) + distance(crossing[1], stop);
         const nearest = open.reduce((a, b) => (way(b) < way(a) ? b : a));
         path.push(...(isNorth(from) ? nearest : [...nearest].reverse()));
@@ -131,47 +143,55 @@ export function createBots(svg) {
   }
 
   /** @param {number} seconds @returns {void} */
-  function tick(seconds) {
-    for (const { units: members, mark } of groups) {
+  tick(seconds) {
+    for (const { units: members, mark } of this.#groups) {
       for (const unit of members) {
-        walk(unit, SPEED[unit.kind] * seconds);
+        this.#walk(unit, SPEED[unit.kind] * seconds);
         unit.wait -= seconds;
-        const enemy = mark && enemies.find((other) => !other.isLost && distance(unit, other) < FIRE_RANGE);
-        if (enemy && unit.wait <= 0) fire(unit, enemy);
+        const enemy = mark && this.#enemies.find((other) => !other.isLost && distance(unit, other) < FIRE_RANGE);
+        if (enemy && unit.wait <= 0) {
+          this.#fire(unit, enemy);
+        }
       }
     }
-    for (const enemy of enemies) {
-      if (!enemy.isLost) continue;
+    for (const enemy of this.#enemies) {
+      if (!enemy.isLost) {
+        continue;
+      }
       enemy.wait -= seconds;
-      const isGuarded = groups.some((group) => isNear(group, enemy, FIRE_RANGE * 1.4));
-      if (enemy.wait <= 0 && !isGuarded) setLost(enemy, false);
+      const isGuarded = this.#groups.some((group) => isNear(group, enemy, FIRE_RANGE * 1.4));
+      if (enemy.wait <= 0 && !isGuarded) {
+        this.#setLost(enemy, false);
+      }
     }
   }
 
   /** @param {Unit} unit @param {number} way @returns {void} */
-  function walk(unit, way) {
+  #walk(unit, way) {
     const goal = unit.path[0];
-    if (!goal) return;
+    if (!goal) {
+      return;
+    }
     const { length, at } = axis(unit, goal);
     if (length <= way) {
-      move(unit, goal);
+      this.#move(unit, goal);
       unit.path.shift();
     } else {
-      move(unit, at(way));
+      this.#move(unit, at(way));
     }
   }
 
   /** @param {Unit} unit @param {Point} goal @returns {void} */
-  function move(unit, { x, y }) {
+  #move(unit, { x, y }) {
     unit.x = x;
     unit.y = y;
     unit.element.setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)})`);
   }
 
   /** @param {Unit} unit @param {Unit} enemy @returns {void} */
-  function fire(unit, enemy) {
+  #fire(unit, enemy) {
     unit.wait = 0.5 + Math.random() * 0.4;
-    const add = (name) => shots.appendChild(document.createElementNS(svg.namespaceURI, name));
+    const add = (name) => this.#shots.appendChild(document.createElementNS(this.#svg.namespaceURI, name));
     const line = add("path");
     line.setAttribute("d", `M${unit.x} ${unit.y}L${enemy.x} ${enemy.y}`);
     line.setAttribute("pathLength", "1");
@@ -189,11 +209,13 @@ export function createBots(svg) {
       ],
       { duration: isLast ? 700 : 340, easing: "ease-out" },
     ).onfinish = () => flash.remove();
-    if (isLast) setLost(enemy, true);
+    if (isLast) {
+      this.#setLost(enemy, true);
+    }
   }
 
   /** @param {Unit} enemy @param {boolean} isLost @returns {void} */
-  function setLost(enemy, isLost) {
+  #setLost(enemy, isLost) {
     enemy.isLost = isLost;
     enemy.hits = 0;
     enemy.wait = RETURN_SECONDS;

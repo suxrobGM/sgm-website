@@ -74,7 +74,9 @@ function draw(part) {
   find("gun").setAttribute("transform", `translate(${-9 * Math.max(0, 1 - part * 14)} 0)`);
   flash.classList.toggle("is-on", part > 0 && part < 0.05);
   scene.scrollLeft = (x / 1440) * scene.scrollWidth - scene.clientWidth / 2;
-  if (interceptor) drawInterceptor(part);
+  if (interceptor) {
+    drawInterceptor(part);
+  }
 }
 
 /** @param {number} part @returns {void} */
@@ -100,7 +102,9 @@ function step(seconds, time) {
   // With motion off the shell jumps a quarter at a time.
   draw(isStill() ? Math.floor(flown * 4) / 4 : flown);
   interceptButton.disabled = interceptor !== null || flown > LATEST;
-  if (flown < goal) return true;
+  if (flown < goal) {
+    return true;
+  }
   end(interceptor ? "stopped" : moved > CLEAR ? "missed" : "hit");
   return false;
 }
@@ -122,7 +126,9 @@ function end(state) {
   backButton.disabled = interceptButton.disabled = true;
   fireButton.disabled = false;
   fireButton.textContent = fireButton.dataset.again;
-  if (hadFocus) fireButton.focus({ preventScroll: true });
+  if (hadFocus) {
+    fireButton.focus({ preventScroll: true });
+  }
 }
 
 function fire() {
@@ -131,7 +137,9 @@ function fire() {
   interceptor = null;
   figure.dataset.state = "flying";
   text.textContent = text.dataset.text;
-  for (const last of figure.querySelectorAll(".is-on")) last.classList.remove("is-on");
+  for (const last of figure.querySelectorAll(".is-on")) {
+    last.classList.remove("is-on");
+  }
   find("round").classList.add("is-on");
   fireButton.disabled = true;
   backButton.disabled = interceptButton.disabled = false;
@@ -143,7 +151,9 @@ fireButton.addEventListener("click", fire);
 backButton.addEventListener("click", () => {
   isBacking = true;
   backButton.disabled = true;
-  if (!interceptButton.disabled) interceptButton.focus({ preventScroll: true });
+  if (!interceptButton.disabled) {
+    interceptButton.focus({ preventScroll: true });
+  }
 });
 interceptButton.addEventListener("click", () => {
   interceptor = { from: flown, meet: clamp(flown + 0.2, 0.5, 0.86) };

@@ -13,19 +13,27 @@ function show(kind) {
   for (const shot of shots) {
     shot.hidden = kind !== "" && !shot.dataset.kinds.split(" ").includes(kind);
   }
-  for (const button of buttons) button.ariaPressed = button.dataset.kind === kind;
+  for (const button of buttons) {
+    button.ariaPressed = button.dataset.kind === kind;
+  }
   list.scrollIntoView({ block: "start", behavior: "instant" });
 
-  if (isStill()) return;
+  if (isStill()) {
+    return;
+  }
   for (const shot of shots) {
-    if (!shot.hidden) move(shot, before.get(shot));
+    if (!shot.hidden) {
+      move(shot, before.get(shot));
+    }
   }
 }
 
 /** @param {HTMLElement} shot @param {DOMRect | undefined} from Where it was, if it was there. @returns {void} */
 function move(shot, from) {
   const to = shot.getBoundingClientRect();
-  if (to.top > innerHeight || to.bottom < 0) return;
+  if (to.top > innerHeight || to.bottom < 0) {
+    return;
+  }
   const start = from
     ? { transform: `translate(${from.left - to.left}px, ${from.top - to.top}px) scale(${from.width / to.width})` }
     : { opacity: 0 };

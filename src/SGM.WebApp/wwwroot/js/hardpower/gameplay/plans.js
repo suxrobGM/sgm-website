@@ -5,9 +5,9 @@ import { placeIn } from "../shared/input.js";
 import { axis, distance } from "../shared/math.js";
 import { isStill } from "../shared/still.js";
 import { onceInView, runInView } from "../shared/view.js";
-import { createBots } from "./plans-bots.js";
-import { createMarks } from "./plans-marks.js";
-import { createRing, RING_EDGE } from "./plans-ring.js";
+import { Bots } from "./plans-bots.js";
+import { Marks } from "./plans-marks.js";
+import { Ring, RING_EDGE } from "./plans-ring.js";
 
 /** A finger that moves this far, in pixels, does not tap. */
 const TAP = 12;
@@ -26,9 +26,9 @@ const types = [...root.querySelectorAll("button[data-mark]")].map((button) => ({
   to: toPoint(button.dataset.to),
 }));
 
-const bots = createBots(svg);
-const marks = createMarks(root.querySelector("[data-marks]"), bots);
-const ring = createRing(svg, types);
+const bots = new Bots(svg);
+const marks = new Marks(root.querySelector("[data-marks]"), bots);
+const ring = new Ring(svg, types);
 
 /** @typedef {import("../shared/math.js").Point} Point */
 /** @typedef {(typeof types)[number]} MarkType */
@@ -83,7 +83,9 @@ function startDrawing() {
 /** @param {MarkType} type @param {Point} from @param {Point} [to] @returns {void} */
 function put(type, from, to) {
   close();
-  if (!marks.put(type, from, to, ring.getScale())) return;
+  if (!marks.put(type, from, to, ring.scale)) {
+    return;
+  }
   answer.textContent = type.answer;
   types.forEach(({ button }) => button.classList.toggle("is-placed", button === type.button));
 }
@@ -95,9 +97,11 @@ function confirm(point) {
     return;
   }
   const type = ring.pick(point);
-  if (!type) close();
-  else if (type.shape === "point") put(type, start);
-  else {
+  if (!type) {
+    close();
+  } else if (type.shape === "point") {
+    put(type, start);
+  } else {
     pointAt(type);
     startDrawing();
     answer.textContent = `${type.name}: ${isTouch ? answer.dataset.tap : answer.dataset.click}`;
@@ -105,11 +109,15 @@ function confirm(point) {
 }
 
 svg.addEventListener("pointerdown", (event) => {
-  if (event.button !== 0) return;
+  if (event.button !== 0) {
+    return;
+  }
   stopExample();
   isTouch = event.pointerType === "touch";
   pressed = event;
-  if (isTouch) return;
+  if (isTouch) {
+    return;
+  }
   event.preventDefault();
   const point = placeIn(svg, event);
   if (stage !== "idle") {
@@ -122,32 +130,50 @@ svg.addEventListener("pointerdown", (event) => {
 });
 
 svg.addEventListener("pointermove", (event) => {
-  if (stage === "idle" || isPlaying || event.pointerType === "touch") return;
+  if (stage === "idle" || isPlaying || event.pointerType === "touch") {
+    return;
+  }
   const point = placeIn(svg, event);
   if (stage === "ring") {
     pointAt(ring.pick(point));
-    const isPastRing = distance(start, point) > RING_EDGE * ring.getScale();
-    if (isHeld && isPastRing && picked && picked.shape !== "point") startDrawing();
+    const isPastRing = distance(start, point) > RING_EDGE * ring.scale;
+    if (isHeld && isPastRing && picked && picked.shape !== "point") {
+      startDrawing();
+    }
   }
-  if (stage === "draw") marks.draw(picked, start, point);
+  if (stage === "draw") {
+    marks.draw(picked, start, point);
+  }
 });
 
 svg.addEventListener("pointerup", (event) => {
   const point = placeIn(svg, event);
   if (isTouch) {
-    if (distance(pressed, event) >= TAP) return;
-    if (stage === "idle") openRing(point);
-    else confirm(point);
+    if (distance(pressed, event) >= TAP) {
+      return;
+    }
+    if (stage === "idle") {
+      openRing(point);
+    } else {
+      confirm(point);
+    }
     return;
   }
-  if (!isHeld) return;
+  if (!isHeld) {
+    return;
+  }
   isHeld = false;
-  if (stage === "draw") put(picked, start, point);
-  else if (stage === "ring" && picked) confirm(point);
+  if (stage === "draw") {
+    put(picked, start, point);
+  } else if (stage === "ring" && picked) {
+    confirm(point);
+  }
 });
 
 svg.addEventListener("contextmenu", (event) => {
-  if (stage === "idle") return;
+  if (stage === "idle") {
+    return;
+  }
   event.preventDefault();
   cancel();
 });
@@ -160,7 +186,9 @@ function cancel() {
 
 function stopExample() {
   run++;
-  if (isPlaying) close();
+  if (isPlaying) {
+    close();
+  }
   isPlaying = false;
 }
 
@@ -183,15 +211,21 @@ async function play(type) {
     return mine === run;
   };
   openRing(type.from);
-  if (!(await pause(450))) return;
+  if (!(await pause(450))) {
+    return;
+  }
   pointAt(type);
-  if (!(await pause(450))) return;
+  if (!(await pause(450))) {
+    return;
+  }
   if (type.shape !== "point") {
     startDrawing();
     const { length, at } = axis(type.from, type.to);
     for (let part = 0.05; part <= 1; part += 0.05) {
       marks.draw(type, type.from, at(length * part));
-      if (!(await pause(25))) return;
+      if (!(await pause(25))) {
+        return;
+      }
     }
   }
   isPlaying = false;
@@ -200,7 +234,7 @@ async function play(type) {
 
 types.forEach((type) => type.button.addEventListener("click", () => play(type)));
 
-runInView(svg, () => everyFrame(bots.tick));
+runInView(svg, () => everyFrame((seconds) => bots.tick(seconds)));
 
 // The first example runs without a click, so that the map shows what it is for. It is not read out.
 answer.ariaLive = "off";

@@ -7,7 +7,9 @@ const pictures = [...section.querySelectorAll(".hp-works-screen img")];
 
 /** @param {number} chosen @returns {void} */
 function show(chosen) {
-  for (const list of [entries, pictures]) list.forEach((item, i) => item.classList.toggle("is-shown", i === chosen));
+  for (const list of [entries, pictures]) {
+    list.forEach((item, i) => item.classList.toggle("is-shown", i === chosen));
+  }
 }
 
 entries.forEach((entry, i) => {

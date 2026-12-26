@@ -40,7 +40,9 @@ for (const item of items) {
 
 menu.addEventListener("keydown", (e) => {
   const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
-  if (!step) return;
+  if (!step) {
+    return;
+  }
   e.preventDefault();
   items[(items.indexOf(document.activeElement) + step + items.length) % items.length].focus();
 });

@@ -31,7 +31,9 @@ function setClock(seconds) {
 }
 
 function start() {
-  if (section.dataset.state === "blast") return;
+  if (section.dataset.state === "blast") {
+    return;
+  }
   still = isStill();
   section.classList.toggle("is-still", still);
   setState("countdown");
@@ -40,7 +42,9 @@ function start() {
   stopButton.focus({ preventScroll: true });
 
   if (!still) {
-    if (!video.src || video.error) video.src = video.dataset.clip;
+    if (!video.src || video.error) {
+      video.src = video.dataset.clip;
+    }
     video.currentTime = 0;
     video.play().catch(() => {});
   }
@@ -48,9 +52,13 @@ function start() {
 
 function tick() {
   setClock(left - 1);
-  if (left > 0) return;
+  if (left > 0) {
+    return;
+  }
   clearInterval(timer);
-  if (!still) video.play().catch(() => {});
+  if (!still) {
+    video.play().catch(() => {});
+  }
   leaveCountdown(still ? "hit" : "blast");
 }
 
@@ -66,12 +74,16 @@ function leaveCountdown(state) {
   const hadFocus = document.activeElement === stopButton;
   setState(state);
   startButton.textContent = startButton.dataset.again;
-  if (hadFocus) startButton.focus({ preventScroll: true });
+  if (hadFocus) {
+    startButton.focus({ preventScroll: true });
+  }
 }
 
 video.addEventListener("playing", () => video.classList.add("is-playing"));
 video.addEventListener("timeupdate", () => {
-  if (left > 0 && video.currentTime >= HOLD) video.pause();
+  if (left > 0 && video.currentTime >= HOLD) {
+    video.pause();
+  }
 });
 video.addEventListener("ended", () => setState("hit"));
 
@@ -81,12 +93,16 @@ function dropClip() {
   section.classList.add("is-still");
   video.pause();
   video.classList.remove("is-playing");
-  if (section.dataset.state === "blast") setState("hit");
+  if (section.dataset.state === "blast") {
+    setState("hit");
+  }
 }
 
 video.addEventListener("error", dropClip);
 document.addEventListener("hp:motion", () => {
-  if (isStill() && video.src) dropClip();
+  if (isStill() && video.src) {
+    dropClip();
+  }
 });
 
 startButton.addEventListener("click", start);

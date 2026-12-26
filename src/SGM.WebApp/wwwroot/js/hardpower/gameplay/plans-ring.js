@@ -8,61 +8,62 @@ const DEAD_ZONE = 26;
 
 /** @typedef {import("../shared/math.js").Point} Point */
 /** @typedef {import("./plans.js").MarkType} MarkType */
-/**
- * @typedef {object} Ring
- * @property {(point: Point) => void} open
- * @property {() => void} close
- * @property {(point: Point) => MarkType | null} pick
- * @property {(type: MarkType | null) => void} highlight
- * @property {() => number} getScale
- */
 
-/** @param {SVGSVGElement} svg @param {MarkType[]} types Clockwise from the top @returns {Ring} */
-export function createRing(svg, types) {
-  const ring = svg.querySelector("[data-ring]");
-  const name = ring.querySelector("[data-name]");
+export class Ring {
+  #svg;
+  #types;
+  #ring;
+  #name;
   /** The middle of the ring, which keeps off the edges of the map. */
-  let center = { x: 0, y: 0 };
+  #center = { x: 0, y: 0 };
 
-  return { open, close, pick, highlight, getScale };
+  /** @param {SVGSVGElement} svg @param {MarkType[]} types Clockwise from the top */
+  constructor(svg, types) {
+    this.#svg = svg;
+    this.#types = types;
+    this.#ring = svg.querySelector("[data-ring]");
+    this.#name = this.#ring.querySelector("[data-name]");
+  }
 
   /** Units of the map per pixel. The ring and the marks keep their size on the screen. @returns {number} */
-  function getScale() {
-    return Math.max(1 / svg.getScreenCTM().a, 1);
+  get scale() {
+    return Math.max(1 / this.#svg.getScreenCTM().a, 1);
   }
 
   /** @param {Point} point @returns {void} */
-  function open(point) {
-    const scale = getScale();
-    const box = svg.getBoundingClientRect();
-    const first = placeIn(svg, { clientX: box.left, clientY: box.top });
-    const last = placeIn(svg, { clientX: box.right, clientY: box.bottom });
+  open(point) {
+    const scale = this.scale;
+    const box = this.#svg.getBoundingClientRect();
+    const first = placeIn(this.#svg, { clientX: box.left, clientY: box.top });
+    const last = placeIn(this.#svg, { clientX: box.right, clientY: box.bottom });
     const margin = RING_EDGE * scale;
-    center = {
+    this.#center = {
       x: clamp(point.x, first.x + margin, last.x - margin),
       y: clamp(point.y, first.y + margin, last.y - margin),
     };
-    ring.setAttribute("transform", `translate(${center.x} ${center.y}) scale(${scale})`);
-    ring.classList.add("is-open");
+    this.#ring.setAttribute("transform", `translate(${this.#center.x} ${this.#center.y}) scale(${scale})`);
+    this.#ring.classList.add("is-open");
   }
 
-  function close() {
-    ring.classList.remove("is-open");
+  close() {
+    this.#ring.classList.remove("is-open");
   }
 
   /** The mark that lies in the direction of the pointer. @param {Point} point @returns {MarkType | null} */
-  function pick(point) {
-    const x = point.x - center.x;
-    const y = point.y - center.y;
-    if (Math.hypot(x, y) < DEAD_ZONE * getScale()) return null;
+  pick(point) {
+    const x = point.x - this.#center.x;
+    const y = point.y - this.#center.y;
+    if (Math.hypot(x, y) < DEAD_ZONE * this.scale) {
+      return null;
+    }
     const turn = Math.atan2(x, -y) / (Math.PI / 3);
-    return types[(Math.round(turn) + 6) % 6];
+    return this.#types[(Math.round(turn) + 6) % 6];
   }
 
   /** @param {MarkType | null} type @returns {void} */
-  function highlight(type) {
-    types.forEach((other) => other.entry.classList.toggle("is-pointed", other === type));
-    name.textContent = type?.name ?? "";
-    ring.classList.toggle("is-named", type !== null);
+  highlight(type) {
+    this.#types.forEach((other) => other.entry.classList.toggle("is-pointed", other === type));
+    this.#name.textContent = type?.name ?? "";
+    this.#ring.classList.toggle("is-named", type !== null);
   }
 }

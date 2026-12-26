@@ -18,7 +18,9 @@ function addMoney(amount) {
     const t = Math.min(1, (now - start) / 1200);
     shownMoney = from + (to - from) * (1 - Math.pow(1 - t, 3));
     moneyText.textContent = `$${String(Math.round(shownMoney)).padStart(8, "0")}`;
-    if (t < 1) moneyFrame = requestAnimationFrame(step);
+    if (t < 1) {
+      moneyFrame = requestAnimationFrame(step);
+    }
   };
   moneyFrame = requestAnimationFrame(step);
 }
@@ -27,7 +29,9 @@ function addMoney(amount) {
 function passMission(mission) {
   mission.classList.add("passed");
   const reward = Number(mission.dataset.reward);
-  if (reward > 0) addMoney(reward);
+  if (reward > 0) {
+    addMoney(reward);
+  }
 }
 
 /** Lights the five stars of the HUD and those of the hire banner one by one. @returns {void} */
@@ -40,11 +44,17 @@ function raiseWantedLevel() {
 const observer = new IntersectionObserver(
   (entries) => {
     for (const { isIntersecting, target } of entries) {
-      if (!isIntersecting) continue;
+      if (!isIntersecting) {
+        continue;
+      }
       observer.unobserve(target);
       target.classList.add("is-revealed");
-      if (target.matches(".mission")) setTimeout(() => passMission(target), 450);
-      if (target.matches(".wanted-banner")) setTimeout(raiseWantedLevel, 300);
+      if (target.matches(".mission")) {
+        setTimeout(() => passMission(target), 450);
+      }
+      if (target.matches(".wanted-banner")) {
+        setTimeout(raiseWantedLevel, 300);
+      }
     }
   },
   { threshold: 0.15, rootMargin: "0px 0px -8% 0px" },

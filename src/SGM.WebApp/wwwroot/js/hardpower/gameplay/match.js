@@ -31,19 +31,26 @@ function show(at) {
 buttons.forEach((button, i) =>
   button.addEventListener("click", () => {
     const at = i * perStage + perStage / 2;
-    if (narrow.matches) timeline.scrollTo({ left: ((at + 0.5) / quarters) * strip.offsetWidth, behavior: "smooth" });
-    else show(at);
+    if (narrow.matches) {
+      timeline.scrollTo({ left: ((at + 0.5) / quarters) * strip.offsetWidth, behavior: "smooth" });
+    } else {
+      show(at);
+    }
   }),
 );
 
 slider.addEventListener("input", () => show(Number(slider.value)));
 timeline.addEventListener("scroll", () => {
-  if (narrow.matches) show(clamp(Math.floor((timeline.scrollLeft / strip.offsetWidth) * quarters), 0, quarters - 1));
+  if (narrow.matches) {
+    show(clamp(Math.floor((timeline.scrollLeft / strip.offsetWidth) * quarters), 0, quarters - 1));
+  }
 });
 
 // A turned tablet brings in the strip that scrolls, which starts at the moment on the desk.
 narrow.addEventListener("change", () => {
-  if (narrow.matches) timeline.scrollLeft = ((Number(slider.value) + 0.5) / quarters) * strip.offsetWidth;
+  if (narrow.matches) {
+    timeline.scrollLeft = ((Number(slider.value) + 0.5) / quarters) * strip.offsetWidth;
+  }
 });
 
 section.toggleAttribute("data-live", true);

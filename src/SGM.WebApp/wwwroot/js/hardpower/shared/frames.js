@@ -12,7 +12,9 @@ export function everyFrame(step) {
   let frame = requestAnimationFrame(function next(now) {
     const seconds = clamp((now - last) / 1000, 0, 0.05);
     last = now;
-    if (step(seconds, (now - start) / 1000) !== false) frame = requestAnimationFrame(next);
+    if (step(seconds, (now - start) / 1000) !== false) {
+      frame = requestAnimationFrame(next);
+    }
   });
   return () => cancelAnimationFrame(frame);
 }

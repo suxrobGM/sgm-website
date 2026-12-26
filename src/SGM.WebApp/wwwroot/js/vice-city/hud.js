@@ -46,11 +46,16 @@ function update() {
   const fraction = Math.min(1, Math.max(0, (middle - tops[index]) / Math.max(1, end - tops[index])));
   map.style.setProperty("--place", index + fraction);
 
-  if (index === current) return;
+  if (index === current) {
+    return;
+  }
   current = index;
   // The hero has its loading tip in the place of the banner.
-  if (index > 0) showBanner(sections[index]);
-  else banner.classList.remove("show");
+  if (index > 0) {
+    showBanner(sections[index]);
+  } else {
+    banner.classList.remove("show");
+  }
   menuLinks.forEach((link, i) => link.classList.toggle("current", i === index));
 }
 

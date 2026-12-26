@@ -17,8 +17,12 @@ const join = (points) => `M${points.map(({ x, y }) => `${x.toFixed(1)} ${y.toFix
 /** @param {"arrow" | "line" | "circle"} shape @param {Point} from @param {Point} to @returns {string} */
 export function drawShape(shape, from, to) {
   const { length, at } = axis(from, to);
-  if (shape === "arrow") return drawArrow(length, at);
-  if (shape === "line") return drawLine(length, at);
+  if (shape === "arrow") {
+    return drawArrow(length, at);
+  }
+  if (shape === "line") {
+    return drawLine(length, at);
+  }
   const circle = (name) => `<circle class="${name}" cx="${from.x}" cy="${from.y}" r="${length}"/>`;
   return circle("gp-shape-fill") + circle("gp-shape-line");
 }

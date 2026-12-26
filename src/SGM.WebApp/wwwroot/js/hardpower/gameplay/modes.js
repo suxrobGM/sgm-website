@@ -20,7 +20,9 @@ const stop = runInView(
     let timer = setInterval(async () => {
       const input = inputs[(inputs.findIndex(({ checked }) => checked) + 1) % inputs.length];
       await load(input);
-      if (timer) input.checked = true;
+      if (timer) {
+        input.checked = true;
+      }
     }, 3000);
     return () => {
       clearInterval(timer);

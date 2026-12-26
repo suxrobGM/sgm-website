@@ -24,7 +24,9 @@ function showSquad() {
   });
   levels.forEach((level, i) => level.toggleAttribute("data-reached", suppression > i / 3));
   const reached = levels.findLast((_, i) => suppression > i / 3)?.querySelector("h4").textContent ?? "";
-  if (status.textContent !== reached) status.textContent = reached;
+  if (status.textContent !== reached) {
+    status.textContent = reached;
+  }
   fire.style.setProperty("--level", suppression.toFixed(3));
 }
 
@@ -45,7 +47,9 @@ function step(seconds) {
 function setFire(on) {
   fire.toggleAttribute("data-firing", on);
   trigger.textContent = on ? trigger.dataset.stop : openLabel;
-  if (!isRunning) everyFrame(step);
+  if (!isRunning) {
+    everyFrame(step);
+  }
   isRunning = true;
 }
 

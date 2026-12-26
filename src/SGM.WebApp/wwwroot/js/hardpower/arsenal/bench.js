@@ -38,7 +38,9 @@ function lay(item) {
 }
 
 function updatePlace() {
-  if (!current) return;
+  if (!current) {
+    return;
+  }
   const list = shown();
   const index = list.indexOf(current);
   const name = getLink(current).querySelector("strong").textContent;
@@ -52,64 +54,97 @@ function pick(item) {
   place.parentElement.ariaLive = "polite";
   lay(item);
   history.replaceState(null, "", `${location.pathname}${location.search}#${item.id}`);
-  if (phone.matches && !dialog.open) dialog.showModal();
+  if (phone.matches && !dialog.open) {
+    dialog.showModal();
+  }
 }
 
 /** @param {number} step @returns {void} */
 function turn(step) {
   const list = shown();
-  if (list.length === 0) return;
+  if (list.length === 0) {
+    return;
+  }
   const index = list.indexOf(current);
   const next = index < 0 ? list[0] : list[(index + step + list.length) % list.length];
   const hadFocus = armory.querySelector(".ar-racks").contains(document.activeElement);
   pick(next);
-  if (!opener) next.scrollIntoView({ block: "nearest" });
-  if (hadFocus) getLink(next).focus({ preventScroll: true });
+  if (!opener) {
+    next.scrollIntoView({ block: "nearest" });
+  }
+  if (hadFocus) {
+    getLink(next).focus({ preventScroll: true });
+  }
 }
 
 function moveBench() {
-  if (dialog.open) dialog.close();
+  if (dialog.open) {
+    dialog.close();
+  }
   (phone.matches ? dialog : bench).append(inner);
-  if (!current && !phone.matches) lay(shown()[0] ?? items[0]);
+  if (!current && !phone.matches) {
+    lay(shown()[0] ?? items[0]);
+  }
 }
 
 // Links to an entry open it in place, wherever they stand on the page.
 document.addEventListener("click", (event) => {
   const link = event.target.closest("a[href*='#']");
-  if (!link || isForNewTab(event) || link.pathname !== location.pathname) return;
+  if (!link || isForNewTab(event) || link.pathname !== location.pathname) {
+    return;
+  }
   const item = findItem(link.hash);
-  if (!item) return;
+  if (!item) {
+    return;
+  }
   event.preventDefault();
   // The next sheet takes the place of this one, together with the link.
   const wasOnBench = inner.contains(link);
   pick(item);
   if (phone.matches) {
-    if (wasOnBench) surface.focus({ preventScroll: true });
-    else opener = armory.contains(link) ? null : link;
+    if (wasOnBench) {
+      surface.focus({ preventScroll: true });
+    } else {
+      opener = armory.contains(link) ? null : link;
+    }
     return;
   }
-  if (!armory.contains(link)) armory.scrollIntoView();
-  if (!item.contains(link)) item.scrollIntoView({ block: "nearest" });
+  if (!armory.contains(link)) {
+    armory.scrollIntoView();
+  }
+  if (!item.contains(link)) {
+    item.scrollIntoView({ block: "nearest" });
+  }
   (wasOnBench ? surface : getLink(item)).focus({ preventScroll: true });
 });
 
 // The Back button, or another #entry typed into the address.
 addEventListener("hashchange", () => {
   const item = findItem(location.hash);
-  if (item && item !== current) lay(item);
+  if (item && item !== current) {
+    lay(item);
+  }
 });
 
 inner.addEventListener("click", (event) => {
   const button = event.target.closest("button");
-  if (button?.dataset.turn) turn(Number(button.dataset.turn));
-  if (button?.hasAttribute("data-close")) dialog.close();
+  if (button?.dataset.turn) {
+    turn(Number(button.dataset.turn));
+  }
+  if (button?.hasAttribute("data-close")) {
+    dialog.close();
+  }
 });
 
 document.addEventListener("keydown", (event) => {
   const [step] = getArrowStep(event);
-  if (!step || event.target.closest("input, dialog:not([data-bench-dialog])")) return;
+  if (!step || event.target.closest("input, dialog:not([data-bench-dialog])")) {
+    return;
+  }
   const { top, bottom } = armory.getBoundingClientRect();
-  if (top > innerHeight / 2 || bottom < innerHeight / 2) return;
+  if (top > innerHeight / 2 || bottom < innerHeight / 2) {
+    return;
+  }
   event.preventDefault();
   turn(step);
 });
@@ -119,7 +154,9 @@ armory.addEventListener("hp:filter", () => {
   // The filter says by itself how much is left.
   place.parentElement.ariaLive = "off";
   const list = shown();
-  if (list.length === 0 || list.includes(current) || phone.matches) return updatePlace();
+  if (list.length === 0 || list.includes(current) || phone.matches) {
+    return updatePlace();
+  }
   lay(list[0]);
   history.replaceState(null, "", `${location.pathname}${location.search}`);
 });
@@ -131,6 +168,10 @@ dialog.addEventListener("close", () => {
 phone.addEventListener("change", moveBench);
 
 const linked = findItem(location.hash);
-if (linked) lay(linked);
+if (linked) {
+  lay(linked);
+}
 moveBench();
-if (linked && phone.matches) dialog.showModal();
+if (linked && phone.matches) {
+  dialog.showModal();
+}

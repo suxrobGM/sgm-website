@@ -16,14 +16,20 @@ let isTouched = false;
 function showHouse() {
   const frame = Number(slider.value);
   house.dataset.state = frame < HALF / 2 ? 0 : frame < 38 ? 1 : 2;
-  if (video.readyState > 0) video.currentTime = (frame + 0.5) / RATE;
+  if (video.readyState > 0) {
+    video.currentTime = (frame + 0.5) / RATE;
+  }
 }
 
 /** Knocks out the first side once, to show what the slider does. @returns {void} */
 function playOnce() {
-  if (isStill()) return;
+  if (isStill()) {
+    return;
+  }
   everyFrame((_, time) => {
-    if (isTouched) return false;
+    if (isTouched) {
+      return false;
+    }
     slider.value = Math.min(time * RATE * 0.6, HALF);
     showHouse();
     return Number(slider.value) < HALF;

@@ -36,5 +36,7 @@ function readMotion() {
 readMotion();
 // The Back button can bring a page back as it was left, without running its scripts again.
 addEventListener("pageshow", (event) => {
-  if (event.persisted) readMotion();
+  if (event.persisted) {
+    readMotion();
+  }
 });

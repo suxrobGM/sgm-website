@@ -10,7 +10,9 @@ let current = -1;
 function update() {
   const { top, height } = track.getBoundingClientRect();
   const next = clamp(Math.floor((-top / (height - innerHeight)) * scenes.length), 0, scenes.length - 1);
-  if (next === current) return;
+  if (next === current) {
+    return;
+  }
   current = next;
   scenes.forEach((scene, i) => scene.classList.toggle("is-current", i === current));
   buttons.forEach((button, i) => (button.ariaCurrent = i === current ? "true" : null));

@@ -14,7 +14,9 @@ const isInUse = () => nav.querySelector(":focus-visible") !== null || (canHover 
 addEventListener(
   "scroll",
   () => {
-    if (Math.abs(scrollY - last) < 8) return;
+    if (Math.abs(scrollY - last) < 8) {
+      return;
+    }
     nav.toggleAttribute("data-away", (isJumping || scrollY > last) && scrollY > innerHeight / 3 && !isInUse());
     last = scrollY;
   },
@@ -24,7 +26,9 @@ nav.addEventListener("focusin", () => nav.removeAttribute("data-away"));
 
 addEventListener("click", (event) => {
   const link = event.target.closest("a[href*='#']");
-  if (link?.pathname === location.pathname && !isForNewTab(event)) isJumping = true;
+  if (link?.pathname === location.pathname && !isForNewTab(event)) {
+    isJumping = true;
+  }
 });
 for (const end of ["scrollend", "wheel", "touchstart"]) {
   addEventListener(end, () => (isJumping = false), { passive: true });
@@ -33,9 +37,13 @@ for (const end of ["scrollend", "wheel", "touchstart"]) {
 // The menu and the list of chapters close after a link to the same page, and when the Tab key leaves them.
 for (const menu of document.querySelectorAll("#hp-menu, #hp-chapters")) {
   menu.addEventListener("click", (event) => {
-    if (event.target.closest("a")) menu.hidePopover();
+    if (event.target.closest("a")) {
+      menu.hidePopover();
+    }
   });
   menu.addEventListener("focusout", ({ relatedTarget }) => {
-    if (relatedTarget && !menu.contains(relatedTarget)) menu.hidePopover();
+    if (relatedTarget && !menu.contains(relatedTarget)) {
+      menu.hidePopover();
+    }
   });
 }

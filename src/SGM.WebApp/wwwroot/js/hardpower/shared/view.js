@@ -24,7 +24,9 @@ export function onceInView(element, run, options) {
   const stop = watchView(
     element,
     (isInView) => {
-      if (!isInView) return;
+      if (!isInView) {
+        return;
+      }
       stop();
       run();
     },

@@ -1,7 +1,7 @@
 // The front line map. Infantry and captured points take the ground around them, a tank only keeps the enemy from taking the
 // ground it stands on, and a truck does nothing. See FrontMap.razor.
 import { everyFrame } from "../shared/frames.js";
-import { createGround } from "./front-ground.js";
+import { Ground } from "./front-ground.js";
 import { getArrowStep, placeOn } from "../shared/input.js";
 import { axis, clamp, distance } from "../shared/math.js";
 import { isStill } from "../shared/still.js";
@@ -19,7 +19,7 @@ const TOUR = [{ x: 30.5, y: 47 }, { x: 25.5, y: 39.5 }];
 const map = document.querySelector("[data-front]");
 const sheet = map.querySelector(".gp-front-sheet");
 const share = map.querySelector("[data-share]");
-const ground = createGround(sheet.querySelector("canvas"));
+const ground = new Ground(sheet.querySelector("canvas"));
 
 const units = [...sheet.querySelectorAll("[data-unit]")].map((element) => {
   const place = getPlace(element);
@@ -61,7 +61,9 @@ function getHolders() {
 
 /** @param {number} seconds @returns {void} */
 function tick(seconds) {
-  if (tour.length > 0 && walk(infantry[0], tour[0], 6 * seconds)) tour.shift();
+  if (tour.length > 0 && walk(infantry[0], tour[0], 6 * seconds)) {
+    tour.shift();
+  }
   enemies.forEach((unit) => answer(unit, seconds));
   points.forEach((point) => capture(point, seconds));
   ground.advance(getHolders(), seconds);
@@ -97,7 +99,9 @@ function capture(point, seconds) {
   const side = near[0]?.blue ? "usa" : "russia";
   const isTaken = near.length > 0 && point.side !== side && near.every((unit) => unit.blue === near[0].blue);
   point.progress = isTaken ? point.progress + seconds / CAPTURE_SECONDS : 0;
-  if (point.progress >= 1) setSide(point, side);
+  if (point.progress >= 1) {
+    setSide(point, side);
+  }
   point.element.classList.toggle("is-taken", isTaken && point.progress < 1);
 }
 
@@ -112,7 +116,9 @@ function setSide(point, side) {
 /** @param {Unit} unit @param {Point} goal @param {number} way @returns {boolean} True when the unit has arrived. */
 function walk(unit, goal, way) {
   const { length, at } = axis(unit, goal);
-  if (length < 0.4) return true;
+  if (length < 0.4) {
+    return true;
+  }
   place(unit, at(Math.min(length, way)));
   return false;
 }
@@ -134,7 +140,9 @@ function place(unit, { x, y }) {
 function move(unit, goal) {
   tour = [];
   place(unit, goal);
-  if (!isStill()) return;
+  if (!isStill()) {
+    return;
+  }
   points.forEach((point) => capture(point, CAPTURE_SECONDS));
   ground.settle(getHolders());
   show();
@@ -148,14 +156,18 @@ function makeMovable(unit) {
     element.classList.add("is-held");
   });
   element.addEventListener("pointermove", (event) => {
-    if (!element.hasPointerCapture(event.pointerId)) return;
+    if (!element.hasPointerCapture(event.pointerId)) {
+      return;
+    }
     const { x, y } = placeOn(sheet, event);
     move(unit, { x: x * 100, y: y * HEIGHT });
   });
   element.addEventListener("lostpointercapture", () => element.classList.remove("is-held"));
   element.addEventListener("keydown", (event) => {
     const [right, down] = getArrowStep(event);
-    if (!right && !down) return;
+    if (!right && !down) {
+      return;
+    }
     event.preventDefault();
     move(unit, { x: unit.x + right * KEY_STEP, y: unit.y + down * KEY_STEP });
     // Who moves a unit with the keys may not see the map.

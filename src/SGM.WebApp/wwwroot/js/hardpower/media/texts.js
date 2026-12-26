@@ -5,10 +5,14 @@ const status = document.querySelector("#texts [data-status]");
 /** @param {HTMLElement} text @returns {string} */
 function plain(text) {
   const blocks = [...text.querySelectorAll("h4, p, li")];
-  if (blocks.length === 0) return text.textContent.trim();
+  if (blocks.length === 0) {
+    return text.textContent.trim();
+  }
   return blocks
     .map((block) => {
-      if (block.matches("li")) return `- ${block.textContent}\n`;
+      if (block.matches("li")) {
+        return `- ${block.textContent}\n`;
+      }
       return block.matches("h4") ? `\n${block.textContent}\n` : `${block.textContent}\n`;
     })
     .join("")

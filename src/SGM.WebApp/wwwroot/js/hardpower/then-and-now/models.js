@@ -7,7 +7,9 @@ const all = document.querySelector(".hp-models-all");
 /** @param {PointerEvent} event @returns {void} */
 function follow(event) {
   const model = event.target.closest(".hp-model");
-  if (!model) return;
+  if (!model) {
+    return;
+  }
   slider.value = placeOn(model, event).x * 100;
   slider.dispatchEvent(new Event("input"));
 }
