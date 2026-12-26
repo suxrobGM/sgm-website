@@ -283,6 +283,21 @@
   .station-banner {
     display: none;
   }
+
+  .radar {
+    --size: 92px;
+    --map-scale: 0.46;
+    left: 12px;
+    bottom: 12px;
+    border-width: 3px;
+  }
+
+  .radar-blip {
+    width: 16px;
+    height: 16px;
+    margin: -8px 0 0 -8px;
+    font-size: 8px;
+  }
 }
 
 @media (max-width: 680px) {
@@ -331,20 +346,5 @@
 
   .hud-stars {
     font-size: 0.75rem;
-  }
-
-  .radar {
-    --size: 92px;
-    --map-scale: 0.46;
-    left: 12px;
-    bottom: 12px;
-    border-width: 3px;
-  }
-
-  .radar-blip {
-    width: 16px;
-    height: 16px;
-    margin: -8px 0 0 -8px;
-    font-size: 8px;
   }
 }

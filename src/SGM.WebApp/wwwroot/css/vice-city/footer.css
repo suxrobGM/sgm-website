@@ -163,7 +163,7 @@ nav.footer-col ul {
 /* Below this width the content column reaches the fixed radar and cassette, so clear them. */
 @media (max-width: 1460px) {
   .footer-credits {
-    padding-bottom: 120px;
+    padding-bottom: 160px;
   }
 }
 

@@ -124,3 +124,9 @@
     justify-content: center;
   }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .xp-status-dot {
+    animation: none;
+  }
+}

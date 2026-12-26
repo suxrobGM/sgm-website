@@ -140,7 +140,6 @@
 .title-menu-item:focus-visible,
 .title-menu-item.selected {
   color: var(--pink-soft);
-  outline: none;
 }
 
 .title-menu-item:hover::before,

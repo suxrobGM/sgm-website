@@ -8,6 +8,8 @@
 
 html {
   scroll-behavior: smooth;
+  /* Keeps a focused link above the taskbar and the theme switcher. */
+  scroll-padding-bottom: 72px;
   font-size: 14px;
 }
 
@@ -67,6 +69,12 @@ img {
 @media (max-width: 768px) {
   html {
     font-size: 13px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 }
 

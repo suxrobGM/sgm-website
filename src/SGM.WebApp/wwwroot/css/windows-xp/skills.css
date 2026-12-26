@@ -145,3 +145,9 @@
     width: 60px;
   }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .xp-progress-fill::after {
+    animation: none;
+  }
+}

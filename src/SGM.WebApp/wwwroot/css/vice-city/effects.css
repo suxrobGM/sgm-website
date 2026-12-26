@@ -21,3 +21,15 @@
   opacity: 1;
   transform: none;
 }
+
+@media print {
+  .vc-js .reveal {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* The fixed parts would be on every sheet of paper. */
+  .vc :is(.vc-grain, .vc-topbar, .hud, .radar, .station-banner, .cassette-player) {
+    display: none;
+  }
+}

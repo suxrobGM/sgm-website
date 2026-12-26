@@ -158,7 +158,6 @@
   text-decoration: none;
   max-width: 160px;
   overflow: hidden;
-  flex-shrink: 0;
 }
 
 .xp-task-btn:hover {

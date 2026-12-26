@@ -48,7 +48,9 @@ function update() {
 
   if (index === current) return;
   current = index;
-  showBanner(sections[index]);
+  // The hero has its loading tip in the place of the banner.
+  if (index > 0) showBanner(sections[index]);
+  else banner.classList.remove("show");
   menuLinks.forEach((link, i) => link.classList.toggle("current", i === index));
 }
 
@@ -59,4 +61,6 @@ function schedule() {
 startClock();
 addEventListener("scroll", schedule, { passive: true });
 new ResizeObserver(schedule).observe(document.body);
+// The browser scrolls the round map to a focused link and leaves it there.
+map.parentElement.addEventListener("focusout", () => (map.parentElement.scrollTop = 0));
 update();
