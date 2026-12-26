@@ -10,15 +10,15 @@
   <nav class="fc-strips" aria-label="Nations">
     @foreach (var (faction, shot) in Playable)
     {
-      <a class="fc-strip is-@faction.Slug" href="@faction.Link">
-        <HpShot Name="@shot" Eager="true" Alt="" Sizes="(max-width: 900px) 70vw, 40vw" />
+      <a class="fc-strip hp-shade is-@faction.Slug" href="@faction.Link">
+        <HpShot Name="@shot" Class="hp-fill" Eager="true" Alt="" Sizes="(max-width: 900px) 70vw, 40vw" />
         <strong>@faction.Name</strong>
       </a>
     }
     @foreach (var faction in GameFactions.Planned)
     {
       <a class="fc-strip is-planned" href="@faction.Link">
-        <img src="@faction.Flag" alt="" width="240" height="160" />
+        <HpFlag Faction="faction" Eager />
         <strong>@faction.Name</strong>
         <span>Planned</span>
       </a>

@@ -1,0 +1,66 @@
+.gp-plans {
+  padding-top: var(--start);
+}
+
+/* The two words stand over the whole width on the edge of the picture. */
+.gp-plans > .hp-heading {
+  padding-inline: calc(var(--edge) - 0.4vw) 0;
+}
+
+.gp-plans > .hp-heading h2 {
+  font-size: 17.45vw;
+  line-height: 0.78;
+  white-space: nowrap;
+}
+
+.gp-plans > img {
+  width: 100%;
+}
+
+.gp-plans > .gp-lead {
+  max-width: calc(44rem + var(--edge) * 2);
+  padding: 32px var(--edge) 0;
+}
+
+.gp-plans-facts {
+  display: grid;
+  grid-template-columns: min(50vw, 100svh - 120px) 1fr;
+  align-items: end;
+  gap: clamp(32px, 5vw, 96px);
+  padding: var(--gap) var(--edge) var(--gap) 0;
+}
+
+.gp-plans-facts img {
+  width: 100%;
+}
+
+.gp-plans-facts dl > div {
+  display: grid;
+  grid-template-columns: 6rem 1fr;
+  gap: 16px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+  line-height: 1.5;
+}
+
+.gp-plans-facts dt {
+  color: var(--bright);
+}
+
+@media (max-width: 1100px) {
+  .gp-plans-facts {
+    grid-template-columns: 1fr;
+    padding-right: 0;
+  }
+
+  .gp-plans-facts dl {
+    padding-inline: var(--edge);
+  }
+}
+
+@media (max-width: 700px) {
+  .gp-plans > img {
+    aspect-ratio: 1;
+    object-position: 58% 50%;
+  }
+}

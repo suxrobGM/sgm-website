@@ -1,15 +1,12 @@
-using Microsoft.AspNetCore.Diagnostics;
+using SGM.WebApp.Data.HardPower.Arsenal;
+using SGM.WebApp.Data.HardPower.Combat;
+using SGM.WebApp.Data.HardPower.Factions;
+using SGM.WebApp.Data.HardPower.Gameplay;
+using SGM.WebApp.Data.HardPower.Media;
+using SGM.WebApp.Data.HardPower.Status;
+using SGM.WebApp.Data.HardPower.ThenAndNow;
 
 namespace SGM.WebApp.Data.HardPower;
-
-/// <param name="Route">Path without the leading slash.</param>
-/// <param name="Shot">Picture in images/hardpower/shots that leads to the page from the one before it.</param>
-public sealed record GamePage(string Name, string Route, string Shot);
-
-/// <param name="Id">Id of the section on the page.</param>
-public sealed record GameChapter(string Id, string Name);
-
-public sealed record GameFact(string Name, string Text);
 
 /// <summary>Names, pages and links that every Hard Power page shares.</summary>
 public static class GameSite
@@ -17,6 +14,7 @@ public static class GameSite
     public const string Studio = "Volty Games";
     public const string Home = "hardpower";
     public const string Discord = "hardpower/discord";
+    public const string DiscordInvite = "https://discord.gg/BzwDYsNxaM";
     public const string YouTube = "https://www.youtube.com/@VoltyGamesDev";
 
     public const string TrailerId = "Zvgba9ReqRE";
@@ -27,29 +25,16 @@ public static class GameSite
         "Hard Power, Volty Games, RTS, real-time strategy, base building, modern warfare, military, tanks, artillery, " +
         "drones, multiplayer, PC game";
 
+    /// <summary>The navigation. The start page is not in it, since the logo leads there.</summary>
     public static readonly GamePage[] Pages =
     [
-        new("Gameplay", GameplayStart.Path, "base-ready"),
-        new("Combat", CombatStart.Path, "tank-explosion"),
-        new("Arsenal", "hardpower/arsenal", "abrams-factory"),
-        new("Factions", "hardpower/factions", "tank-line"),
-        new("Media", "hardpower/media", "silos-fall"),
-        new("Then and now", "hardpower/then-and-now", "usa-ifv"),
-        new("Status", "hardpower/status", "crater-rim"),
+        GameplayPage.Page, CombatPage.Page, ArsenalPage.Page, FactionsPage.Page, MediaPage.Page, ThenAndNowPage.Page, StatusPage.Page,
     ];
 
     /// <summary>The page after this one in the navigation; null after the last one and for the start page.</summary>
-    public static GamePage? FindNext(string route)
+    public static GamePage? FindNext(GamePage page)
     {
-        var index = Array.FindIndex(Pages, page => page.Route == route);
+        var index = Array.IndexOf(Pages, page);
         return index >= 0 && index + 1 < Pages.Length ? Pages[index + 1] : null;
-    }
-
-    /// <summary>Whether the visitor asked for a page of the game, also for one that doesn't exist.</summary>
-    public static bool Holds(HttpContext context)
-    {
-        var missing = context.Features.Get<IStatusCodeReExecuteFeature>()?.OriginalPath;
-        var path = missing is null ? context.Request.Path : new PathString(missing);
-        return path.StartsWithSegments($"/{Home}");
     }
 }

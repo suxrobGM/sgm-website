@@ -1,6 +1,6 @@
-@* A plain link to YouTube. trailer.js turns a click into the player, so nothing loads from YouTube before it. *@
-<div class="hp-trailer @Class" data-trailer="@GameSite.TrailerId">
-  <a href="@($"https://www.youtube.com/watch?v={GameSite.TrailerId}")">
+@* A plain link to YouTube. shared/trailer.js turns a click into the player, so nothing loads from YouTube before it. *@
+<div class="hp-trailer @Class">
+  <a class="hp-picture" href="@($"https://www.youtube.com/watch?v={GameSite.TrailerId}")">
     <HpShot Name="trailer" Alt="Tanks and helicopters attack a village road" Sizes="(max-width: 700px) 70vw, 100vw" Eager="Eager" />
     <span class="hp-trailer-play hp-cut">
       <HpIcon Name="play" />
@@ -8,6 +8,10 @@
       <time datetime="PT1M19S">@GameSite.TrailerLength</time>
     </span>
   </a>
+  <template data-trailer>
+    <iframe src="@($"https://www.youtube-nocookie.com/embed/{GameSite.TrailerId}?autoplay=1&rel=0")" title="Hard Power, announcement trailer"
+            allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>
+  </template>
 </div>
 
 @code {

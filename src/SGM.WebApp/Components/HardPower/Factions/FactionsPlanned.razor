@@ -1,10 +1,10 @@
-<section id="planned" class="fc-planned">
+<section id="planned" class="hp-section fc-planned">
   <HpHeading Title="Planned" Lead="None of these is in the game yet, and the plans can still change." />
   @foreach (var plan in FactionPlans.All)
   {
     <article id="@plan.Faction.Slug" class="fc-plan">
       <header>
-        <img src="@plan.Faction.Flag" alt="" width="240" height="160" loading="lazy" />
+        <HpFlag Faction="plan.Faction" />
         <h3>@plan.Faction.Name</h3>
         <HpLabel Text="Planned" />
       </header>
@@ -32,7 +32,7 @@
   }
 </section>
 
-<section id="naval" class="fc-naval">
+<section id="naval" class="hp-section fc-naval">
   <HpHeading Title="Naval units" Lead="@FactionPlans.Naval" />
   <HpFacts Facts="FactionPlans.Ships" />
   <HpLabel Text="Planned" />

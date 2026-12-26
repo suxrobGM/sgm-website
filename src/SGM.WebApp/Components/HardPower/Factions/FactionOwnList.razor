@@ -5,10 +5,7 @@
     {
       var entry = GameArsenal.Find(own.Entry);
       <li>
-        <a href="@entry.Link">
-          <HpEntryPicture Entry="entry" Alt="@entry.Name" />
-          <strong>@own.Name</strong>
-        </a>
+        <HpEntry Entry="entry" Alt="@entry.Name"><strong>@own.Name</strong></HpEntry>
         <p>@GameText.KeepNames(own.Text)</p>
       </li>
     }

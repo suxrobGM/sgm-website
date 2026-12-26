@@ -1,11 +1,11 @@
-@* Texts: Data/HardPower/GameplayModes.cs. Radio buttons change the weather. gameplay-modes.js goes through it until somebody picks one. *@
+@* Texts: Data/HardPower/Gameplay/GameplayModes.cs. Radio buttons change the weather. gameplay/modes.js goes through it until somebody picks one. *@
 <section id="modes" class="gp-modes">
   <div class="gp-modes-head">
     <HpHeading Title="Match modes" Lead="@GameplayModes.Lead" />
     <HpFacts Facts="GameplayModes.Formats" />
   </div>
 
-  <fieldset class="gp-weather" data-weather>
+  <fieldset class="gp-weather hp-shade" data-weather>
     <legend class="hp-hidden">Weather</legend>
     @foreach (var weather in GameplayModes.Weathers)
     {
@@ -41,9 +41,9 @@
       <p>@GameplayModes.Bots</p>
     </div>
     <ol class="gp-levels">
-      @foreach (var level in GameplayModes.Levels)
+      @foreach (var (step, level) in GameplayModes.Levels.Index())
       {
-        <li>
+        <li style="--step: @step">
           <h4>@level.Name</h4>
           <p>@level.Text</p>
         </li>
@@ -57,7 +57,7 @@
           @foreach (var plan in nation.Plans)
           {
             <li>
-              <HpCard Name="@($"neutral/{plan.Icon}")" />
+              <HpCard Name="@plan.Card" />
               <strong>@plan.Name</strong>
               <span>@plan.Text</span>
             </li>
@@ -67,7 +67,7 @@
     }
   </div>
 
-  <div class="gp-modes-facts">
+  <div class="gp-modes-facts hp-shade">
     <HpShot Name="tank-in-mist" />
     <HpFacts Facts="GameplayModes.Facts" />
   </div>

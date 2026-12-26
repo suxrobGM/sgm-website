@@ -1,5 +1,4 @@
-@* A cross-section of the ground. gameplay-scouting.js moves the scout, lights up what it sees and lets the mortars fire.
-   Without it everything is visible. *@
+@* A cross-section of the ground. gameplay/scouting.js moves the scout. Without it everything is visible. *@
 <div class="gp-ground" data-ground data-profile="@GameplayScouting.Ground">
   <svg viewBox="0 0 @Width 520" role="img" aria-label="A hill, a wood, a house and a second hill from the side, with enemy units between them">
     <defs>
@@ -27,7 +26,7 @@
 
     @foreach (var enemy in GameplayScouting.Enemies)
     {
-      <g class="gp-ground-enemy" data-enemy="@enemy.Found" data-x="@enemy.X" data-y="@enemy.Y" data-top="@enemy.Top" data-reach="@enemy.Reach"
+      <g class="gp-ground-enemy" data-enemy="@enemy.Found" data-kind="@enemy.Shape" data-x="@enemy.X" data-y="@enemy.Y" data-top="@enemy.Top" data-reach="@enemy.Reach"
          transform="translate(@enemy.X @enemy.Y)">
         <g class="gp-ground-shape" transform="scale(-1 1)"><ScoutingShape Name="@enemy.Shape" /></g>
         <g class="gp-ground-sign" transform="translate(0 @(-enemy.Top - 34))">
@@ -48,15 +47,15 @@
     <g data-shells fill="none"></g>
   </svg>
 
-  <div class="gp-ground-controls" data-controls hidden>
-    <input type="range" min="0" max="@Width" value="230" step="5" aria-label="Place of the scout" data-place />
+  <div class="gp-ground-controls hp-scripted">
+    <input class="hp-range" type="range" min="0" max="@Width" value="230" step="5" aria-label="Place of the scout" data-place />
     <div class="gp-ground-choice" role="group" aria-label="Scout">
-      <button type="button" class="hp-button hp-cut" data-choose="car" data-idle="@GameplayScouting.CarIdle" aria-pressed="true">Scout car</button>
-      <button type="button" class="hp-button hp-cut" data-choose="drone" data-idle="@GameplayScouting.DroneIdle"
-              data-jammed="@GameplayScouting.DroneJammed" aria-pressed="false">Recon drone</button>
+      <HpButton data-choose="car" data-idle="@GameplayScouting.CarIdle" aria-pressed="true">Scout car</HpButton>
+      <HpButton data-choose="drone" data-idle="@GameplayScouting.DroneIdle"
+              data-jammed="@GameplayScouting.DroneJammed" aria-pressed="false">Recon drone</HpButton>
     </div>
     <p role="status" data-status data-hit="@GameplayScouting.Hit" data-done="@GameplayScouting.AllFound"></p>
-    <button type="button" class="hp-button hp-cut" data-reset>Start over</button>
+    <HpButton data-reset>Start over</HpButton>
   </div>
 </div>
 

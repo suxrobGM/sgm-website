@@ -1,0 +1,63 @@
+@* Texts: Data/HardPower/Combat/CombatAir.cs. Radio buttons pick what flies in, so it works without a script. *@
+<section id="air" class="gp-air">
+  <div class="gp-air-view hp-shade">
+    <HpShot Name="jets-over-roofs" />
+    <HpHeading Title="Aircraft" Lead="@CombatAir.Lead" Class="is-large" />
+  </div>
+
+  <ol class="gp-sortie">
+    @foreach (var step in CombatAir.Sortie)
+    {
+      <li>
+        <h3>@step.Name</h3>
+        <p>@step.Text</p>
+      </li>
+    }
+    <li class="gp-sortie-jet" aria-hidden="true"><HpCard Name="neutral/class_plane" /></li>
+  </ol>
+
+  <div class="gp-roles hp-shade">
+    <HpShot Name="ka52" />
+    <HpFacts Facts="CombatAir.Roles" />
+  </div>
+
+  <div class="gp-defense">
+    <div class="gp-row">
+      <h3 class="gp-sub">Air defense</h3>
+      <p>@CombatAir.Defense</p>
+    </div>
+    <fieldset class="gp-threats">
+      <legend class="hp-hidden">What flies in</legend>
+      @foreach (var threat in CombatAir.Threats)
+      {
+        <label>
+          <input class="hp-fill" type="radio" name="threat" value="@threat.Kind" checked="@(threat.Kind == AirThreats.Shells)" />
+          <HpCard Name="@threat.Card" class="hp-fill" />
+          <span>@threat.Name</span>
+        </label>
+      }
+    </fieldset>
+    <ul class="gp-launchers">
+      @foreach (var defense in CombatAir.Defenses)
+      {
+        var entry = GameArsenal.Find(defense.Entry);
+        <li data-hits="@defense.Hits.ToString()" class="is-@entry.Side">
+          <HpCard Name="@entry.CardPath" />
+          <h4>@(defense.Name ?? entry.Name)</h4>
+          <p>@defense.Text</p>
+          <p class="hp-hidden">Stops: @string.Join(", ", CombatAir.Threats.Where(t => defense.Hits.HasFlag(t.Kind)).Select(t => t.Name.ToLowerInvariant()))</p>
+        </li>
+      }
+    </ul>
+  </div>
+
+  <div class="gp-drones">
+    <div>
+      <h3 class="gp-sub">Drones</h3>
+      <p>@CombatAir.Drones</p>
+      <h3 class="gp-sub">Jamming</h3>
+      <p>@CombatAir.Jamming</p>
+    </div>
+    <HpShot Name="drone-dive" Sizes="(max-width: 900px) 100vw, 62vw" />
+  </div>
+</section>

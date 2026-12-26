@@ -1,0 +1,40 @@
+/* The trailer is cut to the shape of a cinema screen, with the title and the links of the page below it. */
+.hp-media-top {
+  padding-top: var(--nav);
+}
+
+.hp-media-top .hp-trailer {
+  height: calc(var(--view) - var(--nav) - clamp(150px, 20vh, 220px));
+  min-height: 300px;
+  max-height: 56.25vw;
+}
+
+/* It grows to the whole screen when it plays. */
+.hp-media-top .hp-trailer:has(iframe) {
+  height: calc(100svh - var(--nav) - var(--bar));
+}
+
+.hp-media-head {
+  align-items: center;
+  min-height: clamp(150px, 20vh, 220px);
+  padding: 20px var(--edge);
+  column-gap: 48px;
+}
+
+@media (max-width: 900px) {
+  .hp-media-top .hp-trailer,
+  .hp-media-top .hp-trailer:has(iframe) {
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 16 / 9;
+  }
+
+  .hp-media-head {
+    display: block;
+    padding-block: 28px 0;
+  }
+
+  .hp-media-head ul {
+    margin-top: 12px;
+  }
+}

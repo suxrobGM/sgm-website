@@ -1,0 +1,29 @@
+@* A link into the arsenal: the studio picture of an entry, and its name below unless there is ChildContent. *@
+<a class="hp-entry" href="@Entry.Link">
+  <HpEntryPicture Entry="Entry" Sizes="@Sizes" Alt="@Alt" />
+  @if (ChildContent is null)
+  {
+    <strong>@Entry.Name</strong>
+  }
+  else
+  {
+    @ChildContent
+  }
+</a>
+
+@code {
+
+  [Parameter, EditorRequired]
+  public required ArsenalEntry Entry { get; set; }
+
+  /// <summary>How wide the picture stands, for a place where the small file is enough.</summary>
+  [Parameter]
+  public string? Sizes { get; set; }
+
+  [Parameter]
+  public string Alt { get; set; } = "";
+
+  [Parameter]
+  public RenderFragment? ChildContent { get; set; }
+
+}

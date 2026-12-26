@@ -1,16 +1,16 @@
-@* media-copy.js puts the text next to a button into the clipboard. *@
-<section id="texts" class="hp-texts">
+@* media/texts.js puts the text next to a button into the clipboard. *@
+<section id="texts" class="hp-section hp-texts">
   <HpHeading Title="Texts and facts" />
   <div class="hp-texts-short">
     <div class="hp-texts-head">
       <h3>Short description</h3>
-      <button type="button" class="hp-button hp-cut" data-copy="short-text">Copy</button>
+      <HpButton Class="hp-scripted" data-copy="short-text" data-copied="Copied">Copy</HpButton>
     </div>
-    <p id="short-text">@GameMedia.ShortText</p>
+    <p id="short-text">@MediaPage.ShortText</p>
     <table>
       <caption>Facts</caption>
       <tbody>
-        @foreach (var fact in GameMedia.Facts)
+        @foreach (var fact in MediaPage.Facts)
         {
           <tr>
             <th scope="row">@fact.Name</th>
@@ -23,10 +23,10 @@
   <div class="hp-texts-long">
     <div class="hp-texts-head">
       <h3>Long description</h3>
-      <button type="button" class="hp-button hp-cut" data-copy="long-text">Copy</button>
+      <HpButton Class="hp-scripted" data-copy="long-text" data-copied="Copied">Copy</HpButton>
     </div>
     <div id="long-text">
-      @foreach (var part in GameMedia.LongText)
+      @foreach (var part in MediaPage.LongText)
       {
         @if (part.Title is not null)
         {
@@ -48,5 +48,5 @@
       }
     </div>
   </div>
-  <p class="hp-hidden" role="status" data-copied></p>
+  <p class="hp-hidden" role="status" data-status="The text is in the clipboard."></p>
 </section>

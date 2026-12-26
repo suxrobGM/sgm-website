@@ -1,59 +1,43 @@
-@* The front line of the minimap, large. gameplay-front.js moves the units and the line; without it the map stands still. *@
+@* The front line of the minimap, large. gameplay/front.js moves the units and the line; without it the map stands still. *@
 
 <div class="gp-front-map" data-front>
   <div class="gp-front-sheet">
-    <img src="images/hardpower/gameplay/front-map.webp"
-         srcset="images/hardpower/gameplay/front-map-800.webp 800w, images/hardpower/gameplay/front-map.webp 1600w"
-         sizes="(max-width: 1000px) 100vw, 60vw" width="1600" height="1440" loading="lazy" decoding="async"
-         alt="A map of farmland with a river across it, and units of both sides along the river" />
-    <canvas width="800" height="720" aria-hidden="true"></canvas>
-    @foreach (var point in GameplayFront.Points)
+    <HpShot Folder="gameplay" Name="front-map" Class="hp-fill" Width="1600" Height="1440" Sizes="(max-width: 1000px) 100vw, 60vw"
+            Alt="A map of farmland with a river across it, and units of both sides along the river" />
+    <canvas class="hp-fill" width="800" height="720" aria-hidden="true"></canvas>
+    @foreach (var (point, holder, x, y) in GameplayFront.Points)
     {
-      <span class="gp-point" data-side="@point.Side" style="@Place(point.X, point.Y)" title="@point.Name">
-        <HpCard Name="@($"neutral/{point.Badge}")" Alt="@point.Name" />
+      <span class="gp-point" data-side="@(holder?.Slug ?? "")" style="@Place(x, y)" title="@point.Name">
+        <HpCard Name="@point.Card" Alt="@point.Name" />
       </span>
     }
-    @foreach (var unit in GameplayFront.Units)
+    @foreach (var (kind, army, x, y) in GameplayFront.Units)
     {
-      if (unit.Side == "usa")
+      if (army == GameFactions.Usa)
       {
-        <button type="button" class="gp-tag is-usa" data-unit="@unit.Kind" style="@Place(unit.X, unit.Y)" aria-label="@Names[unit.Kind]"
+        <button type="button" class="gp-tag hp-plate is-usa" data-unit="@kind.Id" style="@Place(x, y)" aria-label="@kind.Name"
                 aria-describedby="front-hint">
-          <HpCard Name="@Icons[unit.Kind]" />
+          <HpCard Name="@kind.Card" />
         </button>
       }
       else
       {
-        <span class="gp-tag is-russia" data-unit="@unit.Kind" style="@Place(unit.X, unit.Y)">
-          <HpCard Name="@Icons[unit.Kind]" />
+        <span class="gp-tag hp-plate is-russia" data-unit="@kind.Id" style="@Place(x, y)">
+          <HpCard Name="@kind.Card" />
         </span>
       }
     }
   </div>
-  <div class="gp-front-share" data-share hidden>
+  <div class="gp-front-share hp-scripted" data-share>
     <span>United States <b data-side="usa"></b></span>
     <i aria-hidden="true"></i>
     <span><b data-side="russia"></b> Russia</span>
-    <button type="button" class="hp-button hp-cut" data-reset>Start over</button>
+    <HpButton data-reset>Start over</HpButton>
   </div>
   <p class="hp-hidden" role="status" data-said></p>
 </div>
 
 @code {
-
-  private static readonly Dictionary<string, string> Names = new()
-  {
-    ["infantry"] = "Rifle squad",
-    ["tank"] = "Tank",
-    ["truck"] = "Supply truck",
-  };
-
-  private static readonly Dictionary<string, string> Icons = new()
-  {
-    ["infantry"] = "neutral/class_rifle",
-    ["tank"] = "neutral/class_tank",
-    ["truck"] = "neutral/class_supply",
-  };
 
   private static string Place(double x, double y) => FormattableString.Invariant($"--x: {x}; --y: {y}");
 

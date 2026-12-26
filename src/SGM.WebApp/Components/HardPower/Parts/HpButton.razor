@@ -1,21 +1,34 @@
-@* A link that looks like a button. Links to other sites open in a new tab. *@
-<a class="hp-button hp-cut @(Primary ? "is-primary" : null)" href="@Href"
-   target="@(IsOtherSite ? "_blank" : null)" rel="@(IsOtherSite ? "noopener" : null)">
-  @ChildContent
-</a>
+@* A link that looks like a button, or a real button when it has no Href. Links to other sites open in a new tab. *@
+@if (Href is null)
+{
+  <button type="button" class="@Classes" @attributes="Attributes">@ChildContent</button>
+}
+else
+{
+  <a class="@Classes" href="@Href" target="@(IsOtherSite ? "_blank" : null)" rel="@(IsOtherSite ? "noopener" : null)"
+     @attributes="Attributes">@ChildContent</a>
+}
 
 @code {
 
-  [Parameter, EditorRequired]
-  public required string Href { get; set; }
+  [Parameter]
+  public string? Href { get; set; }
 
   /// <summary>The ember button. One per view at most.</summary>
   [Parameter]
   public bool Primary { get; set; }
 
+  [Parameter]
+  public string? Class { get; set; }
+
   [Parameter, EditorRequired]
   public required RenderFragment ChildContent { get; set; }
 
-  private bool IsOtherSite => Href.StartsWith("https://", StringComparison.Ordinal);
+  [Parameter(CaptureUnmatchedValues = true)]
+  public Dictionary<string, object>? Attributes { get; set; }
+
+  private string Classes => $"hp-button hp-cut{(Primary ? " is-primary" : null)}{(Class is null ? null : $" {Class}")}";
+
+  private bool IsOtherSite => Href!.StartsWith("https://", StringComparison.Ordinal);
 
 }

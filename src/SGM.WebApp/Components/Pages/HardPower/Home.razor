@@ -1,0 +1,30 @@
+@page "/hardpower"
+@using SGM.WebApp.Components.HardPower.Home
+@using SGM.WebApp.Data.HardPower.Home
+
+@* Texts: Data/HardPower/Home/. *@
+<HpPage Page="HomePage.Page" Styles="Styles" Scripts="Scripts">
+  <HomeOpening />
+  <HomeGame />
+  <HomeMatch />
+  <HomeScouting />
+  <HomeStrike />
+  <HomeFactions />
+  <HomeArsenal />
+  <HomePictures />
+  <HomeFollow />
+</HpPage>
+
+<JsonLd Data="HomePage.StructuredData" />
+
+@code {
+
+  private static readonly string[] Styles =
+  [
+    "home/opening", "home/game", "home/match", "home/scouting", "home/strike", "home/factions",
+    "home/unit-card", "home/arsenal", "home/pictures", "home/follow",
+  ];
+
+  private static readonly string[] Scripts = ["home/match", "home/scouting", "home/strike"];
+
+}

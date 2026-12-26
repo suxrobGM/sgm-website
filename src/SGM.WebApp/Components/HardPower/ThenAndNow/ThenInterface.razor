@@ -1,13 +1,13 @@
-<section id="interface" class="hp-interface">
+<section id="interface" class="hp-section hp-wide hp-interface">
   <HpHeading Title="The interface" Lead="An older picture with the interface on, and one from today." />
   <div class="hp-interface-screens" data-gallery>
-    @foreach (var shot in GameThenAndNow.Screens)
+    @foreach (var shot in ThenAndNowPage.Screens)
     {
       <ThenPicture Shot="shot" Sizes="(max-width: 700px) 70vw, 50vw" />
     }
     <HpViewer Name="The interface in a later picture and today" />
   </div>
-  @foreach (var detail in GameThenAndNow.Details)
+  @foreach (var detail in ThenAndNowPage.Details)
   {
     <article class="hp-detail">
       <div>
@@ -16,11 +16,11 @@
       </div>
       <figure>
         <img src="@File(detail, "old")" alt="@($"{detail.Name} in the later pictures")" width="@detail.OldWidth" height="@detail.OldHeight" loading="lazy" />
-        <figcaption>@GameThenAndNow.LaterVersion</figcaption>
+        <figcaption>@ThenAndNowPage.LaterVersion</figcaption>
       </figure>
       <figure>
         <img src="@File(detail, "new")" alt="@($"{detail.Name} today")" width="@detail.NewWidth" height="@detail.NewHeight" loading="lazy" />
-        <figcaption>@GameThenAndNow.TodayVersion</figcaption>
+        <figcaption>@ThenAndNowPage.TodayVersion</figcaption>
       </figure>
     </article>
   }

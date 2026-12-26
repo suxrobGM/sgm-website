@@ -1,0 +1,280 @@
+/* Stands in for the stencil face while it loads, and is as narrow, so nothing jumps. */
+@font-face {
+  font-family: "Stencil Stand-In";
+  src: local("Arial Bold"), local("Roboto Bold"), local("Helvetica Bold");
+  size-adjust: 62%;
+}
+
+:root {
+  --black: #0a0c0e;
+  --coal: #11151a;
+  --plate: #171c21;
+  --line: #2a3239;
+  --line-strong: #3a444d;
+  --text: #e9e6dd;
+  --bright: #fff6e6;
+  --muted: #98a0a6;
+  --ember: #ff5a1f;
+  --usa: #6f9bd1;
+  --russia: #d06a55;
+  --usa-dark: #1a2a3c;
+  --russia-dark: #3b1a13;
+  --head: "Exo 2", "Segoe UI", sans-serif;
+  --body: "IBM Plex Sans", "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", Consolas, monospace;
+  --gap: clamp(96px, 16vh, 200px);
+  --nav: 60px;
+  --bar: 44px;
+  /* The screen above the player bar. */
+  --view: calc(100svh - var(--bar));
+
+  --display: "Big Shoulders Stencil", "Stencil Stand-In", Impact, sans-serif;
+
+  --edge: clamp(20px, 5vw, 8rem);
+
+  color-scheme: dark;
+}
+
+html {
+  /* Grows on screens wider than 1600 px. */
+  font-size: clamp(100%, 0.6rem + 0.4vw, 150%);
+  background: var(--black);
+  scroll-behavior: smooth;
+  scroll-padding: var(--nav) 0 var(--bar);
+  scrollbar-color: var(--line-strong) var(--black);
+}
+
+body {
+  margin: 0;
+}
+
+/* Pages change with a cut to black. The two bars stay where they are. */
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root) {
+  animation: hp-fade 0.16s ease-in both reverse;
+}
+
+::view-transition-new(root) {
+  animation: hp-fade 0.3s 0.16s ease-out both;
+}
+
+::view-transition {
+  background: var(--black);
+}
+
+@keyframes hp-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+.hp {
+  overflow-x: clip;
+  color: var(--text);
+  font: 400 1.0625rem/1.6 var(--body);
+  text-size-adjust: 100%;
+}
+
+:where(.hp) *,
+:where(.hp) *::before,
+:where(.hp) *::after {
+  box-sizing: border-box;
+}
+
+:where(.hp) :is(h1, h2, h3, h4, p, ul, ol, dl, dd, figure, fieldset) {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+:where(.hp) fieldset {
+  min-width: 0;
+}
+
+:where(.hp) :is(ul, ol) {
+  list-style: none;
+}
+
+:where(.hp) img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+:where(.hp) a {
+  color: inherit;
+}
+
+:where(.hp) button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+:where(.hp) h3 {
+  color: var(--bright);
+  font: 700 1.375rem/1.2 var(--head);
+}
+
+:where(.hp) dt {
+  color: var(--muted);
+  font: 600 1.0625rem var(--head);
+  line-height: inherit;
+}
+
+.hp [hidden] {
+  display: none !important;
+}
+
+/* Whatever belongs to a nation has its color. */
+.hp .is-usa {
+  --nation: var(--usa);
+  --from: -1;
+}
+
+.hp .is-russia {
+  --nation: var(--russia);
+  --from: 1;
+}
+
+/* What belongs to a nation comes in from its side. */
+@keyframes hp-bring {
+  from {
+    translate: calc(var(--from, 0) * var(--far, 40px)) 0;
+    opacity: 0;
+  }
+}
+
+/* A picture opens from the slit --shut. */
+@keyframes hp-open {
+  from {
+    clip-path: inset(var(--shut));
+  }
+
+  to {
+    clip-path: inset(0);
+  }
+}
+
+/* A link to a section takes the navigation away, so its top may use the whole screen. */
+:where(.hp) section {
+  position: relative;
+  scroll-margin-top: calc(var(--nav) * -1);
+}
+
+:where(.hp) :focus-visible {
+  outline: 3px solid var(--bright);
+  outline-offset: 3px;
+}
+
+/* Every one of them is hidden, and its label shows the state. */
+:where(.hp [type="radio"], .hp [type="checkbox"]) {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+}
+
+:where(.hp label:has(:focus-visible), .hp input:focus-visible + label) {
+  outline: 3px solid var(--bright);
+  outline-offset: 3px;
+}
+
+/* The corners of the logo. An outline outside the shape would be cut off, so the focus ring goes inside. */
+.hp-cut {
+  --cut: 10px;
+}
+
+.hp-cut,
+.hp-plate::before,
+.hp-plate::after {
+  clip-path: polygon(
+    var(--cut) 0,
+    calc(100% - var(--cut)) 0,
+    100% var(--cut),
+    100% calc(100% - var(--cut)),
+    calc(100% - var(--cut)) 100%,
+    var(--cut) 100%,
+    0 calc(100% - var(--cut)),
+    0 var(--cut)
+  );
+}
+
+.hp-cut:focus-visible {
+  outline-offset: -6px;
+}
+
+.hp-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* A dialog or a menu over the whole screen. */
+.hp-whole {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  background: var(--black);
+  color: var(--text);
+}
+
+/* A slider. --rail is the height of its line, --wide and --high the size of its handle, --handle the background and --shape its outline. */
+.hp-range {
+  margin: 0;
+  appearance: none;
+  background: linear-gradient(var(--line-strong), var(--line-strong)) 50% / 100% var(--rail) no-repeat;
+  cursor: ew-resize;
+}
+
+.hp-range::-webkit-slider-thumb {
+  width: var(--wide);
+  height: var(--high);
+  appearance: none;
+  background: var(--handle);
+  clip-path: var(--shape);
+}
+
+.hp-range::-moz-range-thumb {
+  width: var(--wide);
+  height: var(--high);
+  border: 0;
+  border-radius: 0;
+  background: var(--handle);
+  clip-path: var(--shape);
+}
+
+.hp-icon {
+  width: 1em;
+  height: 1em;
+  fill: currentcolor;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  @view-transition {
+    navigation: none;
+  }
+}
+
+/* Does nothing without scripts. */
+@media (scripting: none) {
+  .hp-scripted {
+    display: none !important;
+  }
+}

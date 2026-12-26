@@ -1,14 +1,14 @@
-@* Radio buttons, so the arrow keys change the filter. arsenal-filter.js counts and hides, and keeps the choice in the address. *@
-<form class="ar-filter" data-filter>
+@* Radio buttons, so the arrow keys change the filter. arsenal/filter.js counts and hides, and keeps the choice in the address. *@
+<form class="ar-filter hp-scripted" data-filter>
   <div class="ar-sides" role="radiogroup" aria-label="Army">
-    @foreach (var (id, name, flag) in Sides)
+    @foreach (var (army, name) in Armies)
     {
       <label>
-        <input type="radio" name="side" value="@id" checked="@(id == "")" />
+        <input type="radio" name="side" value="@(army?.Slug ?? "")" checked="@(army is null)" />
         <span>
-          @if (flag is not null)
+          @if (army is not null)
           {
-            <img src="@($"images/hardpower/icons/flag-{flag}.webp")" alt="" width="240" height="160" />
+            <HpFlag Faction="army" Eager />
           }
           @name
         </span>
@@ -28,13 +28,13 @@
       </label>
     }
   </div>
-  <p class="hp-hidden" role="status" data-found></p>
+  <p class="hp-hidden" role="status"><span data-left>@GameArsenal.All.Length</span> of @GameArsenal.All.Length shown</p>
 </form>
 
 @code {
 
-  private static readonly (string Id, string Name, string? Flag)[] Sides =
-    [("", "Both", null), ("usa", "US", "usa"), ("russia", "Russia", "russia")];
+  private static readonly (PlayableFaction? Army, string Name)[] Armies =
+    [(null, "Both"), (GameFactions.Usa, "US"), (GameFactions.Russia, "Russia")];
 
   private static int Count(string type) => GameArsenal.All.Count(entry => type == "" || entry.Class == type);
 

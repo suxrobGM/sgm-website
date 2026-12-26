@@ -1,0 +1,65 @@
+.ar-opening {
+  --shade: linear-gradient(to top, var(--black), rgb(10 12 14 / 0.55) 40%, transparent 75%);
+  height: clamp(360px, 60svh, 680px);
+  overflow: hidden;
+}
+
+.ar-opening > img {
+  position: absolute;
+  inset: var(--nav) 0 0;
+  width: 100%;
+  height: calc(100% - var(--nav));
+  object-position: 50% 42%;
+}
+
+.ar-opening-text {
+  bottom: clamp(16px, 3vh, 32px);
+  display: grid;
+  grid-template-columns: auto minmax(18rem, 30rem);
+  align-items: end;
+  justify-content: space-between;
+  gap: 20px 48px;
+}
+
+.ar-opening .hp-heading h1 {
+  font-size: clamp(5rem, 15vw, 16rem);
+}
+
+.ar-opening p {
+  color: var(--bright);
+  font: 600 clamp(1.0625rem, 1.3vw, 1.25rem) / 1.45 var(--head);
+}
+
+/* The doors of the hall slide apart. */
+@media (prefers-reduced-motion: no-preference) {
+  .ar-opening > img {
+    --shut: 0 46%;
+    animation: hp-open 1.1s cubic-bezier(0.7, 0, 0.15, 1) both;
+  }
+}
+
+@media (max-width: 900px) {
+  .ar-opening {
+    --shade: linear-gradient(to top, var(--black) 34%, transparent 74%);
+    height: auto;
+    min-height: 58svh;
+    display: flex;
+    align-items: end;
+    padding: calc(var(--nav) + 180px) var(--edge) 16px;
+  }
+
+  .ar-opening-text {
+    position: relative;
+    inset: auto;
+    grid-template-columns: 1fr;
+  }
+
+  .ar-opening .hp-heading h1 {
+    font-size: 25vw;
+  }
+
+  .ar-opening > img {
+    height: 70%;
+    object-position: 82% 50%;
+  }
+}

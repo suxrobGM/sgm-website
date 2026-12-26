@@ -1,10 +1,9 @@
 @page "/hardpower/factions"
 @using SGM.WebApp.Components.HardPower.Factions
+@using SGM.WebApp.Data.HardPower.Factions
 
-@* Texts: Data/HardPower/Faction*.cs. *@
-<HpPage Title="@FactionStories.Title" Description="@FactionStories.Description" Path="@FactionStories.Path"
-        Image="images/og/hardpower-factions.jpg" ImageAlt="Ka-52 helicopters fire rockets over the trees"
-        Styles="Styles" Chapters="FactionStories.Chapters">
+@* Texts: Data/HardPower/Factions/. *@
+<HpPage Page="FactionsPage.Page" Styles="Styles">
   <FactionsOpening />
   <FactionChapter Story="FactionUsa.Story" />
   <FactionChapter Story="FactionRussia.Story" />
@@ -16,8 +15,8 @@
 
   private static readonly string[] Styles =
   [
-    "factions-opening", "factions-title", "factions-scenes", "factions-own", "factions-facts", "factions-roster", "factions-powers",
-    "factions-strike", "factions-compare", "factions-planned",
+    "factions/opening", "factions/chapter", "factions/scenes", "factions/own",
+    "factions/roster", "factions/powers", "factions/compare", "factions/planned",
   ];
 
 }

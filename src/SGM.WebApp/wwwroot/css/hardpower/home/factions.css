@@ -1,0 +1,221 @@
+@property --push {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 0%;
+}
+
+.hp-factions {
+  --above: 1.2;
+  --kept: 0.4;
+}
+
+.hp-factions > .hp-heading {
+  padding-bottom: clamp(28px, 5vh, 56px);
+}
+
+/* The light ground shows through the gap between the two sides as the front line. */
+.hp-front {
+  position: relative;
+  height: var(--view);
+  min-height: 620px;
+  max-height: 1100px;
+  background: var(--text);
+  transition: --push 0.5s cubic-bezier(0.3, 0, 0.1, 1);
+}
+
+.hp-front:has(.is-usa:is(:hover, :focus-within)) {
+  --push: 7%;
+}
+
+.hp-front:has(.is-russia:is(:hover, :focus-within)) {
+  --push: -7%;
+}
+
+.hp-side {
+  --a: calc(57% + var(--push));
+  --b: calc(47% + var(--push));
+  --shade: linear-gradient(to top, rgb(10 12 14 / 0.94), rgb(10 12 14 / 0.72) 38%, transparent 68%);
+  position: absolute;
+  inset: 0;
+  background: var(--black);
+}
+
+.hp-side.is-usa {
+  clip-path: polygon(0 0, var(--a) 0, var(--a) 34%, var(--b) 52%, var(--b) 100%, 0 100%);
+}
+
+.hp-side.is-russia {
+  clip-path: polygon(
+    100% 0,
+    calc(var(--a) + 4px) 0,
+    calc(var(--a) + 4px) calc(34% + 2px),
+    calc(var(--b) + 4px) calc(52% + 2px),
+    calc(var(--b) + 4px) 100%,
+    100% 100%
+  );
+}
+
+.hp-side > img {
+  position: absolute;
+  top: -16%;
+  width: 66%;
+  max-width: none;
+  height: 116%;
+}
+
+.hp-side.is-usa > img {
+  left: 0;
+  object-position: 62% 50%;
+}
+
+.hp-side.is-russia > img {
+  right: 0;
+  object-position: 42% 50%;
+}
+
+/* Its name takes two lines, and the tank behind them is bright. */
+.hp-side.is-usa {
+  --shade: linear-gradient(to top, rgb(10 12 14 / 0.94), rgb(10 12 14 / 0.75) 46%, transparent 86%);
+}
+
+.hp-side-text {
+  position: absolute;
+  bottom: clamp(24px, 5vh, 56px);
+  z-index: 1;
+  width: calc(43% - var(--edge));
+}
+
+.hp-side.is-usa .hp-side-text {
+  left: var(--edge);
+}
+
+.hp-side.is-russia .hp-side-text {
+  right: var(--edge);
+}
+
+.hp-side h3 {
+  color: var(--text);
+  font: 900 clamp(3.5rem, 10.5vw, 11rem) / 0.88 var(--display);
+  text-transform: uppercase;
+}
+
+.hp-side p {
+  max-width: 30rem;
+  margin: 1.25rem 0 1rem;
+  color: var(--bright);
+  font: 600 1.1875rem/1.4 var(--head);
+}
+
+.hp-side dl {
+  max-width: 30rem;
+  margin-bottom: 0.5rem;
+}
+
+.hp-side dl > div {
+  display: grid;
+  grid-template-columns: 4.5rem 1fr;
+  gap: 12px;
+  padding: 8px 0;
+}
+
+.hp-side dt {
+  font-weight: 700;
+}
+
+.hp-side.is-usa dt {
+  color: var(--usa);
+}
+
+.hp-side.is-russia dt {
+  color: color-mix(in srgb, var(--russia), white 20%);
+}
+
+.hp-planned {
+  display: grid;
+  grid-template-columns: 10rem 1fr;
+  gap: 32px;
+  padding: 48px var(--edge) 0;
+}
+
+.hp-planned ul {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.hp-planned a {
+  display: grid;
+  gap: 4px;
+  text-decoration: none;
+}
+
+.hp-planned img {
+  width: 72px;
+  margin-bottom: 12px;
+  filter: saturate(0.6) brightness(0.8);
+  transition: filter 0.2s;
+}
+
+.hp-planned a:is(:hover, :focus-visible) img {
+  filter: none;
+}
+
+.hp-planned strong {
+  color: var(--bright);
+  font: 600 1.1875rem/1.3 var(--head);
+}
+
+.hp-planned a:hover strong {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+.hp-planned span {
+  color: var(--muted);
+  font-size: 1rem;
+}
+
+@media (max-width: 900px) {
+  .hp-front {
+    display: grid;
+    gap: 4px;
+    height: auto;
+    min-height: 0;
+    max-height: none;
+  }
+
+  .hp-side.is-usa,
+  .hp-side.is-russia {
+    position: relative;
+    min-height: 86svh;
+    overflow: hidden;
+    clip-path: none;
+  }
+
+  .hp-side > img {
+    width: 100%;
+  }
+
+  .hp-side .hp-side-text {
+    inset: auto var(--edge) 32px;
+    width: auto;
+  }
+
+  .hp-side h3 {
+    font-size: clamp(4rem, 19vw, 7.5rem);
+  }
+
+  .hp-planned {
+    grid-template-columns: 1fr;
+  }
+
+  .hp-planned ul {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hp-front {
+    transition: none;
+  }
+}

@@ -1,0 +1,114 @@
+.fc-planned {
+  --above: 1.2;
+  --kept: 0.4;
+}
+
+.fc-planned > .hp-heading {
+  margin-bottom: clamp(28px, 6vh, 72px);
+}
+
+/* Names without light: these nations are not there yet. */
+.fc-plan {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 16px clamp(28px, 5vw, 96px);
+  align-items: start;
+  padding: 36px 0 44px;
+  border-top: 1px solid var(--line);
+}
+
+.fc-plan header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+}
+
+.fc-plan header img {
+  width: 60px;
+}
+
+.fc-plan h3 {
+  order: -1;
+  width: 100%;
+  color: var(--muted);
+  font: 900 clamp(4rem, 10vw, 12rem) / 0.82 var(--display);
+  text-transform: uppercase;
+}
+
+.fc-plan .hp-label {
+  background: var(--plate);
+}
+
+.fc-plan p {
+  max-width: 40rem;
+}
+
+.fc-plan dl {
+  margin-top: 14px;
+}
+
+.fc-plan dl > div {
+  display: grid;
+  grid-template-columns: 9rem 1fr;
+  gap: 12px;
+  padding: 7px 0;
+}
+
+.fc-plan ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.25em;
+}
+
+.fc-naval {
+  --kept: 0.4;
+}
+
+.fc-naval .hp-heading :is(h1, h2) {
+  color: var(--muted);
+}
+
+.fc-naval .hp-heading p {
+  max-width: 44rem;
+}
+
+.fc-naval dl {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px 28px;
+  margin: 32px 0 24px;
+}
+
+.fc-naval dl > div {
+  padding-top: 12px;
+  border-top: 1px solid var(--line-strong);
+}
+
+.fc-naval dt {
+  color: var(--bright);
+}
+
+.fc-naval > .hp-label {
+  margin-right: 16px;
+  background: var(--plate);
+}
+
+@media (max-width: 900px) {
+  .fc-plan {
+    grid-template-columns: 1fr;
+  }
+
+  .fc-plan h3 {
+    font-size: 20vw;
+  }
+
+  .fc-plan dl > div {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .fc-naval dl {
+    grid-template-columns: 1fr 1fr;
+  }
+}

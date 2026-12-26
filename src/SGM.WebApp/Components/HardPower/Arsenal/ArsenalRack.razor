@@ -1,18 +1,13 @@
 @* One class: the American wall on the left, the Russian one on the right. The same place holds the same job. *@
 <section class="ar-rack" data-class="@Class.Id">
   <h3>@Class.Name</h3>
-  @foreach (var (side, id, name) in Walls)
+  @foreach (var wall in GameArsenal.All.Where(entry => entry.Class == Class.Id).GroupBy(entry => entry.Side))
   {
-    var entries = GameArsenal.In(Class.Id, side).ToArray();
-    if (entries.Length == 0) continue;
-    <ul class="ar-wall is-@id" data-side="@id" aria-label="@name">
-      @foreach (var entry in entries)
+    <ul class="ar-wall is-@wall.Key" data-side="@wall.Key" aria-label="@wall.First().ArmyName">
+      @foreach (var entry in wall)
       {
         <li id="@entry.Id" class="ar-item" data-entry data-words="@entry.Role @entry.Also">
-          <a href="@entry.Link">
-            <HpEntryPicture Entry="entry" />
-            <strong>@entry.Name</strong>
-          </a>
+          <HpEntry Entry="entry" />
           <ArsenalSheet Entry="entry" />
         </li>
       }
@@ -21,9 +16,6 @@
 </section>
 
 @code {
-
-  private static readonly (GameSide Side, string Id, string Name)[] Walls =
-    [(GameSide.Usa, "usa", "United States"), (GameSide.Russia, "russia", "Russia"), (GameSide.Both, "both", "Both armies")];
 
   [Parameter, EditorRequired]
   public required ArsenalClass Class { get; set; }

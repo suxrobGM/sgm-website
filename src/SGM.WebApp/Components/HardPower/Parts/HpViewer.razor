@@ -1,13 +1,13 @@
-@* Shows the pictures of a gallery large. gallery.js fills it from the links with data-caption around it. *@
-<dialog class="hp-viewer" aria-label="@Name">
+@* Shows the pictures of a gallery large. shared/gallery.js fills it from the links with data-caption around it. *@
+<dialog class="hp-viewer hp-whole" aria-label="@Name">
   <ul class="hp-viewer-reel"></ul>
   <div class="hp-viewer-bar">
     <p aria-live="polite"><span class="hp-label" data-version></span> <span data-text></span></p>
     <span class="hp-viewer-count" data-count></span>
     <a class="hp-button hp-cut" data-download download>Download</a>
-    <button type="button" class="hp-button hp-cut" data-show="-1" aria-label="Previous picture"><HpIcon Name="previous" /></button>
-    <button type="button" class="hp-button hp-cut" data-show="1" aria-label="Next picture"><HpIcon Name="next" /></button>
-    <button type="button" class="hp-button hp-cut" data-close aria-label="Close"><HpIcon Name="close" /></button>
+    <HpButton data-show="-1" aria-label="Previous picture"><HpIcon Name="previous" /></HpButton>
+    <HpButton data-show="1" aria-label="Next picture"><HpIcon Name="next" /></HpButton>
+    <HpButton data-close aria-label="Close"><HpIcon Name="close" /></HpButton>
   </div>
 </dialog>
 

@@ -1,0 +1,77 @@
+@* Texts: Data/HardPower/Combat/CombatSupport.cs. Radio buttons do the picking, and HpShowWhen puts the picked powers into the bar. *@
+<section id="support" class="gp-support">
+  <HpHeading Title="Support powers" />
+  <div class="gp-support-head">
+    <p class="gp-lead">@CombatSupport.Lead</p>
+    <div class="gp-support-bar" aria-hidden="true">
+      @for (var rank = 0; rank < 5; rank++)
+      {
+        <div>
+          @foreach (var pick in Picks.Where(pick => pick.Rank == rank))
+          {
+            <HpCard Name="@pick.Power.Card" data-pick="@pick.Id" />
+          }
+          <kbd>F@(rank + 5)</kbd>
+        </div>
+      }
+    </div>
+  </div>
+
+  <fieldset class="gp-support-nations">
+    <legend class="hp-hidden">Faction</legend>
+    @foreach (var tree in CombatSupport.Trees)
+    {
+      <label>
+        <input type="radio" name="support-nation" value="@tree.Faction.Slug" checked="@(tree == CombatSupport.Trees[0])" />
+        <HpFlag Faction="tree.Faction" />
+        @tree.Faction.Name
+      </label>
+    }
+  </fieldset>
+
+  @foreach (var tree in CombatSupport.Trees)
+  {
+    <div class="gp-powers is-@tree.Faction.Slug">
+      @foreach (var rank in Picks.Where(pick => pick.Faction == tree.Faction).GroupBy(pick => pick.Rank))
+      {
+        <fieldset>
+          <legend>Rank @(rank.Key + 1)</legend>
+          @foreach (var pick in rank)
+          {
+            <label>
+              <input type="radio" name="@($"{tree.Faction.Slug}-{rank.Key}")" value="@pick.Id" checked="@(pick.Place == rank.Key % 2)" />
+              <HpCard Name="@pick.Power.Card" />
+              <strong>@pick.Power.Name</strong>
+              <span>@pick.Power.Text</span>
+            </label>
+          }
+        </fieldset>
+      }
+    </div>
+  }
+
+  <p class="gp-support-use">@CombatSupport.Use</p>
+</section>
+
+<HpShowWhen Rules="PickRules" />
+
+@code {
+
+  /// <summary>A power that can be picked. Place is 0 for the first and 1 for the second one of its rank.</summary>
+  private sealed record Pick(PlayableFaction Faction, int Rank, int Place, IconFact Power)
+  {
+    public string Id => $"{Faction.Slug}-{Rank}-{Place}";
+  }
+
+  private static readonly Pick[] Picks =
+  [
+    .. from tree in CombatSupport.Trees
+       from rank in tree.Ranks.Index()
+       from power in rank.Item.Index()
+       select new Pick(tree.Faction, rank.Index, power.Index, power.Item),
+  ];
+
+  private static readonly IEnumerable<(string, string)> PickRules = Picks.Select(pick =>
+    ($".gp-support:has([value={pick.Faction.Slug}]:checked):has([value={pick.Id}]:checked)", $"[data-pick={pick.Id}]"));
+
+}

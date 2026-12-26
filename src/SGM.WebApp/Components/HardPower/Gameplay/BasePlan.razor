@@ -1,11 +1,11 @@
-@* Plan of an American base. The switch works in CSS alone: gameplay-base-plan.css takes the power away. *@
+@* Plan of an American base. The switch works in CSS alone: gameplay/base-plan.css takes the power away. *@
 <div class="gp-plan">
   <div class="gp-plan-text">
     <h3 class="gp-sub">Power</h3>
     <p>@GameplayBase.PowerText</p>
     <label class="gp-switch">
-      <input type="checkbox" role="switch" aria-label="Power plant" checked />
-      <span class="gp-switch-track hp-cut" aria-hidden="true"></span>
+      <input class="hp-fill" type="checkbox" role="switch" aria-label="Power plant" checked />
+      <span class="gp-switch-track hp-cut hp-plate" aria-hidden="true"></span>
       <span class="gp-power-on">Power on</span>
       <span class="gp-power-off">Power off</span>
     </label>

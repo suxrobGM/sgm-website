@@ -1,0 +1,77 @@
+.gp-scouting-opening {
+  --shade: linear-gradient(to top, rgb(10 12 14 / 0.95), rgb(10 12 14 / 0.6) 40%, transparent 72%);
+  display: grid;
+  align-items: end;
+  height: var(--view);
+  min-height: 560px;
+  overflow: hidden;
+}
+
+.gp-scouting-opening > div {
+  z-index: 1;
+  padding: 0 var(--edge) 5vh;
+}
+
+.gp-scouting-opening .gp-lead {
+  margin: 1.25rem 0 0.25rem;
+}
+
+.gp-scouting > .gp-row {
+  margin-top: var(--gap);
+  padding-inline: var(--edge);
+}
+
+.gp-sensors {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 48px clamp(24px, 3vw, 48px);
+  padding: var(--gap) var(--edge);
+}
+
+.gp-sensors div {
+  display: flex;
+  gap: 3px;
+  margin-bottom: 1rem;
+}
+
+.gp-sensors img {
+  width: calc(50% - 1.5px);
+}
+
+@media (max-width: 1000px) {
+  .gp-sensors {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 700px) {
+  .gp-scouting-opening > img {
+    object-position: 22% 50%;
+  }
+
+  .gp-sensors {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .gp-sensors li {
+    display: grid;
+    grid-template-columns: 108px 1fr;
+    grid-template-rows: auto 1fr;
+    column-gap: 16px;
+  }
+
+  .gp-sensors div {
+    grid-row: span 2;
+    display: block;
+    margin: 0;
+  }
+
+  .gp-sensors img {
+    width: 100%;
+  }
+
+  .gp-sensors img + img {
+    display: none;
+  }
+}

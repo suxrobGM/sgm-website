@@ -1,0 +1,188 @@
+@property --x {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0.5;
+}
+
+@property --y {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0.5;
+}
+
+/* One screen: the map with the title on it, and the buildings below. */
+.hp-scouting {
+  display: grid;
+  grid-template-rows: minmax(440px, 1fr) auto;
+  min-height: 100svh;
+  margin-top: var(--gap);
+  padding-bottom: var(--bar);
+}
+
+.hp-scouting > .hp-heading {
+  position: absolute;
+  top: calc(var(--nav) + 3vh);
+  left: var(--edge);
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* The map is never smaller than the view. What sticks out moves past while the drone flies to that side. */
+.hp-scouting-view {
+  /* Keeps the title readable while the drone is behind it. */
+  --shade: linear-gradient(rgb(10 12 14 / 0.8), transparent 45%);
+  overflow: hidden;
+  container-type: size;
+  transition: --x 0.45s cubic-bezier(0.2, 0.6, 0.2, 1), --y 0.45s cubic-bezier(0.2, 0.6, 0.2, 1);
+}
+
+.hp-scouting-view.is-slow {
+  transition-duration: 1.8s;
+  transition-timing-function: cubic-bezier(0.5, 0, 0.3, 1);
+}
+
+.hp-scouting-map {
+  --wide: max(100cqw, 100cqh * 16 / 9);
+  --high: calc(var(--wide) * 9 / 16);
+  position: absolute;
+  left: calc(var(--x) * (100cqw - var(--wide)));
+  top: calc(var(--y) * (100cqh - var(--high)));
+  width: var(--wide);
+  height: var(--high);
+}
+
+.hp-scouting-view::after {
+  pointer-events: none;
+}
+
+.hp-scouting-dark,
+.hp-scouting-sight {
+  display: none;
+}
+
+[data-flying] .hp-scouting-view {
+  cursor: none;
+  touch-action: pan-y;
+}
+
+[data-flying] .hp-scouting-hint:not(.is-touch) {
+  display: inline;
+}
+
+@media (hover: none) {
+  [data-flying] .hp-scouting-hint:not(.is-touch) {
+    display: none;
+  }
+
+  [data-flying] .hp-scouting-hint.is-touch {
+    display: inline;
+  }
+}
+
+[data-flying] .hp-scouting-dark {
+  display: block;
+  filter: grayscale(1) brightness(0.3) contrast(1.1);
+}
+
+[data-flying] .hp-scouting-lit {
+  mask: radial-gradient(
+    circle calc(var(--wide) * 0.17) at calc(var(--x) * 100%) calc(var(--y) * 100%),
+    #000 82%,
+    transparent
+  );
+}
+
+[data-flying] .hp-scouting-sight {
+  position: absolute;
+  left: calc(var(--x) * 100%);
+  top: calc(var(--y) * 100%);
+  display: block;
+  width: 30px;
+  height: 30px;
+  background:
+    linear-gradient(var(--bright), var(--bright)) 50% 50% / 100% 2px no-repeat,
+    linear-gradient(var(--bright), var(--bright)) 50% 50% / 2px 100% no-repeat;
+  translate: -50% -50%;
+}
+
+.hp-scouting-sight span {
+  position: absolute;
+  bottom: 26px;
+  left: 26px;
+  padding: 0.3em 0.8em;
+  background: var(--black);
+  color: var(--bright);
+  font: 600 1.0625rem/1.4 var(--head);
+  white-space: nowrap;
+}
+
+.hp-scouting-sight span:empty {
+  display: none;
+}
+
+.hp-scouting-text {
+  display: grid;
+  grid-template-columns: minmax(16rem, 1fr) 2.4fr;
+  gap: 24px clamp(32px, 5vw, 96px);
+  padding: 24px var(--edge) 20px;
+}
+
+.hp-scouting-hint {
+  display: none;
+  color: var(--muted);
+}
+
+.hp-scouting ul {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px 28px;
+}
+
+.hp-scouting button {
+  width: 100%;
+  min-height: 44px;
+  color: var(--bright);
+  font: 600 1.0625rem/1.2 var(--head);
+  text-align: left;
+}
+
+.hp-scouting button:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.35em;
+}
+
+.hp-scouting li p {
+  min-height: 3em;
+  color: var(--muted);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+[data-flying] .hp-scouting-text li {
+  box-shadow: inset 0 2px var(--line);
+}
+
+[data-flying] .hp-scouting-text li.is-seen {
+  box-shadow: inset 0 2px var(--bright);
+}
+
+.hp-scouting li.is-seen p {
+  color: var(--text);
+}
+
+@media (max-width: 1000px) {
+  .hp-scouting-text {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 700px) {
+  .hp-scouting {
+    grid-template-rows: 60svh auto;
+  }
+
+  .hp-scouting ul {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 20px;
+  }
+}

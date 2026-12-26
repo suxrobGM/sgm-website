@@ -1,0 +1,93 @@
+.hp-films {
+  --above: 1.1;
+}
+
+/* As wide as the page. On a low screen the picture loses a little sky. */
+.hp-films > .hp-trailer {
+  height: min(var(--view), 56.25vw);
+}
+
+.hp-films-old {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px 6px;
+  padding: clamp(32px, 6vh, 64px) var(--edge) 0;
+}
+
+.hp-film {
+  position: relative;
+}
+
+.hp-film > :is(a, video) {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #000;
+}
+
+.hp-film img {
+  width: 100%;
+  height: 100%;
+}
+
+.hp-film > a:focus-visible {
+  outline-offset: -6px;
+}
+
+/* Stays on the video while it plays. */
+.hp-film .hp-label {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  font-size: 1rem;
+  pointer-events: none;
+}
+
+.hp-film-play {
+  position: absolute;
+  bottom: 16px;
+  left: 16px;
+  display: flex;
+  align-items: center;
+  gap: 0.8em;
+  min-height: 48px;
+  padding: 0 1.2em;
+  background: var(--black);
+  color: var(--bright);
+  font: 600 1.0625rem/1 var(--head);
+  transition: background-color 0.12s, color 0.12s;
+}
+
+.hp-film-play > span {
+  font: 500 0.9375rem/1 var(--mono);
+}
+
+.hp-film > a:hover .hp-film-play {
+  background: var(--text);
+  color: var(--black);
+}
+
+.hp-film figcaption {
+  padding: 12px 24px 28px 0;
+}
+
+@media (max-width: 700px) {
+  .hp-films > .hp-trailer {
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
+
+  .hp-films-old {
+    grid-template-columns: 1fr;
+  }
+
+  .hp-film > :is(a, video) {
+    width: auto;
+    margin-inline: calc(var(--edge) * -1);
+  }
+
+  .hp-film .hp-label {
+    left: calc(14px - var(--edge));
+  }
+}

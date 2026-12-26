@@ -1,0 +1,293 @@
+.gp-match {
+  --names: 8.5rem;
+  padding: var(--start) 0 var(--gap);
+}
+
+.gp-match > .hp-heading {
+  padding-inline: var(--edge);
+}
+
+.gp-stages {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+  gap: 40px 24px;
+  margin: 40px 0;
+  padding-inline: var(--edge);
+}
+
+.gp-stages img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+}
+
+.gp-stages h3 {
+  margin: 1rem 0 0.4rem;
+}
+
+/* The desk: text on the left, the picture runs out of the page on the right, the tracks below. */
+.gp-match[data-live] {
+  display: grid;
+  grid-template-columns: 1fr clamp(40vw, (100svh - 500px) * 16 / 9, 58vw);
+  grid-template-rows: auto 1fr auto;
+  column-gap: clamp(28px, 4vw, 72px);
+}
+
+.gp-match[data-live] > .hp-heading {
+  grid-area: 1 / 1;
+  padding-right: 0;
+}
+
+.gp-match[data-live] .hp-heading h2 {
+  font-size: clamp(3.25rem, min(6.9vw, 11svh), 7.5rem);
+}
+
+.gp-match[data-live] .gp-stages,
+.gp-match[data-live] .gp-stages li {
+  grid-area: 1 / 1 / span 2 / -1;
+  display: grid;
+  grid-template: subgrid / subgrid;
+  margin: 0;
+  padding: 0;
+}
+
+.gp-match[data-live] .gp-stages li {
+  visibility: hidden;
+}
+
+.gp-match[data-live] .gp-stages li.is-current {
+  visibility: visible;
+}
+
+.gp-match[data-live] .gp-stages img {
+  grid-area: 1 / 2 / span 2;
+}
+
+/* Only the current picture and its neighbors are laid out, so the others don't load yet. */
+@media (scripting: enabled) {
+  .gp-stages li:not(.is-current, .is-current + *, :has(+ .is-current)) img {
+    display: none;
+  }
+}
+
+.gp-match[data-live] .gp-stages li > div {
+  grid-area: 2 / 1;
+  align-self: end;
+  max-width: 34rem;
+  padding: 24px 0 0 var(--edge);
+}
+
+.gp-match[data-live] .gp-stages h3 {
+  margin-top: 0;
+}
+
+.gp-timeline {
+  grid-area: 3 / 1 / auto / -1;
+  padding: 28px var(--edge) 0;
+}
+
+.gp-timeline-strip {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--names) 1fr;
+  row-gap: 6px;
+}
+
+.gp-timeline-stages {
+  grid-column: 2;
+  display: grid;
+  grid-auto-columns: 1fr;
+  grid-auto-flow: column;
+}
+
+.gp-timeline-stages button {
+  min-height: 44px;
+  padding: 0 0 0 10px;
+  border-left: 1px solid var(--line-strong);
+  font: 600 1rem/1.15 var(--head);
+  text-align: left;
+}
+
+.gp-timeline-stages button:hover {
+  color: var(--bright);
+  background: var(--coal);
+}
+
+.gp-timeline-stages button[aria-current] {
+  color: var(--bright);
+}
+
+.gp-match:not([data-live]) .gp-timeline-stages button {
+  pointer-events: none;
+}
+
+.gp-track {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+}
+
+.gp-track h3 {
+  color: var(--muted);
+  font: 600 0.9375rem/26px var(--head);
+}
+
+.gp-track ul {
+  display: grid;
+  grid-template-columns: repeat(var(--quarters), minmax(0, 1fr));
+  grid-auto-flow: row dense;
+  gap: 2px;
+}
+
+.gp-track li {
+  overflow: hidden;
+  padding-inline: 8px;
+  background: var(--plate);
+  font: 600 0.9375rem/26px var(--head);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.gp-track li.is-past {
+  background: var(--coal);
+  color: var(--muted);
+}
+
+.gp-track li.is-on {
+  background: var(--text);
+  color: var(--black);
+}
+
+.gp-timeline input {
+  position: absolute;
+  inset: 44px 0 0 var(--names);
+  z-index: 2;
+  width: calc(100% - var(--names));
+  height: calc(100% - 44px);
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+
+.gp-timeline-head {
+  position: absolute;
+  inset: 0 0 -8px var(--names);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.gp-match:not([data-live]) .gp-timeline-head {
+  display: none;
+}
+
+/* A line with the same tip as the edge of the picture slider. */
+.gp-timeline-head::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  left: calc((var(--quarter, 2) + 0.5) / var(--quarters) * 100%);
+  width: 16px;
+  background: var(--ember);
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% 6px,
+    calc(50% + 1px) 13px,
+    calc(50% + 1px) 100%,
+    calc(50% - 1px) 100%,
+    calc(50% - 1px) 13px,
+    0 6px
+  );
+  translate: -50% 0;
+}
+
+.gp-timeline input:focus-visible + .gp-timeline-head {
+  outline: 3px solid var(--bright);
+  outline-offset: 4px;
+}
+
+/* The longest name takes a second line where its part of the row is short. */
+@media (min-width: 901px) and (max-width: 1439px) {
+  .gp-track li {
+    padding-block: 4px;
+    line-height: 1.2;
+    white-space: normal;
+  }
+}
+
+@media (max-width: 900px) {
+  .gp-match[data-live] {
+    display: block;
+  }
+
+  .gp-match[data-live] .hp-heading h2 {
+    font-size: 15.5vw;
+  }
+
+  .gp-match[data-live] .gp-stages {
+    grid-template: none / 1fr;
+    margin-top: 32px;
+  }
+
+  .gp-match[data-live] .gp-stages li {
+    grid-area: 1 / 1;
+    display: block;
+  }
+
+  /* The room of a picture that is not there. */
+  .gp-match[data-live] .gp-stages li:not(.is-current, .is-current + *, :has(+ .is-current)) {
+    padding-top: 56.25vw;
+  }
+
+  .gp-match[data-live] .gp-stages li > div {
+    padding: 20px var(--edge) 0;
+  }
+
+  /* The strip moves under a playhead that stays in place. */
+  .gp-timeline {
+    --head-at: 30vw;
+    padding: 28px 0 8px;
+    overflow: auto hidden;
+    scrollbar-width: none;
+  }
+
+  .gp-timeline-strip {
+    grid-template-columns: 1fr;
+    width: 1180px;
+    margin-inline: var(--edge);
+  }
+
+  .gp-match[data-live] .gp-timeline-strip {
+    /* The strip stops with the playhead over the last stage. */
+    margin-inline: var(--head-at) calc(100vw - var(--head-at) - 60px);
+  }
+
+  .gp-timeline-stages {
+    grid-column: 1;
+  }
+
+  .gp-track h3 {
+    position: sticky;
+    left: var(--edge);
+    width: fit-content;
+  }
+
+  .gp-track li {
+    line-height: 30px;
+  }
+
+  .gp-timeline input {
+    display: none;
+  }
+
+  .gp-timeline-head {
+    inset: 0 0 -8px;
+  }
+
+  .gp-timeline-head::before {
+    position: sticky;
+    left: var(--head-at);
+    display: block;
+    height: 100%;
+  }
+}

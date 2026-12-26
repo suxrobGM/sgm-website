@@ -1,0 +1,94 @@
+.hp-logos > ul {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 6px;
+}
+
+.hp-logos li {
+  position: relative;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  overflow: hidden;
+  background: var(--plate);
+}
+
+.hp-logos li > img:not([srcset]) {
+  position: relative;
+  place-self: center;
+  width: 62%;
+  margin-top: 32px;
+}
+
+.hp-logos li > div {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  padding: 16px 20px;
+}
+
+.hp-logos li > div span {
+  margin-right: auto;
+  font: 500 0.9375rem/1.5 var(--mono);
+}
+
+.hp-logos h3 {
+  font-size: 1.0625rem;
+}
+
+.hp-logos li > div > * {
+  white-space: nowrap;
+}
+
+.hp-logos .hp-button {
+  min-height: 44px;
+  padding: 0 1rem;
+  font-size: 1rem;
+}
+
+.hp-logos .is-game {
+  --shade: rgb(10 12 14 / 0.55);
+  grid-row: span 2;
+  min-height: clamp(400px, 62vh, 760px);
+}
+
+.hp-logos .is-game > :is(img:not([srcset]), div) {
+  z-index: 1;
+}
+
+/* The name on a line of its own where the tile is narrow. */
+@media (max-width: 1560px) {
+  .hp-logos li:not(.is-game) h3 {
+    flex: 1 0 100%;
+  }
+}
+
+@media (max-width: 1000px) {
+  .hp-logos > ul {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .hp-logos .is-game {
+    grid-area: auto / 1 / auto / -1;
+    min-height: 56vw;
+  }
+
+  .hp-logos li:not(.is-game) {
+    min-height: 280px;
+  }
+}
+
+@media (max-width: 700px) {
+  .hp-logos > ul {
+    grid-template-columns: 1fr;
+  }
+
+  .hp-logos .is-game {
+    min-height: 80vw;
+  }
+
+  .hp-logos h3 {
+    flex: 1 0 100%;
+  }
+}

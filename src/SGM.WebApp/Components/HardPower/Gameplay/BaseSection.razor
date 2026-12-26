@@ -1,7 +1,8 @@
 <section id="base" class="gp-base">
   <HpHeading Title="Base and supplies" Lead="@GameplayBase.Lead" Class="gp-head" />
 
-  <HpCompare Old="@GameShots.Find("base-building")" OldLabel="Under construction" New="@GameShots.Find("base-ready")" NewLabel="Finished" />
+  <HpCompare Old="@(GameShots.Find("base-building") with { Version = "Under construction" })"
+             New="@(GameShots.Find("base-ready") with { Version = "Finished" })" />
   <p class="gp-base-note">@GameplayBase.SliderText</p>
 
   <h3 class="gp-sub">Where supplies come from</h3>

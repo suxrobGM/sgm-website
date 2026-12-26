@@ -8,23 +8,23 @@
       <ArsenalRack Class="type" />
     }
     <p class="ar-nothing" data-nothing hidden>
-      No unit or building fits this filter. <button type="button" class="hp-button hp-cut" data-reset>Show everything</button>
+      No unit or building fits this filter. <HpButton data-reset>Show everything</HpButton>
     </p>
     <p class="ar-more">
       Paratroopers, barrages and other help from off the map are support powers.
       <HpLink Href="hardpower/combat#support" Text="Support powers" />
     </p>
   </div>
-  <aside class="ar-bench" aria-label="Details" data-bench>
+  <aside class="ar-bench hp-scripted" aria-label="Details" data-bench>
     <div class="ar-bench-inner" data-bench-inner>
       <div class="ar-bench-sheet" data-bench-sheet></div>
       <div class="ar-bench-steps">
-        <button type="button" class="hp-button hp-cut" data-turn="-1" aria-label="Previous" aria-keyshortcuts="ArrowLeft"><HpIcon Name="previous" /></button>
-        <button type="button" class="hp-button hp-cut" data-turn="1" aria-label="Next" aria-keyshortcuts="ArrowRight"><HpIcon Name="next" /></button>
+        <HpButton data-turn="-1" aria-label="Previous" aria-keyshortcuts="ArrowLeft"><HpIcon Name="previous" /></HpButton>
+        <HpButton data-turn="1" aria-label="Next" aria-keyshortcuts="ArrowRight"><HpIcon Name="next" /></HpButton>
         <p aria-live="off"><span class="hp-hidden" data-spoken></span> <span data-place></span></p>
-        <button type="button" class="hp-button hp-cut ar-bench-close" data-close><HpIcon Name="close" /> Close</button>
+        <HpButton Class="ar-bench-close" data-close><HpIcon Name="close" /> Close</HpButton>
       </div>
     </div>
   </aside>
-  <dialog class="ar-dialog" aria-label="Details" data-bench-dialog></dialog>
+  <dialog class="ar-dialog hp-whole" aria-label="Details" data-bench-dialog></dialog>
 </section>

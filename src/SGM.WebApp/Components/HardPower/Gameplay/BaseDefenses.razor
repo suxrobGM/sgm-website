@@ -4,14 +4,13 @@
     @foreach (var defense in GameplayBase.Defenses)
     {
       <li>
-        <figure class="is-usa">
-          <HpCard Name="@defense.UsaCard" />
-          <figcaption>@defense.Usa</figcaption>
-        </figure>
-        <figure class="is-russia">
-          <HpCard Name="@defense.RussiaCard" />
-          <figcaption>@defense.Russia</figcaption>
-        </figure>
+        @foreach (var entry in new[] { defense.Usa, defense.Russia }.Select(GameArsenal.Find))
+        {
+          <figure class="is-@entry.Side">
+            <HpCard Name="@entry.CardPath" />
+            <figcaption>@entry.Name</figcaption>
+          </figure>
+        }
         <div>
           <h4>@defense.Name</h4>
           <p>@GameText.KeepNames(defense.Text)</p>

@@ -1,0 +1,73 @@
+.hp-opening {
+  height: var(--view);
+  min-height: 540px;
+  overflow: hidden;
+}
+
+.hp-opening .hp-loop {
+  --shade: linear-gradient(to top, rgb(10 12 14 / 0.92), rgb(10 12 14 / 0.55) 38%, transparent 72%);
+  position: absolute;
+  inset: var(--nav) 0 0;
+}
+
+.hp-opening-title {
+  position: absolute;
+  inset: auto var(--edge) clamp(28px, 6vh, 72px);
+  display: grid;
+  grid-template-columns: auto minmax(20rem, 27rem);
+  justify-content: space-between;
+  align-items: end;
+  gap: 40px;
+}
+
+.hp-opening-title h1 img {
+  width: min(45vw, 80vh, 940px);
+}
+
+.hp-opening-title p {
+  margin-bottom: 1.5rem;
+  color: var(--bright);
+  font: 600 clamp(1.25rem, 1.75vw, 1.625rem) / 1.35 var(--head);
+}
+
+/* Black bars open around the first shot. */
+@media (prefers-reduced-motion: no-preference) {
+  .hp-opening .hp-loop {
+    --shut: 34% 0;
+    animation: hp-open 1.4s cubic-bezier(0.7, 0, 0.15, 1) both;
+  }
+
+  /* The opening fades to black behind the page. */
+  @supports (animation-timeline: view()) {
+    .hp-opening .hp-loop > * {
+      animation: hp-out linear both;
+      animation-timeline: view();
+      animation-range: exit 20% exit 90%;
+    }
+  }
+}
+
+@keyframes hp-out {
+  to {
+    filter: brightness(0);
+    scale: 1.08;
+  }
+}
+
+/* The same part of the clip that the phone picture shows. */
+@media (max-width: 700px) {
+  .hp-opening video {
+    object-position: 67% 50%;
+  }
+}
+
+@media (max-width: 940px) {
+  .hp-opening-title {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .hp-opening-title h1 img {
+    width: min(100%, 70vh);
+  }
+}

@@ -1,0 +1,214 @@
+/* What nobody sees is almost black. The lit copy of the ground is cut to the view of the scout. */
+.gp-ground {
+  --grass: #29323a;
+  --soil: #161c21;
+  --clay: #11161a;
+  --rock: #0c1013;
+  --tree: #11161a;
+  --tree-light: #171d22;
+  --wall: #1b2127;
+  --roof: #14191d;
+  margin-top: 8px;
+}
+
+.gp-ground svg {
+  display: block;
+  width: 100%;
+}
+
+.gp-land.is-lit {
+  --grass: #a39a62;
+  --soil: #6a5a41;
+  --clay: #40382c;
+  --rock: #1d1c1a;
+  --tree: #4c5a38;
+  --tree-light: #6f7f4c;
+  --wall: #b7ae9b;
+  --roof: #7c4434;
+}
+
+.gp-land-ground {
+  fill: var(--grass);
+}
+
+.gp-land-ground.is-1 {
+  fill: var(--soil);
+}
+
+.gp-land-ground.is-2 {
+  fill: var(--clay);
+}
+
+.gp-land-ground.is-3 {
+  fill: var(--rock);
+}
+
+.gp-land-trees {
+  fill: var(--tree);
+}
+
+.gp-land-trees .is-light {
+  fill: var(--tree-light);
+}
+
+.gp-land-house {
+  fill: var(--wall);
+}
+
+.gp-land-house .is-roof {
+  fill: var(--roof);
+}
+
+.gp-land-house .is-window {
+  fill: var(--black);
+}
+
+.gp-ground-own,
+.gp-ground-scout {
+  fill: #c2a575;
+}
+
+.gp-ground-enemy {
+  fill: #7b8258;
+}
+
+.gp-ground .is-shade {
+  fill: rgb(10 12 14 / 0.62);
+}
+
+.gp-ground .is-wire {
+  fill: none;
+  stroke: #7b8258;
+}
+
+.gp-ground-sign path {
+  fill: var(--russia-dark);
+  stroke: var(--russia);
+  stroke-width: 2;
+}
+
+.gp-ground-sign.is-own path {
+  fill: var(--usa-dark);
+  stroke: var(--usa);
+}
+
+.gp-ground text {
+  fill: var(--bright);
+  font: 600 19px var(--head);
+  text-anchor: middle;
+}
+
+.gp-ground-jam path {
+  fill: rgb(208 106 85 / 0.06);
+  stroke: var(--russia);
+  stroke-width: 2;
+  stroke-dasharray: 3 8;
+}
+
+.gp-ground-jam text {
+  fill: var(--russia);
+}
+
+.gp-ground-blast {
+  opacity: 0;
+}
+
+.gp-ground-blast .is-smoke {
+  fill: #75655a;
+}
+
+.gp-ground-blast .is-fire {
+  fill: var(--ember);
+}
+
+.gp-ground-blast .is-core {
+  fill: #ffe3b0;
+}
+
+/* With the script an enemy only shows while a scout sees it. */
+.gp-ground[data-live] .gp-ground-enemy:not(.is-seen, .is-hit) > :is(.gp-ground-shape, .gp-ground-sign),
+.gp-ground-enemy.is-hit .gp-ground-sign {
+  visibility: hidden;
+}
+
+.gp-ground-enemy.is-hit {
+  fill: #050607;
+}
+
+/* The mast comes down. */
+[data-kind="jammer"].is-hit .gp-ground-shape {
+  transform: scale(-1, 0.3);
+}
+
+.gp-ground-enemy.is-hit .is-wire,
+.gp-ground-jam.is-off,
+.gp-ground[data-live] .gp-ground-scout:not(.is-current) {
+  display: none;
+}
+
+.gp-ground [data-shells] path {
+  stroke: var(--bright);
+  stroke-width: 3;
+  stroke-dasharray: 0.09 2;
+  stroke-dashoffset: 0.09;
+}
+
+.gp-ground-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  padding: 0 var(--edge);
+}
+
+/* The slider lies below the scene and is as wide, so its handle stands under the scout. */
+.gp-ground-controls input {
+  --rail: 2px;
+  --wide: 34px;
+  --high: 30px;
+  --handle: linear-gradient(90deg, var(--text) 50%, var(--ember) 0);
+  --shape: polygon(45% 0, 45% 100%, 0 62%, 0 38%, 45% 0, 55% 0, 55% 100%, 100% 62%, 100% 38%, 55% 0);
+  flex: none;
+  width: 100vw;
+  height: 44px;
+  margin: 0 calc(var(--edge) * -1);
+}
+
+.gp-ground-choice {
+  display: flex;
+  gap: 4px;
+}
+
+.gp-ground-choice [aria-pressed="true"] {
+  background: var(--text);
+  color: var(--black);
+  outline-color: var(--black);
+}
+
+.gp-ground-controls p {
+  flex: 1;
+  min-width: 18rem;
+  min-height: 3.2em;
+  align-content: center;
+  padding-left: 16px;
+  color: var(--bright);
+}
+
+/* The drawing is as wide as the page, so its letters shrink with it. */
+@media (min-width: 701px) and (max-width: 1100px) {
+  .gp-ground text {
+    font-size: 28px;
+  }
+}
+
+@media (max-width: 700px) {
+  .gp-ground-controls p {
+    order: 1;
+    min-width: 100%;
+    padding: 0;
+  }
+
+  .gp-ground-controls [data-reset] {
+    order: 2;
+  }
+}

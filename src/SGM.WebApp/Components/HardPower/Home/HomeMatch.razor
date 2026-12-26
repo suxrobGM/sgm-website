@@ -1,12 +1,12 @@
-@* home-match.js pins one screen and cuts from scene to scene. Without it the scenes stand below each other. *@
+@* home/match.js pins one screen and cuts from scene to scene. Without it the scenes stand below each other. *@
 <section id="match" class="hp-match">
   <HpHeading Title="How a match goes" Class="is-screen" />
-  <div class="hp-scenes" data-scenes style="--scenes: @GameStart.Scenes.Length">
+  <div class="hp-scenes" data-scenes style="--scenes: @HomePage.Scenes.Length">
     <div class="hp-scenes-screen">
-      @foreach (var scene in GameStart.Scenes)
+      @foreach (var scene in HomePage.Scenes)
       {
         <article class="hp-scene">
-          <HpLoop Name="@scene.Clip" Poster="@scene.Poster" />
+          <HpLoop Name="@scene.Clip" Poster="@scene.Poster" Class="hp-shade" />
           <div class="hp-scene-text">
             <h3>@scene.Title</h3>
             <p>@scene.Text</p>
@@ -14,8 +14,8 @@
           </div>
         </article>
       }
-      <div class="hp-scenes-index" data-index hidden>
-        @foreach (var scene in GameStart.Scenes)
+      <div class="hp-scenes-index hp-scripted" data-index>
+        @foreach (var scene in HomePage.Scenes)
         {
           <button type="button">@scene.Title</button>
         }

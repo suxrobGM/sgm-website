@@ -1,20 +1,20 @@
 @* Radio buttons pick the class, so it works without a script and the arrow keys come for free. *@
-<section id="arsenal" class="hp-arsenal">
-  <div class="hp-arsenal-head">
+<section id="arsenal" class="hp-section hp-arsenal">
+  <div class="hp-head hp-arsenal-head">
     <HpHeading Title="Arsenal" Lead="Both armies fill the same roles with different equipment." />
     <HpLink Href="hardpower/arsenal" Text="All units and buildings" />
   </div>
   <fieldset class="hp-classes">
     <legend class="hp-hidden">Unit class</legend>
-    @for (var i = 0; i < GameUnits.Classes.Length; i++)
+    @for (var i = 0; i < HomeUnits.Classes.Length; i++)
     {
-      var unitClass = GameUnits.Classes[i];
+      var unitClass = HomeUnits.Classes[i];
       var id = $"class-{i}";
       <input type="radio" name="class" id="@id" checked="@(i == 0)" />
       <label for="@id">@unitClass.Name</label>
       <div class="hp-pair">
-        <HpUnitCard Unit="unitClass.Usa" />
-        <HpUnitCard Unit="unitClass.Russia" />
+        <HomeUnitCard Unit="unitClass.Usa" />
+        <HomeUnitCard Unit="unitClass.Russia" />
       </div>
     }
   </fieldset>

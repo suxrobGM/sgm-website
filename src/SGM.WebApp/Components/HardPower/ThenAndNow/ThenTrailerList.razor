@@ -1,13 +1,17 @@
-@* Links to the old videos. then-trailers.js plays them in place, so nothing loads before a click. *@
+@* Links to the old videos. shared/trailer.js plays them in place, without sound at first. *@
 <div>
   <h3 class="hp-hidden">@Version</h3>
   @foreach (var trailer in Trailers)
   {
+    var file = $"video/hardpower/archive/{trailer.File}.mp4";
     <figure class="hp-film">
-      <a href="@($"video/hardpower/archive/{trailer.File}.mp4")" data-film="@($"{trailer.Title}, {Version}")">
+      <a href="@file">
         <HpShot Name="@trailer.Picture.Name" Folder="@trailer.Picture.Folder" Alt="@trailer.Picture.Caption" Sizes="(max-width: 700px) 70vw, 45vw" />
         <span class="hp-film-play hp-cut"><HpIcon Name="play" /> <strong>@trailer.Title</strong> <span>@trailer.Length</span></span>
       </a>
+      <template data-trailer>
+        <video src="@file" controls autoplay muted playsinline aria-label="@($"{trailer.Title}, {Version}")"></video>
+      </template>
       <HpLabel Text="@Version" />
       <figcaption>@trailer.Text</figcaption>
     </figure>

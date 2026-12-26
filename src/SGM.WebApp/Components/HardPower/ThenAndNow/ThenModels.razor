@@ -1,29 +1,30 @@
-@* One slider moves the edge on all studio pictures. then-models.js also lets the pointer do it. *@
-<section id="models" class="hp-models" data-models>
-  <div class="hp-models-head">
+@* One slider moves the edge on all studio pictures, see shared/compare.js. then-and-now/models.js also lets the pointer do it. *@
+<section id="models" class="hp-section hp-models" data-compare>
+  <div class="hp-head hp-models-head">
     <HpHeading Title="The models" Lead="The older vehicles had plain, boxy hulls. Today's have more hatches, mirrors, racks and tools." />
-    <div class="hp-models-slider">
-      <span aria-hidden="true">@GameThenAndNow.LaterVersion</span>
-      <input type="range" min="0" max="100" value="50" aria-label="Edge between the older and today's studio pictures" />
-      <span aria-hidden="true">@GameThenAndNow.TodayVersion</span>
+    <div class="hp-models-slider hp-scripted">
+      <span aria-hidden="true">@ThenAndNowPage.LaterVersion</span>
+      <input class="hp-range" type="range" min="0" max="100" value="50" aria-label="Edge between the older and today's studio pictures" />
+      <span aria-hidden="true">@ThenAndNowPage.TodayVersion</span>
     </div>
   </div>
   <ul class="hp-models-all">
-    @foreach (var model in GameThenAndNow.Models)
+    @foreach (var model in ThenAndNowPage.Models)
     {
+      var entry = GameArsenal.Find(model.Entry);
       <li class="hp-model">
-        <img src="@Old(model)" alt="@($"{model.Name}, older studio picture")" width="400" height="400" loading="lazy" decoding="async" />
-        <HpCard Name="@model.New" Alt="@($"{model.Name}, today's studio picture")" />
-        <h3>@model.Name</h3>
+        <img class="hp-fill" src="@Old(model)" alt="@($"{entry.Name}, older studio picture")" width="400" height="400" loading="lazy" decoding="async" />
+        <HpCard Name="@entry.CardPath" class="hp-fill" Alt="@($"{entry.Name}, today's studio picture")" />
+        <h3>@entry.Name</h3>
       </li>
     }
   </ul>
   <div class="hp-models-same">
     <p>These three look the same as before.</p>
     <ul>
-      @foreach (var model in GameThenAndNow.SameModels)
+      @foreach (var model in ThenAndNowPage.SameModels)
       {
-        <li><img src="@Old(model)" alt="" width="400" height="400" loading="lazy" decoding="async" /> @model.Name</li>
+        <li><img src="@Old(model)" alt="" width="400" height="400" loading="lazy" decoding="async" /> @GameArsenal.Find(model.Entry).Name</li>
       }
     </ul>
   </div>

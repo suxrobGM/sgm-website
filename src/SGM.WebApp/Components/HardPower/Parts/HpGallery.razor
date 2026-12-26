@@ -1,18 +1,18 @@
-@* A strip of pictures that scrolls sideways. gallery.js opens them large; without it each one is a link to the file. *@
+@* A strip of pictures that scrolls sideways. shared/gallery.js opens them large; without it each one is a link to the file. *@
 <div class="hp-gallery" data-gallery>
   <ul class="hp-gallery-strip" tabindex="0" aria-label="@Name">
     @foreach (var shot in Shots)
     {
       <li>
-        <a href="@shot.File" data-caption="@shot.Caption" data-version="@shot.Version">
+        <a class="hp-picture" href="@shot.File" data-caption="@shot.Caption" data-version="@shot.Version">
           <HpShot Name="@shot.Name" Folder="@shot.Folder" Alt="@shot.Caption" Sizes="(max-width: 700px) 70vw, 50vw" />
         </a>
       </li>
     }
   </ul>
-  <div class="hp-gallery-steps" hidden>
-    <button type="button" class="hp-button hp-cut" data-step="-1" aria-label="Scroll back"><HpIcon Name="previous" /></button>
-    <button type="button" class="hp-button hp-cut" data-step="1" aria-label="Scroll on"><HpIcon Name="next" /></button>
+  <div class="hp-gallery-steps hp-scripted">
+    <HpButton data-step="-1" aria-label="Scroll back"><HpIcon Name="previous" /></HpButton>
+    <HpButton data-step="1" aria-label="Scroll on"><HpIcon Name="next" /></HpButton>
   </div>
   <HpViewer Name="@Name" />
 </div>

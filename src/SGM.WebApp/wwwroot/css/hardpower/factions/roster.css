@@ -1,0 +1,45 @@
+.fc-roster {
+  padding: calc(var(--gap) * 0.8) var(--edge) 0;
+}
+
+.fc-roster h3 {
+  font-size: clamp(2.5rem, 4vw, 4.5rem);
+  line-height: 0.9;
+}
+
+.fc-roster ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(clamp(104px, 7.4vw, 150px), 1fr));
+  margin-bottom: 32px;
+}
+
+.fc-roster strong {
+  display: block;
+  padding: 7px 8px 18px 0;
+  border-top: 2px solid color-mix(in srgb, var(--nation) 45%, var(--black));
+  font: 600 0.9375rem/1.25 var(--head);
+}
+
+.fc-roster a:hover strong {
+  border-color: var(--nation);
+  color: var(--bright);
+}
+
+/* Two rows that scroll sideways. */
+@media (max-width: 700px) {
+  .fc-roster ul {
+    grid-template-columns: none;
+    grid-template-rows: auto auto;
+    grid-auto-columns: 31vw;
+    grid-auto-flow: column;
+    margin-inline: calc(var(--edge) * -1);
+    padding-inline: var(--edge);
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: var(--edge);
+  }
+
+  .fc-roster li {
+    scroll-snap-align: start;
+  }
+}

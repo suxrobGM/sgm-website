@@ -1,0 +1,8 @@
+.hp-pictures {
+  padding-bottom: var(--gap);
+  scroll-margin-top: calc(var(--gap) * -1 - var(--nav));
+}
+
+.hp-pictures-head {
+  padding: calc(var(--gap) * 1.2) var(--edge) clamp(32px, 6vh, 64px);
+}

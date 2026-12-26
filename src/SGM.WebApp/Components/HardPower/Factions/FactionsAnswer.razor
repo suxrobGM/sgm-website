@@ -3,7 +3,7 @@
     @foreach (var entry in Answer.Entries.Select(GameArsenal.Find))
     {
       <li>
-        <a href="@entry.Link">
+        <a class="hp-shade" href="@entry.Link">
           <HpEntryPicture Entry="entry" />
           <strong>@GameText.KeepNames(entry.Name)</strong>
         </a>

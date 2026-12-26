@@ -1,0 +1,13 @@
+@* CSS rules for a choice whose options come from data: each one shows its own part. Raw markup, because Razor would encode the rules. *@
+@((MarkupString)$"<style media=\"{Media}\">{string.Join('\n', Rules.Select(rule => $"{rule.When} {rule.Show} {{ display: block }}"))}</style>")
+
+@code {
+
+  /// <summary>The selector that is true for a choice, and the part it shows. The stylesheet hides all parts.</summary>
+  [Parameter, EditorRequired]
+  public required IEnumerable<(string When, string Show)> Rules { get; set; }
+
+  [Parameter]
+  public string Media { get; set; } = "all";
+
+}

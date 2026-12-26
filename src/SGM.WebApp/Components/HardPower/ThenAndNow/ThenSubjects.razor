@@ -1,6 +1,6 @@
-<section id="subjects" class="hp-subjects" data-gallery>
+<section id="subjects" class="hp-section hp-wide hp-subjects" data-gallery>
   <HpHeading Title="Side by side" Lead="Old and new pictures of one subject. Each one opens large." />
-  @foreach (var subject in GameThenAndNow.Subjects)
+  @foreach (var subject in ThenAndNowPage.Subjects)
   {
     <article id="@subject.Id" class="hp-subject @subject.Layout">
       <div class="hp-subject-text">

@@ -1,11 +1,11 @@
 <section id="pictures" class="hp-pictures">
-  <div class="hp-pictures-head">
+  <div class="hp-head hp-pictures-head">
     <HpHeading Title="Then and now" Lead="The Bradley in an older picture of the game, and in the same spot today." />
     <HpLink Href="hardpower/then-and-now" Text="More old and new pictures" />
   </div>
-  <HpCompare Old="Bradley.Old" OldLabel="Then" New="Bradley.New" NewLabel="Now" />
+  <HpCompare Old="@(Bradley.Old with { Version = "Then" })" New="@(Bradley.New with { Version = "Now" })" />
 
-  <div class="hp-pictures-head">
+  <div class="hp-head hp-pictures-head">
     <HpHeading Title="Screenshots" />
     <HpLink Href="hardpower/media" Text="All screenshots" />
   </div>
@@ -14,6 +14,6 @@
 
 @code {
 
-  private static readonly GameSpot Bradley = GameThenAndNow.Spots[0];
+  private static readonly GameSpot Bradley = ThenAndNowPage.Spots[0];
 
 }

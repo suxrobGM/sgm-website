@@ -1,21 +1,21 @@
-@* The black bar at the bottom: a button for all moving pictures, the chapters and how far the page is. Needs player-bar.js. *@
-<div class="hp-player" data-player hidden>
+@* The black bar at the bottom: a button for all moving pictures, the chapters and how far the page is. Needs shared/player-bar.js. *@
+<div class="hp-player hp-scripted" data-player>
   <button type="button" class="hp-player-motion" data-motion-toggle aria-pressed="false" aria-label="Stop moving pictures">
     <HpIcon Name="pause" /><HpIcon Name="play" />
   </button>
   <nav class="hp-player-chapters" aria-label="Chapters">
-    @foreach (var chapter in Chapters)
+    @foreach (var chapter in Page.Chapters)
     {
-      <a href="@($"{Path}#{chapter.Id}")" data-part="@chapter.Id"><span>@chapter.Name</span></a>
+      <a href="@($"{Page.Route}#{chapter.Id}")" data-part="@chapter.Id"><span>@chapter.Name</span></a>
     }
   </nav>
   <button type="button" class="hp-player-now" popovertarget="hp-chapters">
     <span class="hp-hidden">Chapters, now</span> <span data-now></span> <HpIcon Name="previous" />
   </button>
   <nav id="hp-chapters" class="hp-chapters" aria-label="All chapters" popover>
-    @foreach (var chapter in Chapters)
+    @foreach (var chapter in Page.Chapters)
     {
-      <a href="@($"{Path}#{chapter.Id}")">@chapter.Name</a>
+      <a href="@($"{Page.Route}#{chapter.Id}")">@chapter.Name</a>
     }
   </nav>
 </div>
@@ -23,9 +23,6 @@
 @code {
 
   [Parameter, EditorRequired]
-  public required string Path { get; set; }
-
-  [Parameter, EditorRequired]
-  public required GameChapter[] Chapters { get; set; }
+  public required GamePage Page { get; set; }
 
 }

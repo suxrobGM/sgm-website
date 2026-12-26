@@ -1,0 +1,80 @@
+.hp-loop {
+  position: relative;
+  overflow: hidden;
+  background: var(--coal);
+}
+
+.hp-loop :is(img, video) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hp-loop video {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+
+.hp-loop video.is-playing {
+  opacity: 1;
+}
+
+/* The black that rises over a picture, for the words on it. The box around the picture sets it as --shade. */
+.hp-shade {
+  position: relative;
+}
+
+.hp-shade::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--shade);
+}
+
+/* Fills the box around it. */
+.hp-fill {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+
+/* Words on the lower edge of a picture. */
+.hp-words {
+  position: absolute;
+  inset: auto var(--edge) 0;
+  z-index: 1;
+}
+
+/* A link into the arsenal: the studio picture of the entry, and its name below. */
+.hp-entry {
+  --light: 0.85;
+  position: relative;
+  display: block;
+  text-decoration: none;
+}
+
+.hp-entry > img {
+  width: 100%;
+  filter: brightness(var(--light));
+  transition: filter 0.15s;
+}
+
+.hp-entry:is(:hover, :focus-visible) {
+  --light: 1.2;
+}
+
+/* The next picture would cover an outline, so the ring lies over it. */
+.hp-entry:focus-visible {
+  outline: none;
+}
+
+.hp-entry:focus-visible::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  z-index: 1;
+  border: 3px solid var(--bright);
+}

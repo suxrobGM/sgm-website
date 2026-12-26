@@ -1,0 +1,41 @@
+@* Texts: Data/HardPower/Combat/CombatArmor.cs. combat/armor.js drives the attacker around the Abrams and lights up the side it hits. *@
+<section id="armor" class="gp-armor">
+  <HpHeading Title="Armor" Lead="@CombatArmor.Lead" Class="is-large gp-head" />
+
+  <div data-armor data-side="side">
+    <div class="gp-armor-field" data-field>
+      <div class="gp-armor-tank">
+        <img src="@Tank" alt="An M1A2 Abrams from above" width="526" height="1400" loading="lazy" />
+        <span class="gp-armor-lit" style="mask-image: url(@Tank), var(--sector)"></span>
+      </div>
+      <div class="gp-armor-shot" data-shot>
+        <i></i>
+        <img class="gp-armor-hit" src="images/hardpower/gameplay/armor-hit.webp" alt="" width="200" height="200" loading="lazy" />
+        <img class="gp-armor-attacker" src="images/hardpower/gameplay/armor-t90m.webp" alt="" width="284" height="760" loading="lazy" />
+      </div>
+      <input type="range" min="-180" max="180" value="-52" step="4" class="hp-fill hp-scripted"
+             aria-label="Direction the shot comes from, in degrees from the front" />
+    </div>
+    <p class="gp-armor-hint hp-scripted">@CombatArmor.Hint</p>
+    <dl class="gp-armor-sides">
+      @foreach (var side in CombatArmor.Sides)
+      {
+        <div data-side="@side.Id">
+          <dt>@side.Name</dt>
+          <dd>@side.Text</dd>
+        </div>
+      }
+    </dl>
+  </div>
+
+  <div class="gp-armor-facts hp-shade">
+    <HpShot Name="tank-explosion" />
+    <HpFacts Facts="CombatArmor.Facts" Class="hp-words" />
+  </div>
+</section>
+
+@code {
+
+  private const string Tank = "images/hardpower/gameplay/armor-abrams.webp";
+
+}

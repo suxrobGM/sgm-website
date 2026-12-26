@@ -6,12 +6,12 @@
       @foreach (var rule in GameplayFront.Rules)
       {
         <div>
-          <dt><HpCard Name="@($"neutral/{rule.Icon}")" />@rule.Name</dt>
+          <dt><HpCard Name="@rule.Card" />@rule.Name</dt>
           <dd>@rule.Text</dd>
         </div>
       }
     </dl>
-    <p id="front-hint" class="gp-front-hint">The blue units can be moved with the mouse, a finger or the arrow keys.</p>
+    <p id="front-hint" class="gp-front-hint hp-scripted">The blue units can be moved with the mouse, a finger or the arrow keys.</p>
   </div>
   <FrontMap />
 
@@ -20,7 +20,7 @@
     @foreach (var point in GameplayFront.Strategic)
     {
       <li>
-        <HpCard Name="@($"neutral/{point.Badge}")" />
+        <HpCard Name="@point.Card" />
         <h4>@point.Name</h4>
         <p>@point.Text</p>
         <p>@point.WeakSpot</p>

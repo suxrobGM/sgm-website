@@ -1,0 +1,47 @@
+@* Texts: Data/HardPower/Combat/CombatStrikes.cs. One view of a base, cut into four moments. Radio buttons open one of them. *@
+<section id="strikes" class="gp-strikes">
+  <div class="gp-strikes-head">
+    <HpHeading Title="Nuclear strikes" />
+    <p class="gp-lead">@CombatStrikes.Lead</p>
+    <fieldset class="gp-strikes-rule">
+      <legend>Nuclear strikes in this match</legend>
+      <label><input class="hp-fill" type="radio" name="strikes" value="on" checked /> On</label>
+      <label><input class="hp-fill" type="radio" name="strikes" value="off" /> Off</label>
+    </fieldset>
+  </div>
+
+  <fieldset class="gp-moments">
+    <legend class="hp-hidden">Moment of the strike</legend>
+    @for (var i = 0; i < CombatStrikes.Moments.Length; i++)
+    {
+      var moment = CombatStrikes.Moments[i];
+      <label class="hp-shade">
+        <input class="hp-fill" type="radio" name="moment" value="@i" />
+        <HpShot Name="@moment.Shot" />
+        <span>
+          <strong>@moment.Name</strong>
+          <small>@moment.Text</small>
+        </span>
+      </label>
+    }
+    <p class="gp-moments-off">@CombatStrikes.Off</p>
+  </fieldset>
+
+  <div class="gp-strikes-facts">
+    <div>
+      <h3 class="gp-sub">Answers to a strike</h3>
+      <HpFacts Facts="CombatStrikes.Answers" />
+    </div>
+    <ul>
+      @foreach (var site in CombatStrikes.Sites)
+      {
+        var entry = GameArsenal.Find(site.Entry);
+        <li class="is-@entry.Side">
+          <HpCard Name="@entry.CardPath" />
+          <h4>@entry.Name</h4>
+          <p>@site.Text</p>
+        </li>
+      }
+    </ul>
+  </div>
+</section>

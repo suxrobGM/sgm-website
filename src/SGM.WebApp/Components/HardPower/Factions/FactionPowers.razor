@@ -12,11 +12,11 @@
       var rank = $"Rank {i + 1}";
       <div class="fc-rank" role="radiogroup" aria-label="@rank">
         <p>@rank</p>
-        @foreach (var power in (SupportPower[])[Ranks[i].First, Ranks[i].Second])
+        @foreach (var power in Ranks[i])
         {
           <label class="fc-power hp-cut">
-            <input type="radio" name="@($"{Story.Faction.Slug}-{i}")" />
-            <HpCard Name="@($"neutral/{power.Icon}")" />
+            <input class="hp-fill" type="radio" name="@($"{Story.Faction.Slug}-{i}")" />
+            <HpCard Name="@power.Card" />
             <strong>@power.Name</strong>
             <span>@power.Text</span>
           </label>
@@ -31,6 +31,6 @@
   [Parameter, EditorRequired]
   public required FactionStory Story { get; set; }
 
-  private SupportRank[] Ranks => GameplaySupport.Trees.First(tree => tree.Faction == Story.Faction).Ranks;
+  private IconFact[][] Ranks => CombatSupport.Trees.First(tree => tree.Faction == Story.Faction).Ranks;
 
 }

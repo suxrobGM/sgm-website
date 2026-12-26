@@ -1,0 +1,12 @@
+<img src="@Faction.Flag" alt="" width="240" height="160" loading="@(Eager ? null : "lazy")" />
+
+@code {
+
+  [Parameter, EditorRequired]
+  public required GameFaction Faction { get; set; }
+
+  /// <summary>For a flag in the first view.</summary>
+  [Parameter]
+  public bool Eager { get; set; }
+
+}

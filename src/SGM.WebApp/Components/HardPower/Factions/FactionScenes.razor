@@ -2,10 +2,10 @@
 <div class="fc-scenes">
   @foreach (var scene in Story.Scenes)
   {
-    <article class="fc-scene">
-      <HpShot Name="@scene.Shot" />
-      <div>
-        <h3>@scene.Title</h3>
+    <article class="fc-scene hp-shade">
+      <HpShot Name="@scene.Shot" Class="hp-fill" />
+      <div class="hp-words">
+        <h3>@scene.Name</h3>
         <p>@GameText.KeepNames(scene.Text)</p>
       </div>
     </article>

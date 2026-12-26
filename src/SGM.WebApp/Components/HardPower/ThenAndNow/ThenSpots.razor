@@ -1,20 +1,18 @@
-@* One place at a time, chosen with the buttons in then-spots.js. Without scripts all of them stand below each other. *@
-<section id="same-spot" class="hp-spots" data-spots>
-  <HpHeading Title="The same spot" Lead="An old and a new picture of one place. The slider moves the edge between them." />
-  <div>
-    <div class="hp-spots-index" role="group" aria-label="Places">
-      @foreach (var spot in GameThenAndNow.Spots)
-      {
-        <button type="button">@spot.Name</button>
-      }
-    </div>
-    @foreach (var spot in GameThenAndNow.Spots)
+@* One place at a time. Radio buttons pick it, so it needs no script. *@
+<section id="same-spot" class="hp-section hp-wide hp-spots">
+  <HpHeading Class="hp-head" Title="The same spot" Lead="An old and a new picture of one place. The slider moves the edge between them." />
+  <fieldset>
+    <legend class="hp-hidden">Place</legend>
+    @foreach (var (i, spot) in ThenAndNowPage.Spots.Index())
     {
-      <article class="hp-spot @(spot == GameThenAndNow.Spots[0] ? "is-shown" : null)">
-        <HpCompare Old="spot.Old" OldLabel="@spot.Old.Version" New="spot.New" NewLabel="@spot.New.Version" />
-        <h3>@spot.Name</h3>
+      <label>
+        <input type="radio" name="spot" value="@i" checked="@(i == 0)" />
+        @spot.Name
+      </label>
+      <article>
+        <HpCompare Old="spot.Old" New="spot.New" />
         <HpFacts Facts="spot.Changes" />
       </article>
     }
-  </div>
+  </fieldset>
 </section>

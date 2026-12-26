@@ -1,0 +1,28 @@
+.hp-unit {
+  --cut: 16px;
+  display: flex;
+  flex-direction: column;
+  background: var(--plate);
+}
+
+.hp-unit > img {
+  width: 100%;
+  aspect-ratio: 6 / 5;
+}
+
+.hp-unit > div {
+  flex: 1;
+  padding: 1.25rem 1.5rem 1.75rem;
+  border-top: 3px solid var(--nation);
+}
+
+.hp-unit .hp-label {
+  margin-left: -0.6em;
+  background: none;
+  color: var(--nation);
+}
+
+.hp-unit h3 {
+  margin: 0.15rem 0 0.5rem;
+  font-size: clamp(1.25rem, 2vw, 1.75rem);
+}

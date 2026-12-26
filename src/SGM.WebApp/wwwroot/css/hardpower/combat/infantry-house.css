@@ -1,0 +1,101 @@
+.gp-house {
+  display: grid;
+  grid-template-columns: min(52vw, 100svh - 220px) minmax(0, 1fr);
+  gap: clamp(32px, 5vw, 96px);
+  align-items: center;
+  padding: var(--gap) var(--edge) var(--gap) 0;
+}
+
+.gp-house-view {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3px;
+}
+
+.gp-house[data-live] .gp-house-view {
+  aspect-ratio: 1;
+  background: var(--coal);
+}
+
+.gp-house[data-live] :is(img, video) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  visibility: hidden;
+}
+
+.gp-house[data-state="0"] img:nth-child(1),
+.gp-house[data-state="1"] img:nth-child(2),
+.gp-house[data-state="2"] img:nth-child(3),
+.gp-house video.is-ready {
+  visibility: visible;
+}
+
+.gp-house:not([data-live]) video {
+  display: none;
+}
+
+.gp-house figcaption {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding-left: var(--edge);
+  font: 600 1.0625rem/1.3 var(--head);
+}
+
+.gp-house figcaption span:nth-of-type(2) {
+  text-align: center;
+}
+
+.gp-house figcaption span:nth-of-type(3) {
+  text-align: right;
+}
+
+.gp-house input {
+  --rail: 3px;
+  --wide: 30px;
+  --high: 40px;
+  --handle: var(--ember);
+  --shape: polygon(8px 0, 22px 0, 100% 8px, 100% 32px, 22px 100%, 8px 100%, 0 32px, 0 8px);
+  grid-column: 1 / -1;
+  height: 56px;
+}
+
+.gp-house-text > p {
+  max-width: 34rem;
+  margin: 1rem 0 2rem;
+  color: var(--bright);
+  font-size: 1.1875rem;
+}
+
+.gp-house-text dl > div {
+  display: grid;
+  grid-template-columns: 7.5rem 1fr;
+  gap: 16px;
+  max-width: 40rem;
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+}
+
+.gp-house-text dt {
+  color: var(--bright);
+}
+
+@media (max-width: 900px) {
+  .gp-house {
+    grid-template-columns: 1fr;
+    padding-inline: 0;
+  }
+
+  .gp-house figcaption,
+  .gp-house-text {
+    padding-inline: var(--edge);
+  }
+}
+
+@media (max-width: 700px) {
+  .gp-house-text dl > div {
+    grid-template-columns: 6rem 1fr;
+  }
+}

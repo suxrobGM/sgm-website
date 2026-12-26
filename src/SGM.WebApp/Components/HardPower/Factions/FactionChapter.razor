@@ -1,12 +1,28 @@
 @* One nation from its title to its launch site. *@
 <section id="@Story.Faction.Slug" class="fc-chapter is-@Story.Faction.Slug">
-  <FactionTitle Story="Story" />
+  <div class="fc-title">
+    <HpLoop Name="@Story.Reel" Poster="@Story.Poster" Class="hp-fill hp-shade" />
+    <div class="fc-title-text hp-words">
+      <h2>@Story.Faction.Name</h2>
+      <p>@Story.Faction.Text</p>
+    </div>
+  </div>
   <FactionScenes Story="Story" />
   <FactionOwnList Story="Story" />
-  <FactionFacts Story="Story" />
+  <div class="fc-facts">
+    <HpShot Name="@Story.BaseShot" Sizes="(max-width: 900px) 70vw, 50vw" />
+    <HpFacts Facts="@([new("Weak side", Story.Weakness), new("Supplies", Story.Economy), new("The base", Story.Base)])" />
+  </div>
   <FactionRoster Story="Story" />
   <FactionPowers Story="Story" />
-  <FactionStrike Story="Story" />
+  <div class="fc-strike hp-shade">
+    <HpShot Name="@Story.Strike.Shot" Class="hp-fill" />
+    <div class="hp-words">
+      <h3>@Story.Strike.Name</h3>
+      <p>@Story.Strike.Text</p>
+      <HpLink Href="hardpower/combat#strikes" Text="Nuclear strikes" />
+    </div>
+  </div>
 </section>
 
 @code {

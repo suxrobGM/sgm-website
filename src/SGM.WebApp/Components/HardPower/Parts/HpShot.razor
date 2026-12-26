@@ -1,9 +1,9 @@
 @* A picture in two sizes, from images/hardpower/shots unless Folder is set. The caption is the alt text unless Alt is set. *@
 <img class="@Class"
      src="@Path(null)"
-     srcset="@Path("-960") 960w, @Path(null) 1920w"
+     srcset="@Path($"-{Width / 2}") @(Width / 2)w, @Path(null) @(Width)w"
      sizes="@Sizes"
-     width="1920" height="1080"
+     width="@Width" height="@Height"
      alt="@(Alt ?? GameShots.Find(Name).Caption)"
      loading="@(Eager ? "eager" : "lazy")"
      fetchpriority="@(Eager ? "high" : null)"
@@ -22,6 +22,13 @@
   /// <summary>How wide the picture stands. The small file is sharp enough across a phone, and 70vw picks it there.</summary>
   [Parameter]
   public string Sizes { get; set; } = "100vw";
+
+  /// <summary>Size of the large file. The small one is half as wide.</summary>
+  [Parameter]
+  public int Width { get; set; } = 1920;
+
+  [Parameter]
+  public int Height { get; set; } = 1080;
 
   [Parameter]
   public string? Alt { get; set; }

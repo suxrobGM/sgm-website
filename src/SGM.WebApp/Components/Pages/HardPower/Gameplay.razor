@@ -1,11 +1,10 @@
 @page "/hardpower/gameplay"
 @using SGM.WebApp.Components.HardPower.Gameplay
+@using SGM.WebApp.Data.HardPower.Gameplay
 
-@* Texts: Data/HardPower/Gameplay*.cs. *@
-<HpPage Title="@GameplayStart.Title" Description="@GameplayStart.Description" Path="@GameplayStart.Path"
-        Image="images/og/hardpower-gameplay.jpg" ImageAlt="A tank battle at night with the interface of Hard Power"
-        Styles="Styles" Scripts="Scripts" Chapters="GameplayStart.Chapters">
-  <GameplayOpening Title="Gameplay" Lead="@GameplayStart.Lead" Path="@GameplayStart.Path" Topics="GameplayStart.Topics"
+@* Texts: Data/HardPower/Gameplay/, one file for each section. *@
+<HpPage Page="GameplayPage.Page" Styles="Styles" Scripts="Scripts">
+  <HpTopicsOpening Page="GameplayPage.Page" Lead="@GameplayPage.Lead" Topics="GameplayPage.Topics"
                    Loop="battle" Alt="A tank battle at night with the interface on" />
   <MatchSection />
   <BaseSection />
@@ -19,11 +18,12 @@
 
   private static readonly string[] Styles =
   [
-    "gameplay-parts", "gameplay-opening", "gameplay-match", "gameplay-base", "gameplay-base-plan", "gameplay-front",
-    "gameplay-scouting", "gameplay-plans", "gameplay-modes",
+    "shared/topics", "shared/topics-opening", "gameplay/match", "gameplay/base", "gameplay/base-plan",
+    "gameplay/front", "gameplay/front-map", "gameplay/scouting", "gameplay/scouting-ground",
+    "gameplay/plans", "gameplay/plans-map", "gameplay/modes",
   ];
 
   private static readonly string[] Scripts =
-    ["gameplay-opening", "gameplay-match", "gameplay-front", "gameplay-scouting", "gameplay-plans", "gameplay-modes"];
+    ["gameplay/match", "gameplay/front", "gameplay/scouting", "gameplay/plans", "gameplay/modes"];
 
 }

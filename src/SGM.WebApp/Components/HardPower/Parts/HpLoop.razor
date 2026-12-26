@@ -1,8 +1,8 @@
-@* A silent loop from video/hardpower over a still picture. loops.js loads and plays it near the view. *@
+@* A silent loop from video/hardpower over a still picture. shared/loops.js loads and plays it near the view. *@
 <div class="hp-loop @Class">
   @if (Poster is not null)
   {
-    <HpShot Name="@Poster" Alt="@Alt" Sizes="@Sizes" />
+    <HpShot Name="@Poster" Sizes="@Sizes" />
   }
   @ChildContent
   <video data-loop="@($"video/hardpower/{Name}.mp4")" muted loop playsinline preload="none"
@@ -22,10 +22,6 @@
   /// <summary>A picture of its own instead of <see cref="Poster"/>.</summary>
   [Parameter]
   public RenderFragment? ChildContent { get; set; }
-
-  /// <summary>The caption of the picture unless set.</summary>
-  [Parameter]
-  public string? Alt { get; set; }
 
   [Parameter]
   public string Sizes { get; set; } = "100vw";

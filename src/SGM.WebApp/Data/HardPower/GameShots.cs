@@ -1,13 +1,13 @@
 namespace SGM.WebApp.Data.HardPower;
 
 /// <param name="Name">File name without the extension.</param>
-/// <param name="Kinds">Slugs of the filters on the media page that show it, from GameMedia.Kinds.</param>
+/// <param name="Kinds">Slugs of the filters on the media page that show it, from MediaPage.Kinds.</param>
 public sealed record GameShot(string Name, string Caption, params string[] Kinds)
 {
     /// <summary>Folder in images/hardpower.</summary>
     public string Folder { get; init; } = "shots";
 
-    /// <summary>Set on the page that compares old and new pictures.</summary>
+    /// <summary>The label on the picture where two or more versions stand side by side.</summary>
     public string? Version { get; init; }
 
     /// <summary>What stays in view when the picture is cut narrow, in percent from the left.</summary>
@@ -81,6 +81,8 @@ public static class GameShots
         new("apache-over-village", "An Apache helicopter and an F-35A fly over a village", "aircraft", "battle"),
     ];
 
+    private static readonly Dictionary<string, GameShot> ByName = All.ToDictionary(shot => shot.Name);
+
     /// <summary>Pictures on the start page.</summary>
     public static readonly GameShot[] Start = Array.ConvertAll(
     [
@@ -88,5 +90,5 @@ public static class GameShots
         "tank-attack", "drone-dive", "javelin", "strategic-strike", "jets-over-roofs", "bridge-crossing",
     ], Find);
 
-    public static GameShot Find(string name) => All.First(shot => shot.Name == name);
+    public static GameShot Find(string name) => ByName[name];
 }

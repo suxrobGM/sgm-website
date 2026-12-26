@@ -1,29 +1,24 @@
-@* Two pictures of the same view. compare.js moves the edge between them with the slider. *@
+@* Two pictures of the same view. shared/compare.js moves the edge between them with the slider. *@
 <figure class="hp-compare" data-compare>
   <div>
     <HpShot Name="@Old.Name" Folder="@Old.Folder" Alt="@Old.Caption" />
-    <HpLabel Text="@OldLabel" />
+    <HpLabel Text="@Old.Version" />
   </div>
   <div class="hp-compare-new">
     <HpShot Name="@New.Name" Folder="@New.Folder" Alt="@New.Caption" />
-    <HpLabel Text="@NewLabel" />
+    <HpLabel Text="@New.Version" />
   </div>
-  <input type="range" min="0" max="100" value="50" aria-label="@($"Edge between {OldLabel.ToLowerInvariant()} and {NewLabel.ToLowerInvariant()}")" />
-  <span class="hp-compare-edge" aria-hidden="true"></span>
+  <input class="hp-fill hp-scripted" type="range" min="0" max="100" value="50" aria-label="@($"Edge between {Old.Version?.ToLowerInvariant()} and {New.Version?.ToLowerInvariant()}")" />
+  <span class="hp-compare-edge hp-scripted" aria-hidden="true"></span>
 </figure>
 
 @code {
 
+  /// <summary>Both need a Version, which is the label on the picture.</summary>
   [Parameter, EditorRequired]
   public required GameShot Old { get; set; }
 
   [Parameter, EditorRequired]
   public required GameShot New { get; set; }
-
-  [Parameter, EditorRequired]
-  public required string OldLabel { get; set; }
-
-  [Parameter, EditorRequired]
-  public required string NewLabel { get; set; }
 
 }

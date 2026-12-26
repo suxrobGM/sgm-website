@@ -1,0 +1,99 @@
+.hp-trailer {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: #000;
+  overflow: hidden;
+}
+
+.hp-trailer > a {
+  height: 100%;
+}
+
+/* Stands below the logo in the picture and is as wide as it. */
+.hp-trailer-play {
+  --cut: 12px;
+  position: absolute;
+  top: 78%;
+  right: 3.2%;
+  left: 65.7%;
+  display: flex;
+  align-items: center;
+  gap: 0.8em;
+  padding: 1.1em 1.3em;
+  background: var(--ember);
+  color: var(--black);
+  font: 700 clamp(1rem, 1.6vw, 1.75rem) / 1 var(--head);
+  transition: background-color 0.12s;
+}
+
+.hp-trailer-play .hp-icon {
+  width: 1.4em;
+  height: 1.4em;
+}
+
+.hp-trailer-play time {
+  margin-left: auto;
+  font: 500 0.75em/1 var(--mono);
+}
+
+.hp-trailer > a:hover .hp-trailer-play {
+  background: var(--bright);
+}
+
+.hp-trailer iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* Wider than the picture. The logo in it stays whole, and the button keeps its place below the logo. */
+.hp-trailer.is-wide {
+  aspect-ratio: auto;
+}
+
+.hp-trailer.is-wide img {
+  object-position: 50% 100%;
+}
+
+@media (min-width: 901px) {
+  .hp-trailer.is-wide .hp-trailer-play {
+    top: auto;
+    bottom: 3.6vw;
+  }
+}
+
+@media (max-width: 900px) {
+  .hp-trailer-play {
+    --cut: 8px;
+    inset: auto auto 14px 14px;
+    padding: 0.8em 1em;
+  }
+
+  .hp-trailer-play time {
+    display: none;
+  }
+}
+
+/* The picture opens to its full width while it scrolls in. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .hp-trailer.is-opening:has(a) {
+      --shut: 24% 30%;
+      animation: hp-open linear both;
+      animation-timeline: view();
+      animation-range: entry 10% entry 80%;
+    }
+
+    .hp-trailer.is-opening img {
+      animation: hp-pull-back linear both;
+      animation-timeline: view();
+      animation-range: entry 10% entry 80%;
+    }
+  }
+}
+
+@keyframes hp-pull-back {
+  from {
+    scale: 1.35;
+  }
+}

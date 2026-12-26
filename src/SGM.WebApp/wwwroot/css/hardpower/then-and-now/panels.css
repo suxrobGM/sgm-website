@@ -1,0 +1,109 @@
+/* The top of the page: the title in one line on black, and the panels below it. */
+.hp-then-opening {
+  display: flex;
+  flex-direction: column;
+  min-height: var(--view);
+  padding-top: calc(var(--nav) + clamp(20px, 3.5vh, 40px));
+}
+
+.hp-then-opening .hp-heading {
+  row-gap: 12px;
+  padding: 0 var(--edge) clamp(20px, 3vh, 32px);
+}
+
+.hp-then-opening .hp-heading p {
+  max-width: 22rem;
+  margin: 0;
+}
+
+.hp-then-opening .hp-panels {
+  flex: 1;
+  min-height: 320px;
+}
+
+/* Every link with an old or new picture. */
+.hp-version {
+  background: var(--coal);
+}
+
+.hp-version > img {
+  object-position: var(--focus, 50%);
+}
+
+.hp-version .hp-label {
+  position: absolute;
+  bottom: 14px;
+  left: 14px;
+  font-size: 1rem;
+}
+
+.hp-panels {
+  --cols: 1fr 1.15fr 2.3fr;
+  --step: clamp(28px, 4.2vw, 76px);
+  display: grid;
+  grid-template-columns: var(--cols);
+  height: clamp(360px, 72vh, 820px);
+  background: var(--text);
+  transition: grid-template-columns 0.45s cubic-bezier(0.3, 0, 0.1, 1);
+}
+
+.hp-panels:has(> :nth-child(1):is(:hover, :focus-visible)) {
+  --cols: 2.3fr 0.8fr 1fr;
+}
+
+.hp-panels:has(> :nth-child(2):is(:hover, :focus-visible)) {
+  --cols: 0.7fr 2.3fr 1fr;
+}
+
+/* The left edge has the notch of the H. The light ground shows as a line between two panels. */
+.hp-panels > * + * {
+  margin-left: calc(var(--step) * -1 + 4px);
+  clip-path: polygon(var(--step) 0, 100% 0, 100% 100%, 0 100%, 0 68%, var(--step) 46%);
+}
+
+.hp-panels > * + * .hp-label {
+  left: 20px;
+}
+
+/* The narrow panels are as wide as a short label here. */
+@media (min-width: 701px) and (max-width: 900px) {
+  .hp-panels .hp-label {
+    font: 600 0.9375rem/1.5 var(--head);
+  }
+}
+
+@media (max-width: 700px) {
+  .hp-then-opening .hp-heading p {
+    max-width: none;
+  }
+
+  .hp-panels {
+    grid-template-columns: none;
+    grid-template-rows: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.6fr);
+    height: 150vw;
+  }
+
+  .hp-then-opening {
+    height: var(--view);
+    min-height: 580px;
+  }
+
+  .hp-then-opening .hp-panels {
+    min-height: 0;
+  }
+
+  .hp-panels > :not(:last-child) .hp-label {
+    bottom: 32px;
+  }
+
+  .hp-panels > * + * {
+    margin: -24px 0 0;
+    clip-path: polygon(0 0, 46% 0, 60% 28px, 100% 28px, 100% 100%, 0 100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hp-panels {
+    transition: none;
+  }
+}

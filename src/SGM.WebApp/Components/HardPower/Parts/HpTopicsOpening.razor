@@ -1,0 +1,50 @@
+@* The title of a page over a running battle, and the contents of the page. The screen shows the picture of the topic under the pointer. *@
+<section id="opening" class="gp-opening">
+  <div class="gp-screen hp-shade">
+    <HpLoop Name="@Loop" Class="hp-fill">
+      <img src="@($"video/hardpower/{Loop}.webp")" width="1280" height="720" fetchpriority="high" alt="@Alt" />
+    </HpLoop>
+    @foreach (var topic in Topics)
+    {
+      <img class="hp-fill" data-topic="@topic.Id" src="@($"images/hardpower/{topic.Picture}-960.webp")" alt="" width="960" height="540" loading="lazy"
+           onload="this.dataset.loaded = true" />
+    }
+    <h1>@Page.Name</h1>
+  </div>
+  <div class="gp-contents">
+    <p>@Lead</p>
+    <nav aria-label="On this page">
+      @foreach (var topic in Topics)
+      {
+        <a href="@($"{Page.Route}#{topic.Id}")">@topic.Name</a>
+      }
+    </nav>
+  </div>
+</section>
+
+<HpShowWhen Rules="TopicRules" Media="(hover: hover)" />
+
+@code {
+
+  [Parameter, EditorRequired]
+  public required GamePage Page { get; set; }
+
+  [Parameter, EditorRequired]
+  public required string Lead { get; set; }
+
+  /// <summary>Clip in video/hardpower with a picture of its first frame beside it.</summary>
+  [Parameter, EditorRequired]
+  public required string Loop { get; set; }
+
+  [Parameter, EditorRequired]
+  public required string Alt { get; set; }
+
+  [Parameter, EditorRequired]
+  public required GameTopic[] Topics { get; set; }
+
+  private IEnumerable<(string, string)> TopicRules => Topics.Select(topic =>
+    ($".gp-opening:is(:has({Link(topic)}:hover), :not(:has(nav a:hover)):has({Link(topic)}:focus-visible))", $"[data-topic={topic.Id}]"));
+
+  private static string Link(GameTopic topic) => $"nav a[href$=\"#{topic.Id}\"]";
+
+}

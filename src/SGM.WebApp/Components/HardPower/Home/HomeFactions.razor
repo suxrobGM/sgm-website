@@ -1,5 +1,5 @@
 @* Two pictures share one front line. The side under the pointer pushes it. *@
-<section id="factions" class="hp-factions">
+<section id="factions" class="hp-section hp-wide hp-factions">
   <HpHeading Title="Factions" />
   <div class="hp-front">
     <HomeFactionSide Faction="GameFactions.Usa" />
@@ -12,7 +12,7 @@
       {
         <li>
           <a href="@faction.Link">
-            <img src="@faction.Flag" alt="" width="240" height="160" loading="lazy" />
+            <HpFlag Faction="faction" />
             <strong>@faction.Name</strong>
             <span>@faction.Text</span>
           </a>

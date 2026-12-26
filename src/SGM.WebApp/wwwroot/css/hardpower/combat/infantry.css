@@ -1,0 +1,81 @@
+.gp-infantry-view,
+.gp-antitank {
+  --shade: linear-gradient(to top, rgb(10 12 14 / 0.95), rgb(10 12 14 / 0.72) 32%, transparent 66%);
+}
+
+.gp-infantry-view .hp-loop {
+  height: min(100svh, 60vw);
+  min-height: 600px;
+}
+
+.gp-infantry-view .hp-heading {
+  bottom: 48px;
+}
+
+.gp-infantry-view .hp-heading p {
+  color: var(--bright);
+}
+
+.gp-cover {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 64vw;
+  gap: clamp(32px, 4vw, 72px);
+  align-items: end;
+  padding: 0 0 var(--gap) var(--edge);
+}
+
+.gp-cover dl {
+  margin-top: 1.25rem;
+}
+
+.gp-cover dl > div {
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+}
+
+.gp-antitank img {
+  width: 100%;
+  height: min(86svh, 52vw);
+  min-height: 520px;
+}
+
+.gp-antitank > div {
+  bottom: 48px;
+  max-width: 38rem;
+  color: var(--bright);
+}
+
+.gp-antitank p {
+  margin-top: 0.75rem;
+}
+
+@media (max-width: 900px) {
+  .gp-cover {
+    grid-template-columns: 1fr;
+    padding-inline: 0;
+  }
+
+  .gp-cover img {
+    order: -1;
+  }
+
+  .gp-cover > div {
+    padding-inline: var(--edge);
+  }
+}
+
+@media (max-width: 700px) {
+  .gp-infantry-view .hp-loop {
+    height: 88svh;
+  }
+
+  /* The gunner in the window. */
+  .gp-infantry-view .hp-loop :is(img, video) {
+    object-position: 74% 50%;
+  }
+
+  .gp-antitank img {
+    height: 80svh;
+    object-position: 38% 50%;
+  }
+}

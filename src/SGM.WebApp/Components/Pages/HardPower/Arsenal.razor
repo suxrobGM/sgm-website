@@ -1,10 +1,9 @@
 @page "/hardpower/arsenal"
 @using SGM.WebApp.Components.HardPower.Arsenal
+@using SGM.WebApp.Data.HardPower.Arsenal
 
-@* Texts: Data/HardPower/Arsenal*.cs. *@
-<HpPage Title="@GameArsenal.Title" Description="@GameArsenal.Description" Path="@GameArsenal.Path"
-        Image="images/og/hardpower-arsenal.jpg" ImageAlt="An Abrams tank leads a column down a forest road"
-        Styles="Styles" Scripts="Scripts" Chapters="GameArsenal.Chapters">
+@* Texts: Data/HardPower/Arsenal/. *@
+<HpPage Page="ArsenalPage.Page" Styles="Styles" Scripts="Scripts">
   <ArsenalOpening />
   <ArsenalArmory />
   <ArsenalStops />
@@ -15,10 +14,10 @@
 
   private static readonly string[] Styles =
   [
-    "arsenal-opening", "arsenal-armory", "arsenal-filter", "arsenal-rack", "arsenal-sheet", "arsenal-bench", "arsenal-stops",
-    "arsenal-threats",
+    "arsenal/opening", "arsenal/armory", "arsenal/filter", "arsenal/rack", "arsenal/sheet", "arsenal/bench",
+    "arsenal/stops", "arsenal/threats",
   ];
 
-  private static readonly string[] Scripts = ["arsenal-filter", "arsenal-bench", "arsenal-stops"];
+  private static readonly string[] Scripts = ["arsenal/filter", "arsenal/bench", "arsenal/stops"];
 
 }

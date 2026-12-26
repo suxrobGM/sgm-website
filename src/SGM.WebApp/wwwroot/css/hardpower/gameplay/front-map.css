@@ -1,0 +1,175 @@
+.gp-front > .gp-front-map {
+  grid-column: 2;
+}
+
+.gp-front-sheet {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 10 / 9;
+  background: var(--coal);
+}
+
+/* The sign over a unit in the game: a plate with cut corners for the own side, an octagon for the enemy. */
+.gp-tag,
+.gp-point {
+  position: absolute;
+  top: calc(var(--y) * 1%);
+  left: calc(var(--x) * 1%);
+  translate: -50% -50%;
+}
+
+.gp-tag {
+  --side: var(--usa);
+  --cut: 20%;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 2.875rem;
+  height: 2.875rem;
+}
+
+.gp-tag::before,
+.gp-tag::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--side);
+}
+
+.gp-tag::after {
+  inset: 2px;
+  background: var(--usa-dark);
+}
+
+.gp-tag.is-russia {
+  --side: var(--russia);
+  --cut: 29%;
+  width: 2.625rem;
+  height: 2.625rem;
+}
+
+.gp-tag.is-russia::after {
+  background: var(--russia-dark);
+}
+
+.gp-tag img {
+  position: relative;
+  z-index: 1;
+  width: 1.875rem;
+  pointer-events: none;
+}
+
+.gp-tag.is-russia img {
+  width: 1.5625rem;
+}
+
+button.gp-tag {
+  cursor: grab;
+  touch-action: none;
+}
+
+button.gp-tag:is(:hover, .is-held, :focus-visible) {
+  --side: var(--bright);
+}
+
+button.gp-tag.is-held {
+  z-index: 3;
+  cursor: grabbing;
+}
+
+/* The badge of a point that infantry captures, with a rim in the color of its holder. */
+.gp-point {
+  --side: var(--line-strong);
+  z-index: 1;
+  width: 2.375rem;
+}
+
+.gp-point[data-side="usa"] {
+  --side: var(--usa);
+}
+
+.gp-point[data-side="russia"] {
+  --side: var(--russia);
+}
+
+.gp-point::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--side);
+  mask: url("../../../images/hardpower/cards/neutral/point_fuel_rim.webp") center / contain;
+}
+
+.gp-point.is-taken {
+  --side: var(--bright);
+}
+
+.gp-front-share {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: 60px;
+  padding-right: var(--edge);
+  font: 600 1.0625rem/1 var(--head);
+}
+
+.gp-front-share b {
+  display: inline-block;
+  min-width: 2.4em;
+  color: var(--usa);
+}
+
+.gp-front-share b[data-side="russia"] {
+  color: var(--russia);
+  text-align: right;
+}
+
+.gp-front-share i {
+  flex: 1;
+  height: 4px;
+  background: linear-gradient(90deg, var(--usa) calc(var(--usa-share, 50) * 1%), var(--russia) 0);
+}
+
+.gp-front-share .hp-button {
+  min-height: 44px;
+  margin-left: 8px;
+}
+
+@media (max-width: 1000px) {
+  .gp-front-map {
+    margin-top: 24px;
+  }
+
+  .gp-front-share {
+    padding-left: var(--edge);
+  }
+}
+
+@media (max-width: 700px) {
+  .gp-front-share {
+    flex-wrap: wrap;
+    gap: 14px;
+    height: auto;
+    padding-top: 16px;
+  }
+
+  .gp-front-share span:last-of-type {
+    margin-left: auto;
+  }
+
+  .gp-front-share i {
+    order: 1;
+    flex: 0 0 100%;
+  }
+
+  .gp-front-share .hp-button {
+    order: 2;
+    margin-left: 0;
+  }
+}
+
+@media (scripting: none) {
+  .gp-front-map button {
+    pointer-events: none;
+  }
+}

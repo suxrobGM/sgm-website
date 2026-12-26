@@ -1,0 +1,171 @@
+.ar-filter {
+  position: sticky;
+  top: var(--top);
+  align-self: start;
+  display: grid;
+  gap: 14px;
+  padding-top: 20px;
+  transition: top 0.3s cubic-bezier(0.6, 0, 0.2, 1);
+}
+
+.ar-filter label {
+  display: block;
+  cursor: pointer;
+  outline: none;
+}
+
+.ar-sides {
+  display: grid;
+  gap: 4px;
+}
+
+.ar-sides span {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 12px;
+  background: var(--plate);
+  font: 600 1rem/1 var(--head);
+  transition: background-color 0.12s;
+}
+
+.ar-sides img {
+  width: 27px;
+}
+
+.ar-sides label:hover span {
+  background: var(--line);
+  color: var(--bright);
+}
+
+.ar-sides input:checked + span {
+  background: var(--line);
+  color: var(--bright);
+  box-shadow: inset 3px 0 var(--ember);
+}
+
+.ar-find input {
+  width: 100%;
+  height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 0;
+  background: none;
+  color: var(--bright);
+  font: 400 1.0625rem/1 var(--body);
+}
+
+.ar-find input::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
+.ar-find input:hover {
+  border-color: var(--muted);
+}
+
+/* The same stencil list as on the start page. */
+.ar-classes span {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 38px;
+  color: var(--muted);
+  font: 900 2rem/38px var(--display);
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: color 0.12s;
+}
+
+.ar-classes small {
+  font: 600 1rem/1 var(--head);
+}
+
+.ar-classes label:hover span,
+.ar-classes input:checked + span {
+  color: var(--text);
+}
+
+.ar-classes input:checked + span {
+  box-shadow: -14px 0 var(--black), -17px 0 var(--ember);
+}
+
+.ar-classes label.is-empty {
+  opacity: 0.45;
+}
+
+.ar-filter input:focus-visible + span {
+  outline: 3px solid var(--bright);
+  outline-offset: 2px;
+}
+
+/* On smaller screens the classes run along the top and stay there. The rest scrolls away. */
+@media (max-width: 1199px) {
+  .ar-filter {
+    display: contents;
+  }
+
+  .ar-sides {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .ar-classes {
+    grid-column: 1 / -1;
+    position: sticky;
+    top: var(--top);
+    z-index: 5;
+    display: flex;
+    gap: 22px;
+    height: var(--strip);
+    margin: 8px calc(var(--edge) * -1) 20px;
+    padding-inline: var(--edge);
+    overflow-x: auto;
+    background: var(--black);
+    scrollbar-width: none;
+    transition: top 0.3s cubic-bezier(0.6, 0, 0.2, 1);
+  }
+
+  .ar-classes span {
+    gap: 6px;
+    min-height: 44px;
+    margin-top: 6px;
+    line-height: 44px;
+  }
+
+  .ar-classes input:checked + span {
+    box-shadow: inset 0 -3px var(--ember);
+  }
+
+  .ar-classes input:focus-visible + span {
+    outline-offset: -3px;
+  }
+}
+
+/* Without the numbers all of them fit in one row. A mouse could not push it sideways. */
+@media (min-width: 900px) and (max-width: 1199px) {
+  .ar-classes {
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .ar-classes span {
+    font-size: 2.05vw;
+  }
+
+  .ar-classes small {
+    display: none;
+  }
+}
+
+@media (max-width: 899px) {
+  .ar-find {
+    margin-top: 8px;
+  }
+
+  .ar-sides span {
+    justify-content: center;
+    padding: 0 4px;
+  }
+}

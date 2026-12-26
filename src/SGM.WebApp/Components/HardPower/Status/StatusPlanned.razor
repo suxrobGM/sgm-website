@@ -1,24 +1,24 @@
 @* The names are gray, since none of this is built yet. *@
-<section id="planned" class="hp-plans">
+<section id="planned" class="hp-section hp-plans">
   <HpHeading Title="Planned" Lead="None of this is in the game yet." />
   <ul>
-    @foreach (var plan in GameStatus.Plans)
+    @foreach (var plan in StatusPage.Plans)
     {
       <li>
         <h3>
-          @if (plan.Link is null)
+          @if (plan.Nation is null)
           {
             @plan.Name
           }
           else
           {
-            <a href="@plan.Link">@plan.Name</a>
+            <a href="@plan.Nation.Link">@plan.Name</a>
           }
         </h3>
         <p>
-          @if (plan.Flag is not null)
+          @if (plan.Nation is not null)
           {
-            <img src="@plan.Flag" alt="" width="240" height="160" loading="lazy" />
+            <HpFlag Faction="plan.Nation" />
           }
           @plan.Text
         </p>

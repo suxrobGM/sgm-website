@@ -12,7 +12,7 @@ public sealed record PlayableFaction(string Name, string Slug, string Text, stri
     : GameFaction(Name, Slug, Text)
 {
     /// <summary>The name in the middle of a sentence.</summary>
-    public string InText => Slug == "usa" ? "the United States" : Name;
+    public string InText => Slug == "usa" ? $"the {Name}" : Name;
 }
 
 public static class GameFactions

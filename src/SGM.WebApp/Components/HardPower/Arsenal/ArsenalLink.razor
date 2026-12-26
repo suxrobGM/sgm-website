@@ -7,13 +7,10 @@
 
 @code {
 
-  /// <summary>Id of the entry.</summary>
   [Parameter, EditorRequired]
-  public required string Id { get; set; }
+  public required ArsenalEntry Entry { get; set; }
 
   [Parameter, EditorRequired]
   public required string Text { get; set; }
-
-  private ArsenalEntry Entry => GameArsenal.Find(Id);
 
 }

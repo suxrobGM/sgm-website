@@ -1,19 +1,19 @@
-<section id="logos" class="hp-logos">
+<section id="logos" class="hp-section hp-wide hp-logos">
   <HpHeading Title="Logos" Lead="The letters are bone white with a transparent ground, so they need a dark picture or color behind them." />
   <ul>
-    @foreach (var logo in GameMedia.Logos)
+    @foreach (var logo in MediaPage.Logos)
     {
-      <li class="@logo.Class">
-        @if (logo.Class == "is-game")
+      <li class="@(logo.OnPicture ? "is-game hp-shade" : null)">
+        @if (logo.OnPicture)
         {
-          <HpShot Name="tank-line" Alt="" Sizes="66vw" />
+          <HpShot Name="tank-line" Class="hp-fill" Alt="" Sizes="66vw" />
         }
         <img src="@Path(logo, "webp")" alt="@logo.Name" width="@logo.Width" height="@logo.Height" loading="lazy" />
         <div>
           <h3>@logo.Name</h3>
           <span>@logo.Width x @logo.Height</span>
-          <a class="hp-button hp-cut" href="@Path(logo, "png")" download aria-label="@($"{logo.Name} as PNG")">PNG</a>
-          <a class="hp-button hp-cut" href="@Path(logo, "webp")" download aria-label="@($"{logo.Name} as WebP")">WebP</a>
+          <HpButton Href="@Path(logo, "png")" download aria-label="@($"{logo.Name} as PNG")">PNG</HpButton>
+          <HpButton Href="@Path(logo, "webp")" download aria-label="@($"{logo.Name} as WebP")">WebP</HpButton>
         </div>
       </li>
     }

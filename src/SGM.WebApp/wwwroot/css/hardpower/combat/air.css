@@ -1,0 +1,323 @@
+/* The title flies in the sky of the picture. The lower edge runs into the black below. */
+.gp-air-view {
+  --shade: linear-gradient(to top, var(--black), rgb(10 12 14 / 0.6) 18%, transparent 45%);
+}
+
+.gp-air-view > img {
+  width: 100%;
+  height: min(100svh, 62vw);
+  min-height: 620px;
+  object-position: 0 0;
+}
+
+.gp-air-view .hp-heading {
+  position: absolute;
+  inset: calc(var(--nav) + 2vh) var(--edge) calc(var(--bar) + 28px);
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.gp-air-view .hp-heading p {
+  color: var(--bright);
+}
+
+/* Five steps on one line. The jet moves along it. */
+.gp-sortie {
+  --time: 15s;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  padding: 28px var(--edge) var(--gap);
+}
+
+.gp-sortie > li {
+  padding: 30px 28px 0 0;
+  border-top: 2px solid var(--line-strong);
+}
+
+.gp-sortie h3 {
+  margin-bottom: 0.4rem;
+}
+
+.gp-sortie .gp-sortie-jet {
+  position: absolute;
+  top: 28px;
+  right: var(--edge);
+  left: var(--edge);
+  padding: 0;
+  border: 0;
+  animation: gp-jet var(--time) linear infinite;
+}
+
+.gp-sortie-jet img {
+  width: 44px;
+  rotate: 90deg;
+  translate: 0 calc(-50% - 1px);
+}
+
+@keyframes gp-jet {
+  0%,
+  8% {
+    translate: 0;
+  }
+
+  88%,
+  100% {
+    translate: 84% 0;
+  }
+}
+
+[data-motion="off"] .gp-sortie-jet {
+  animation: none;
+}
+
+.gp-roles {
+  --shade: linear-gradient(to left, rgb(10 12 14 / 0.94), rgb(10 12 14 / 0.8) 34%, transparent 62%);
+}
+
+.gp-roles img {
+  width: 100%;
+  height: min(92svh, 56vw);
+  min-height: 620px;
+}
+
+.gp-roles dl {
+  position: absolute;
+  top: 50%;
+  right: var(--edge);
+  z-index: 1;
+  width: min(30rem, 38vw);
+  translate: 0 -50%;
+}
+
+.gp-roles dl > div {
+  padding: 16px 0;
+}
+
+.gp-roles dl > div + div {
+  border-top: 1px solid rgb(233 230 221 / 0.22);
+}
+
+/* What flies in stands above, what can stop it below. Lines join the two. */
+.gp-defense {
+  padding: var(--gap) var(--edge);
+}
+
+.gp-defense > .gp-row {
+  margin-bottom: 32px;
+}
+
+.gp-threats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 3px;
+  margin-bottom: 30px;
+}
+
+.gp-threats label {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  height: clamp(150px, 17vw, 260px);
+  border-bottom: 4px solid var(--line-strong);
+  background: var(--coal);
+  cursor: pointer;
+}
+
+.gp-threats img {
+  object-position: 50% 45%;
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.gp-threats span {
+  position: relative;
+  padding: 0.6rem 1rem;
+  font: 700 clamp(1rem, 1.5vw, 1.375rem) / 1.2 var(--head);
+  text-shadow: 0 0 14px var(--black), 0 0 4px var(--black);
+  pointer-events: none;
+}
+
+.gp-threats label:hover img,
+.gp-threats label:has(:checked) img {
+  opacity: 1;
+}
+
+.gp-threats label:has(:checked) {
+  border-color: var(--ember);
+}
+
+.gp-threats label:has(:checked) span {
+  color: var(--bright);
+}
+
+.gp-threats label:has(:checked)::after {
+  content: "";
+  position: absolute;
+  top: calc(100% + 4px);
+  left: calc(50% - 1px);
+  width: 2px;
+  height: 30px;
+  background: var(--ember);
+}
+
+.gp-launchers {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0 clamp(8px, 1vw, 16px);
+  border-top: 2px solid var(--ember);
+}
+
+.gp-launchers li {
+  position: relative;
+  padding-top: 26px;
+}
+
+.gp-launchers li::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: calc(50% - 1px);
+  width: 2px;
+  height: var(--joined, 0);
+  background: var(--ember);
+  transition: height 0.18s ease-out;
+}
+
+.gp-launchers img {
+  width: 100%;
+  border-bottom: 3px solid var(--nation);
+  filter: var(--dim, grayscale(1) brightness(0.42));
+  transition: filter 0.18s;
+}
+
+.gp-launchers h4 {
+  margin: 0.75rem 0 0;
+  color: var(--name, var(--muted));
+  font: 700 1.0625rem/1.25 var(--head);
+}
+
+.gp-launchers p {
+  color: var(--muted);
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+
+/* What stops the picked threat lights up and is joined to the line above. */
+.gp-defense:has([value="Shells"]:checked) [data-hits*="Shells"],
+.gp-defense:has([value="Drones"]:checked) [data-hits*="Drones"],
+.gp-defense:has([value="Helicopters"]:checked) [data-hits*="Helicopters"],
+.gp-defense:has([value="Jets"]:checked) [data-hits*="Jets"] {
+  --joined: 26px;
+  --dim: none;
+  --name: var(--bright);
+}
+
+.gp-drones {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 62vw;
+  gap: clamp(32px, 4vw, 72px);
+  align-items: end;
+  padding: 0 0 var(--gap) var(--edge);
+}
+
+.gp-drones p {
+  margin-top: 1rem;
+}
+
+.gp-drones p + h3 {
+  margin-top: 2.25rem;
+}
+
+@media (max-width: 900px) {
+  .gp-sortie {
+    grid-template-columns: 1fr;
+  }
+
+  .gp-sortie > li {
+    padding: 14px 0;
+    border-width: 1px;
+  }
+
+  .gp-sortie .gp-sortie-jet {
+    display: none;
+  }
+
+  .gp-roles {
+    --shade: none;
+  }
+
+  .gp-roles img {
+    height: 60svh;
+    min-height: 0;
+  }
+
+  .gp-roles dl {
+    position: relative;
+    right: auto;
+    width: auto;
+    padding: 12px var(--edge) 0;
+    translate: none;
+  }
+
+  .gp-drones {
+    grid-template-columns: 1fr;
+    padding-left: 0;
+  }
+
+  .gp-launchers {
+    grid-template-columns: repeat(4, 1fr);
+    row-gap: 20px;
+  }
+
+  .gp-drones > div:first-child {
+    padding-inline: var(--edge);
+  }
+}
+
+@media (max-width: 700px) {
+  .gp-air-view > img {
+    height: 88svh;
+    object-position: 45% 0;
+  }
+
+  .gp-threats {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .gp-threats label:has(:checked)::after {
+    display: none;
+  }
+
+  .gp-launchers {
+    grid-template-columns: 1fr;
+    row-gap: 3px;
+    border: 0;
+  }
+
+  .gp-launchers li {
+    display: grid;
+    grid-template-columns: 84px 1fr;
+    align-content: center;
+    column-gap: 16px;
+    padding: 0;
+  }
+
+  .gp-launchers img {
+    grid-row: span 2;
+  }
+
+  .gp-launchers h4 {
+    align-self: end;
+    margin: 0;
+  }
+
+  .gp-launchers li::before {
+    left: 0;
+    z-index: 1;
+    width: 4px;
+    transition: none;
+  }
+}

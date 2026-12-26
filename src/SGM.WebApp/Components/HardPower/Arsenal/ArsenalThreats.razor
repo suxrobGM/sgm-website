@@ -1,4 +1,4 @@
-<section id="threats" class="ar-threats">
+<section id="threats" class="hp-section ar-threats">
   <HpHeading Title="Threats and answers" />
   <dl>
     @foreach (var threat in ArsenalAnswers.Threats)
@@ -11,10 +11,9 @@
             @foreach (var entry in threat.Entries.Select(GameArsenal.Find))
             {
               <li>
-                <a href="@entry.Link">
-                  <HpEntryPicture Entry="entry" Sizes="104px" Alt="@entry.Name" />
+                <HpEntry Entry="entry" Sizes="104px" Alt="@entry.Name">
                   <span aria-hidden="true">@entry.Name</span>
-                </a>
+                </HpEntry>
               </li>
             }
           </ul>

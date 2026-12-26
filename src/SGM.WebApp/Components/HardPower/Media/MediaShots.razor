@@ -1,9 +1,9 @@
-@* media-shots.js filters the pictures, gallery.js opens them large. Without scripts all of them show and link to the files. *@
-<section id="screenshots" class="hp-shots" data-gallery data-shots>
+@* media/shots.js filters the pictures, shared/gallery.js opens them large. Without scripts all of them show and link to the files. *@
+<section id="screenshots" class="hp-section hp-wide hp-shots" data-gallery data-shots>
   <HpHeading Title="Screenshots" Lead="All of them show the game as it is today, in 1920 x 1080." />
-  <div class="hp-shots-filter" role="group" aria-label="Show">
+  <div class="hp-shots-filter hp-scripted" role="group" aria-label="Show">
     <button type="button" data-kind="" aria-pressed="true">All <span>@GameShots.All.Length</span></button>
-    @foreach (var kind in GameMedia.Kinds)
+    @foreach (var kind in MediaPage.Kinds)
     {
       <button type="button" data-kind="@kind.Slug" aria-pressed="false">@kind.Name <span>@Count(kind)</span></button>
     }
@@ -12,7 +12,7 @@
     @foreach (var shot in GameShots.All)
     {
       <li data-kinds="@string.Join(' ', shot.Kinds)">
-        <a href="@shot.File" data-caption="@shot.Caption">
+        <a class="hp-picture" href="@shot.File" data-caption="@shot.Caption">
           <HpShot Name="@shot.Name" Alt="" Sizes="@($"(max-width: 700px) 70vw, {(shot == GameShots.All[^1] ? 100 : 66)}vw")" />
           <span>@GameText.KeepNames(shot.Caption)</span>
         </a>

@@ -1,0 +1,103 @@
+.ar-sheet {
+  --nation: var(--muted);
+}
+
+.ar-sheet h4 {
+  position: relative;
+  font: 900 clamp(2.75rem, 4.4vw, 5.5rem) / 0.86 var(--display);
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.ar-sheet-role {
+  margin-top: 8px;
+  color: var(--nation);
+  font: 600 1rem/1.4 var(--head);
+}
+
+.ar-sheet-text {
+  max-width: 38rem;
+  margin: 10px 0 14px;
+  line-height: 1.5;
+}
+
+.ar-sheet dl {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 24px;
+}
+
+.ar-sheet dl > div {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 7rem 1fr;
+  gap: 0 12px;
+  padding: 7px 0;
+  border-top: 1px solid var(--line);
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+/* Two short facts share a line. */
+.ar-sheet dl > .is-half {
+  grid-column: auto;
+  grid-template-columns: 1fr;
+  align-content: start;
+}
+
+.ar-sheet dt {
+  font: 600 1rem/1.45 var(--head);
+}
+
+.ar-sheet dd a:not(.ar-link) {
+  padding-block: 12px;
+  color: var(--bright);
+  text-decoration: underline 1px var(--muted);
+  text-underline-offset: 0.25em;
+}
+
+.ar-sheet dd a:not(.ar-link):hover {
+  text-decoration-color: var(--bright);
+}
+
+.ar-link {
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  gap: 0 12px;
+  align-items: center;
+  padding: 2px 0;
+  text-decoration: none;
+}
+
+.ar-link img {
+  grid-row: span 2;
+  width: 56px;
+  height: 46px;
+}
+
+.ar-link strong {
+  align-self: end;
+  color: var(--bright);
+  font: 600 1rem/1.3 var(--head);
+}
+
+.ar-link span {
+  align-self: start;
+  font-size: 0.9375rem;
+  line-height: 1.35;
+}
+
+.ar-link:hover strong {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+@media (max-width: 899px) {
+  .ar-sheet h4 {
+    font-size: min(15vw, 5rem);
+  }
+
+  .ar-sheet dl > div {
+    grid-template-columns: 1fr;
+  }
+}

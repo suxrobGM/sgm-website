@@ -1,0 +1,143 @@
+.gp-front {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) min(60vw, (100svh - 60px - var(--bar)) * 10 / 9);
+  column-gap: clamp(32px, 4vw, 72px);
+  padding-bottom: var(--gap);
+}
+
+.gp-front > * {
+  grid-column: 1 / -1;
+}
+
+.gp-front > .gp-front-text {
+  grid-column: 1;
+  display: flex;
+  flex-direction: column;
+  padding: var(--start) 0 12px var(--edge);
+}
+
+.gp-front-text .gp-lead {
+  margin: 1.5rem 0 auto;
+  padding-bottom: 1.5rem;
+}
+
+.gp-front-text dl > div {
+  display: grid;
+  grid-template-columns: 11.5rem 1fr;
+  gap: 16px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+  line-height: 1.45;
+}
+
+.gp-front-text dt {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  color: var(--bright);
+}
+
+.gp-front-text dt img {
+  width: 26px;
+}
+
+.gp-front-hint {
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+}
+
+.gp-points {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 32px clamp(20px, 2.5vw, 40px);
+  margin-top: 32px;
+  padding-inline: var(--edge);
+}
+
+.gp-points img {
+  width: 84px;
+  margin: 0 0 0.75rem -8px;
+}
+
+.gp-points p + p {
+  margin-top: 0.5rem;
+  color: var(--muted);
+}
+
+.gp-front > :is(.gp-sub, .gp-row) {
+  margin-top: var(--gap);
+  padding-inline: var(--edge);
+}
+
+/* One row, like a strip of negatives. */
+.gp-village {
+  display: grid;
+  grid-auto-columns: 1fr;
+  grid-auto-flow: column;
+  gap: 2px;
+  margin-top: 28px;
+  padding-inline: var(--edge);
+}
+
+.gp-village li {
+  overflow: hidden;
+}
+
+.gp-village span {
+  display: block;
+  padding: 10px 12px 0 0;
+  font: 600 0.9375rem/1.25 var(--head);
+}
+
+@media (max-width: 1280px) {
+  .gp-front-text dl > div {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+
+  .gp-front-text dd {
+    padding-left: 38px;
+  }
+}
+
+@media (max-width: 1200px) {
+  .gp-points {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .gp-village {
+    grid-auto-columns: 200px;
+    overflow-x: auto;
+    padding-bottom: 12px;
+    scrollbar-width: thin;
+  }
+}
+
+@media (max-width: 1000px) {
+  .gp-front {
+    display: block;
+  }
+
+  .gp-front > .gp-front-text {
+    padding-right: var(--edge);
+  }
+}
+
+@media (max-width: 700px) {
+  .gp-points {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .gp-points li {
+    display: grid;
+    grid-template-columns: 72px 1fr;
+    column-gap: 14px;
+  }
+
+  .gp-points img {
+    grid-row: span 3;
+    margin: 0;
+  }
+}

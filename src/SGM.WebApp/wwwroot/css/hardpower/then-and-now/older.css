@@ -1,0 +1,10 @@
+.hp-older {
+  padding-bottom: var(--gap);
+}
+
+/* The next picture shows at the edge of a phone. */
+@media (max-width: 700px) {
+  .hp-older .hp-gallery-strip {
+    --row: 23vw;
+  }
+}

@@ -1,11 +1,10 @@
 @page "/hardpower/combat"
-@using SGM.WebApp.Components.HardPower.Gameplay
+@using SGM.WebApp.Components.HardPower.Combat
+@using SGM.WebApp.Data.HardPower.Combat
 
-@* Texts: Data/HardPower/CombatStart.cs, and a Gameplay*.cs for each section. *@
-<HpPage Title="@CombatStart.Title" Description="@CombatStart.Description" Path="@CombatStart.Path"
-        Image="images/og/hardpower-combat.jpg" ImageAlt="Infantry holds a house against a tank in Hard Power"
-        Styles="Styles" Scripts="Scripts" Chapters="CombatStart.Chapters">
-  <GameplayOpening Title="Combat" Lead="@CombatStart.Lead" Path="@CombatStart.Path" Topics="CombatStart.Topics"
+@* Texts: Data/HardPower/Combat/, one file for each section. *@
+<HpPage Page="CombatPage.Page" Styles="Styles" Scripts="Scripts">
+  <HpTopicsOpening Page="CombatPage.Page" Lead="@CombatPage.Lead" Topics="CombatPage.Topics"
                    Loop="combat" Alt="An American column crosses a bridge while the hill behind it burns" />
   <InfantrySection />
   <ArmorSection />
@@ -19,11 +18,10 @@
 
   private static readonly string[] Styles =
   [
-    "gameplay-parts", "gameplay-opening", "gameplay-infantry", "gameplay-armor", "gameplay-artillery", "gameplay-air",
-    "gameplay-support", "gameplay-strikes",
+    "shared/topics", "shared/topics-opening", "combat/infantry", "combat/infantry-gun", "combat/infantry-house",
+    "combat/armor", "combat/artillery", "combat/air", "combat/support", "combat/strikes",
   ];
 
-  private static readonly string[] Scripts =
-    ["gameplay-opening", "gameplay-infantry", "gameplay-armor", "gameplay-artillery", "gameplay-support"];
+  private static readonly string[] Scripts = ["combat/infantry-gun", "combat/infantry-house", "combat/armor", "combat/artillery"];
 
 }

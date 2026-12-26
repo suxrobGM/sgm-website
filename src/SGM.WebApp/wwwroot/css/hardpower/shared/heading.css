@@ -1,0 +1,61 @@
+.hp-heading :is(h1, h2) {
+  font: 900 clamp(3.75rem, 9vw, 9.5rem) / 0.88 var(--display);
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.hp-heading p {
+  max-width: 34rem;
+  margin-top: 1.25rem;
+  font-size: 1.1875rem;
+}
+
+.hp-heading.is-large :is(h1, h2) {
+  font-size: clamp(4.5rem, 16vw, 17rem);
+}
+
+/* Two short lines across the whole page, for a title on a black screen. */
+.hp-heading.is-screen :is(h1, h2) {
+  font-size: 18.6vw;
+  text-wrap: wrap;
+}
+
+/* A title with its link or text at the right edge. */
+.hp-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 16px 40px;
+}
+
+/* A section with room above its title. A link to it scrolls most of the room away. Both are parts of --gap. */
+.hp-section {
+  --above: 1;
+  --kept: 0.2;
+  padding: calc(var(--gap) * var(--above)) var(--edge) 0;
+  scroll-margin-top: calc(var(--gap) * (var(--kept) - var(--above)) - var(--nav));
+}
+
+/* Its pictures reach both edges of the page. */
+.hp-wide {
+  padding-inline: 0;
+}
+
+.hp-wide > .hp-heading {
+  padding: 0 var(--edge) clamp(24px, 4vh, 40px);
+}
+
+@media (max-width: 700px) {
+  .hp-heading :is(h1, h2) {
+    line-height: 0.92;
+  }
+
+  .hp-heading.is-large :is(h1, h2) {
+    font-size: 25vw;
+  }
+
+  .hp-heading.is-screen :is(h1, h2) {
+    font-size: 34vw;
+  }
+}

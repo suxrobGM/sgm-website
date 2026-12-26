@@ -1,0 +1,18 @@
+@* The studio picture of a unit with its role and one or two sentences. *@
+<article class="hp-unit hp-cut is-@Entry.Side">
+  <HpCard Name="@Entry.CardPath" />
+  <div>
+    <HpLabel Text="@Entry.Role" />
+    <h3>@Entry.Name</h3>
+    <p>@Unit.Text</p>
+  </div>
+</article>
+
+@code {
+
+  [Parameter, EditorRequired]
+  public required GameUnit Unit { get; set; }
+
+  private ArsenalEntry Entry => GameArsenal.Find(Unit.Entry);
+
+}
