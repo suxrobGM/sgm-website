@@ -41,5 +41,10 @@ timeline.addEventListener("scroll", () => {
   if (narrow.matches) show(clamp(Math.floor((timeline.scrollLeft / strip.offsetWidth) * quarters), 0, quarters - 1));
 });
 
+// A turned tablet brings in the strip that scrolls, which starts at the moment on the desk.
+narrow.addEventListener("change", () => {
+  if (narrow.matches) timeline.scrollLeft = ((Number(slider.value) + 0.5) / quarters) * strip.offsetWidth;
+});
+
 section.toggleAttribute("data-live", true);
 show(narrow.matches ? 0 : perStage / 2);

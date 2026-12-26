@@ -23,14 +23,17 @@ export function createRing(svg, types) {
   const name = ring.querySelector("[data-name]");
   /** The middle of the ring, which keeps off the edges of the map. */
   let center = { x: 0, y: 0 };
-  /** Units of the map per pixel. The ring keeps its size on the screen. */
-  let scale = 1;
 
-  return { open, close, pick, highlight, getScale: () => scale };
+  return { open, close, pick, highlight, getScale };
+
+  /** Units of the map per pixel. The ring and the marks keep their size on the screen. @returns {number} */
+  function getScale() {
+    return Math.max(1 / svg.getScreenCTM().a, 1);
+  }
 
   /** @param {Point} point @returns {void} */
   function open(point) {
-    scale = Math.max(1 / svg.getScreenCTM().a, 1);
+    const scale = getScale();
     const box = svg.getBoundingClientRect();
     const first = placeIn(svg, { clientX: box.left, clientY: box.top });
     const last = placeIn(svg, { clientX: box.right, clientY: box.bottom });
@@ -51,7 +54,7 @@ export function createRing(svg, types) {
   function pick(point) {
     const x = point.x - center.x;
     const y = point.y - center.y;
-    if (Math.hypot(x, y) < DEAD_ZONE * scale) return null;
+    if (Math.hypot(x, y) < DEAD_ZONE * getScale()) return null;
     const turn = Math.atan2(x, -y) / (Math.PI / 3);
     return types[(Math.round(turn) + 6) % 6];
   }

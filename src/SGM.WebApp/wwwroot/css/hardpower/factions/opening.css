@@ -52,7 +52,7 @@
   transition: flex-grow 0.45s cubic-bezier(0.3, 0, 0.1, 1);
 }
 
-.fc-strip:not(:last-child) {
+.fc-strip:where(:not(:last-child)) {
   margin-right: calc(4px - var(--bend));
 }
 
@@ -185,6 +185,11 @@
 
   .fc-strip.is-usa strong {
     left: 20px;
+  }
+
+  /* Two lines of the name, also on a phone held sideways. */
+  .fc-strip:not(.is-planned) {
+    min-height: calc(26vw + 40px);
   }
 
   .fc-strip:not(.is-planned) strong {

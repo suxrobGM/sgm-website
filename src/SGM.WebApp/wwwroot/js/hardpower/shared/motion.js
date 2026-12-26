@@ -14,8 +14,27 @@ function setMotion(motion) {
 
 button.addEventListener("click", () => {
   const motion = isStill() ? "on" : "off";
-  localStorage.setItem(KEY, motion);
   setMotion(motion);
+  try {
+    localStorage.setItem(KEY, motion);
+  } catch {
+    // Browsers that block site data throw here, so the choice holds for this page only.
+  }
 });
 
-setMotion(localStorage.getItem(KEY) ?? (reduced ? "off" : "on"));
+/** @returns {void} */
+function readMotion() {
+  let saved = null;
+  try {
+    saved = localStorage.getItem(KEY);
+  } catch {
+    // Blocked, see above.
+  }
+  setMotion(saved ?? (reduced ? "off" : "on"));
+}
+
+readMotion();
+// The Back button can bring a page back as it was left, without running its scripts again.
+addEventListener("pageshow", (event) => {
+  if (event.persisted) readMotion();
+});

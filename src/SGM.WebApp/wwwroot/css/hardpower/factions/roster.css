@@ -9,7 +9,7 @@
 
 .fc-roster ul {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(clamp(104px, 7.4vw, 150px), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(clamp(6.5rem, 7.4vw, 150px), 1fr));
   margin-bottom: 32px;
 }
 

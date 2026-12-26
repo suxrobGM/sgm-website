@@ -187,7 +187,7 @@
   .hp-side.is-usa,
   .hp-side.is-russia {
     position: relative;
-    min-height: 86svh;
+    min-height: max(86svh, 32rem);
     overflow: hidden;
     clip-path: none;
   }

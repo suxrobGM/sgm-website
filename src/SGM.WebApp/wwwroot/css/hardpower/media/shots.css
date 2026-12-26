@@ -147,3 +147,9 @@
     transition: none;
   }
 }
+
+@media (forced-colors: active) {
+  .hp-shots-filter [aria-pressed="true"] span {
+    color: HighlightText;
+  }
+}

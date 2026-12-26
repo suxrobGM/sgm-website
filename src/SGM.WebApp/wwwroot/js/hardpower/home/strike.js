@@ -40,7 +40,7 @@ function start() {
   stopButton.focus({ preventScroll: true });
 
   if (!still) {
-    video.src ||= video.dataset.clip;
+    if (!video.src || video.error) video.src = video.dataset.clip;
     video.currentTime = 0;
     video.play().catch(() => {});
   }
@@ -75,14 +75,18 @@ video.addEventListener("timeupdate", () => {
 });
 video.addEventListener("ended", () => setState("hit"));
 
-// The button for all moving pictures also ends the clip. The countdown goes on.
-document.addEventListener("hp:motion", () => {
-  if (!isStill() || !video.src) return;
+/** Goes on with the still pictures. The countdown does not stop. @returns {void} */
+function dropClip() {
   still = true;
   section.classList.add("is-still");
   video.pause();
   video.classList.remove("is-playing");
   if (section.dataset.state === "blast") setState("hit");
+}
+
+video.addEventListener("error", dropClip);
+document.addEventListener("hp:motion", () => {
+  if (isStill() && video.src) dropClip();
 });
 
 startButton.addEventListener("click", start);

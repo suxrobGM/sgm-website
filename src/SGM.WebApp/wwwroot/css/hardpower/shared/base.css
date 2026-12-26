@@ -272,6 +272,19 @@ body {
   }
 }
 
+/* Contrast themes take away the backgrounds that show a slider and a chosen option. */
+@media (forced-colors: active) {
+  .hp-range {
+    forced-color-adjust: none;
+  }
+
+  .hp :is([aria-pressed="true"]:not(.hp-player-motion), input:checked + :is(span, label), label:has(:checked)) {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+  }
+}
+
 /* Does nothing without scripts. */
 @media (scripting: none) {
   .hp-scripted {

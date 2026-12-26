@@ -80,13 +80,23 @@ document.addEventListener("click", (event) => {
   const item = findItem(link.hash);
   if (!item) return;
   event.preventDefault();
+  // The next sheet takes the place of this one, together with the link.
+  const wasOnBench = inner.contains(link);
   pick(item);
   if (phone.matches) {
-    if (!dialog.contains(link)) opener = armory.contains(link) ? null : link;
+    if (wasOnBench) surface.focus({ preventScroll: true });
+    else opener = armory.contains(link) ? null : link;
     return;
   }
   if (!armory.contains(link)) armory.scrollIntoView();
   if (!item.contains(link)) item.scrollIntoView({ block: "nearest" });
+  (wasOnBench ? surface : getLink(item)).focus({ preventScroll: true });
+});
+
+// The Back button, or another #entry typed into the address.
+addEventListener("hashchange", () => {
+  const item = findItem(location.hash);
+  if (item && item !== current) lay(item);
 });
 
 inner.addEventListener("click", (event) => {

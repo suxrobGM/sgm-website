@@ -203,3 +203,9 @@
     font-size: 8.4vw;
   }
 }
+
+@media (forced-colors: active) {
+  .gp-powers label:has(:checked) strong {
+    color: HighlightText;
+  }
+}
