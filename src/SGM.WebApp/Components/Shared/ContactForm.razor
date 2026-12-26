@@ -6,7 +6,7 @@
 
     @if (!string.IsNullOrEmpty(StatusMessage))
     {
-      <div class="status-message @(IsError ? "error" : "success")" role="status">
+      <div class="status-message @(IsError ? "error" : "success")" role="status" tabindex="-1">
         <span class="status-icon">@(IsError ? "✗" : "✓")</span>
         @StatusMessage
       </div>
@@ -15,26 +15,26 @@
     <div class="form-row">
       <div class="form-group">
         <label class="form-label" for="contact-name">Name</label>
-        <InputText @bind-Value="EmailInput.Name" id="contact-name" class="form-input" placeholder="Your name..." autocomplete="name"/>
-        <ValidationMessage For="@(() => EmailInput.Name)" class="validation-error"/>
+        <InputText @bind-Value="EmailInput.Name" id="contact-name" aria-describedby="contact-name-error" class="form-input" placeholder="Your name..." autocomplete="name"/>
+        <ValidationMessage For="@(() => EmailInput.Name)" id="contact-name-error" class="validation-error"/>
       </div>
       <div class="form-group">
         <label class="form-label" for="contact-email">Email</label>
-        <InputText @bind-Value="EmailInput.Email" id="contact-email" class="form-input" placeholder="Your email..." type="email" autocomplete="email"/>
-        <ValidationMessage For="@(() => EmailInput.Email)" class="validation-error"/>
+        <InputText @bind-Value="EmailInput.Email" id="contact-email" aria-describedby="contact-email-error" class="form-input" placeholder="Your email..." type="email" autocomplete="email"/>
+        <ValidationMessage For="@(() => EmailInput.Email)" id="contact-email-error" class="validation-error"/>
       </div>
     </div>
 
     <div class="form-group">
       <label class="form-label" for="contact-subject">Subject</label>
-      <InputText @bind-Value="EmailInput.Subject" id="contact-subject" class="form-input" placeholder="Subject..." autocomplete="off"/>
-      <ValidationMessage For="@(() => EmailInput.Subject)" class="validation-error"/>
+      <InputText @bind-Value="EmailInput.Subject" id="contact-subject" aria-describedby="contact-subject-error" class="form-input" placeholder="Subject..." autocomplete="off"/>
+      <ValidationMessage For="@(() => EmailInput.Subject)" id="contact-subject-error" class="validation-error"/>
     </div>
 
     <div class="form-group">
       <label class="form-label" for="contact-message">Message</label>
-      <InputTextArea @bind-Value="EmailInput.Message" id="contact-message" class="form-input form-textarea" rows="5" placeholder="Your message..."/>
-      <ValidationMessage For="@(() => EmailInput.Message)" class="validation-error"/>
+      <InputTextArea @bind-Value="EmailInput.Message" id="contact-message" aria-describedby="contact-message-error" class="form-input form-textarea" rows="5" placeholder="Your message..."/>
+      <ValidationMessage For="@(() => EmailInput.Message)" id="contact-message-error" class="validation-error"/>
     </div>
 
     <InputText type="hidden" @bind-Value="EmailInput.RecaptchaToken" data-recaptcha-token/>
@@ -58,5 +58,6 @@
   <style>.grecaptcha-badge { visibility: hidden; }</style>
 </div>
 
-<script src="_framework/blazor.web.js" defer></script>
+@* contact-form.js has to come first, to hear about the Back button before Blazor does. *@
 <PageScripts Files="@(["contact-form"])" />
+<script src="_framework/blazor.web.js" defer></script>

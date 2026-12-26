@@ -24,7 +24,7 @@ public partial class ContactForm(
     {
         if (!await captchaService.VerifyCaptchaAsync(EmailInput.RecaptchaToken))
         {
-            SetStatus("Error: failed reCAPTCHA check. Please try again.", isError: true);
+            SetStatus("Error: failed reCAPTCHA check. Please try again or send an email.", isError: true);
             return;
         }
 

@@ -57,5 +57,5 @@ function hide() {
 }
 
 hide();
-// Blazor takes the class away when it merges the page after a form post or the Back button.
+// Blazor takes the class away when it merges the page after a form post.
 Blazor.addEventListener("enhancedload", hide);

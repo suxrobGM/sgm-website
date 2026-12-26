@@ -33,6 +33,9 @@ function setBusy(busy) {
   button.querySelector(".btn-busy-label").hidden = !busy;
 }
 
+/** The button loses the focus while it is busy, so the answer gets it. @returns {void} */
+const focusAnswer = () => form.querySelector(".invalid, .status-message")?.focus();
+
 // Loads reCAPTCHA once the form is within a screen of the viewport.
 const observer = new IntersectionObserver(
   ([entry]) => {
@@ -44,11 +47,21 @@ const observer = new IntersectionObserver(
 );
 observer.observe(form);
 
+// Blazor would load the page again for a step back to the address without an #anchor, which empties the form.
+addEventListener(
+  "popstate",
+  (event) => {
+    if (!location.hash) event.stopImmediatePropagation();
+  },
+  { capture: true },
+);
+
 // Blazor listens on the document, so stopping the event here holds the post back until the token is there.
 form.addEventListener("submit", async (e) => {
   // Second pass: the token is in place, let Blazor send the form.
   if (form.dataset.tokenReady) {
     delete form.dataset.tokenReady;
+    Blazor.addEventListener("enhancedload", focusAnswer);
     return;
   }
 
@@ -64,5 +77,8 @@ form.addEventListener("submit", async (e) => {
   } catch (error) {
     console.error("reCAPTCHA failed", error);
     setBusy(false);
+    // Without a token the server sends the form back with an error that the visitor can see.
+    form.dataset.tokenReady = "true";
+    form.requestSubmit();
   }
 });
