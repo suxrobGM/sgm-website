@@ -6,7 +6,7 @@
   <nav class="hp-player-chapters" aria-label="Chapters">
     @foreach (var chapter in Page.Chapters)
     {
-      <a href="@($"{Page.Route}#{chapter.Id}")" data-part="@chapter.Id"><span>@chapter.Name</span></a>
+      <a href="@($"{Context.RequestedPath()}#{chapter.Id}")" data-part="@chapter.Id"><span>@chapter.Name</span></a>
     }
   </nav>
   <button type="button" class="hp-player-now" popovertarget="hp-chapters">
@@ -15,12 +15,15 @@
   <nav id="hp-chapters" class="hp-chapters" aria-label="All chapters" popover>
     @foreach (var chapter in Page.Chapters)
     {
-      <a href="@($"{Page.Route}#{chapter.Id}")">@chapter.Name</a>
+      <a href="@($"{Context.RequestedPath()}#{chapter.Id}")">@chapter.Name</a>
     }
   </nav>
 </div>
 
 @code {
+
+  [CascadingParameter]
+  public required HttpContext Context { get; set; }
 
   [Parameter, EditorRequired]
   public required GamePage Page { get; set; }
