@@ -20,10 +20,10 @@ There are no tests. Check UI changes in the browser.
 
 ```text
 src/SGM.WebApp/
-  Data/             site content as C# records
+  Data/             site content as C# records; HardPower/ has a folder per page
   Components/       Pages/ has the routes; ViceCity/, WindowsXP/, HardPower/, Research/ their parts; Shared/
   Services/         email (Resend), reCAPTCHA, FreeKassa payments, asset versioning
-  wwwroot/          css/<theme>/, js/, images/, resume PDFs
+  wwwroot/          css/<theme>/, js/, images/, resume PDFs; css/hardpower/ and js/hardpower/ have a folder per page
 resume/             LaTeX resumes
 gh-profile/         source of the suxrobGM/suxrobGM profile repo
 deploy/, docs/      docker-compose, nginx config, deployment notes

@@ -33,10 +33,11 @@ dotnet run --project src/SGM.WebApp
 
 ## Editing content
 
-Jobs, projects, skills, research and the about text live in
-[`Data/PortfolioData.cs`](src/SGM.WebApp/Data/PortfolioData.cs); papers for the research page
-are in [`Data/ResearchData.cs`](src/SGM.WebApp/Data/ResearchData.cs). Both themes pick up
-changes automatically.
+The about text, education and contacts live in
+[`Data/PortfolioData.cs`](src/SGM.WebApp/Data/PortfolioData.cs), with jobs, skills and projects in
+the `PortfolioData.*.cs` files next to it. Papers for the research page are in
+[`Data/ResearchData.cs`](src/SGM.WebApp/Data/ResearchData.cs). Both themes pick up changes
+automatically.
 
 ## Deploy
 

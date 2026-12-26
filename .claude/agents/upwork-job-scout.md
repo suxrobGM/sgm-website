@@ -15,7 +15,7 @@ Read these for context. Don't search until you have:
 
 - `notes/upwork-job-guide.md`: saved searches, filters, what to bid on, proposal templates
 - `resume/resume-aiml.tex`: experience and projects to match against
-- `src/SGM.WebApp/Data/PortfolioData.cs` and `src/SGM.WebApp/Data/ResearchData.cs`: project details
+- `src/SGM.WebApp/Data/PortfolioData.Projects.cs` and `src/SGM.WebApp/Data/ResearchData.cs`: project details
 - Any earlier files in `notes/upwork-leads/`, so you don't report a job twice
 
 ## Tools: the Upwork MCP server only

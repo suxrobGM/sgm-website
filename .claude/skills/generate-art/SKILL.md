@@ -49,7 +49,7 @@ raw PNGs.
 ## This site's presets
 
 Art lives in `src/SGM.WebApp/wwwroot/images/`. Vice City art goes in `vc/`, named by the item's
-`Slug` from `Data/PortfolioData.cs`.
+`Slug` from `Data/PortfolioData.Jobs.cs` or `PortfolioData.Projects.cs`.
 
 | Use | Size | Output |
 | --- | --- | --- |
