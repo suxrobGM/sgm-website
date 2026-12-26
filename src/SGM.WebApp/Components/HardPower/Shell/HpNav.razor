@@ -1,0 +1,34 @@
+@* The black bar on top. nav.js slides it away while the page scrolls down. *@
+<header class="hp-nav">
+  <a class="hp-nav-home" href="@GameSite.Home" aria-current="@Current(GameSite.Home)">
+    <img src="images/hardpower/logo-hardpower.webp" alt="Hard Power" width="1200" height="563" />
+  </a>
+  <nav class="hp-nav-links" aria-label="Pages">
+    @foreach (var entry in GameSite.Pages)
+    {
+      <a href="@entry.Route" aria-current="@Current(entry.Route)">@entry.Name</a>
+    }
+  </nav>
+  <HpButton Href="@GameSite.Discord" Brand="discord">Discord</HpButton>
+  <button type="button" class="hp-nav-menu" popovertarget="hp-menu"><HpIcon Name="menu" /> Menu</button>
+
+  <div id="hp-menu" class="hp-menu" popover>
+    <button type="button" class="hp-nav-menu" popovertarget="hp-menu" popovertargetaction="hide"><HpIcon Name="close" /> Close</button>
+    <nav aria-label="Menu">
+      <a href="@GameSite.Home" aria-current="@Current(GameSite.Home)">Start</a>
+      @foreach (var entry in GameSite.Pages)
+      {
+        <a href="@entry.Route" aria-current="@Current(entry.Route)">@entry.Name</a>
+      }
+    </nav>
+  </div>
+</header>
+
+@code {
+
+  [Parameter, EditorRequired]
+  public required string Path { get; set; }
+
+  private string? Current(string route) => route == Path ? "page" : null;
+
+}

@@ -1,0 +1,28 @@
+@* The clip runs from the launch to the crater. home-strike.js holds it over the target until the countdown ends. *@
+<section id="strike" class="hp-strike" data-strike data-state="ready">
+  <div class="hp-strike-picture">
+    <HpShot Name="missile-launch" />
+    <HpShot Name="strike-aftermath" Class="hp-strike-after" Alt="" />
+    <video data-clip="video/hardpower/strike.mp4" muted playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
+  </div>
+  <p class="hp-strike-clock" data-clock aria-hidden="true"></p>
+  <div class="hp-strike-text">
+    <HpHeading Title="Nuclear strikes" />
+    <p data-for="ready">
+      Late in a match both sides can launch a nuclear missile. Everyone sees the countdown, and the launch site can be
+      destroyed before it ends.
+    </p>
+    <p data-for="flight">The countdown is running for every player on the map.</p>
+    <p data-for="stopped">The launch site is gone, and the countdown stopped with it.</p>
+    <p data-for="hit">
+      The blast wrecks the buildings around the point it hits and leaves the rest of a base standing. A lobby can turn nuclear
+      strikes off.
+    </p>
+    <div class="hp-buttons" data-controls hidden>
+      <button type="button" class="hp-button hp-cut is-primary" data-launch>Launch the missile</button>
+      <button type="button" class="hp-button hp-cut" data-stop>Destroy the launch site</button>
+    </div>
+    <p class="hp-hidden" role="status" data-status></p>
+    <HpLink Href="hardpower/gameplay#strikes" Text="Strikes and support powers" />
+  </div>
+</section>

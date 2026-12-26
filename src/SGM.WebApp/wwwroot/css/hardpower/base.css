@@ -1,122 +1,169 @@
-/* The game's interface style: graphite plates, bone white, ember only on the logo and progress line. */
+/* Stands in for the stencil face while it loads, and is as narrow, so nothing jumps. */
+@font-face {
+  font-family: "Stencil Stand-In";
+  src: local("Arial Bold"), local("Roboto Bold"), local("Helvetica Bold");
+  size-adjust: 62%;
+}
 
 :root {
-  --hp-bg: #0e1114;
-  --hp-bg-2: #12161a;
-  --hp-surface: #171c21;
-  --hp-surface-2: #1d2329;
-  --hp-line: #3a444d;
-  --hp-line-soft: #262d34;
-  --hp-text: #e9e6dd;
-  --hp-bright: #fff6e6;
-  --hp-muted: #98a0a6;
-  --hp-ember: #ff5a1f;
-  --hp-ember-2: #ffb23e;
-  --hp-head: "Exo 2", "Arial Narrow", sans-serif;
-  --hp-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
-  --hp-cut: 14px;
+  --black: #0a0c0e;
+  --coal: #11151a;
+  --plate: #171c21;
+  --line: #2a3239;
+  --line-strong: #3a444d;
+  --text: #e9e6dd;
+  --bright: #fff6e6;
+  --muted: #98a0a6;
+  --ember: #ff5a1f;
+  --usa: #6f9bd1;
+  --russia: #d06a55;
+
+  --display: "Big Shoulders Stencil", "Stencil Stand-In", Impact, sans-serif;
+  --head: "Exo 2", "Segoe UI", sans-serif;
+  --body: "IBM Plex Sans", "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", Consolas, monospace;
+
+  --edge: clamp(20px, 5vw, 96px);
+  --gap: clamp(96px, 16vh, 200px);
+  --nav: 60px;
+  --bar: 44px;
+
+  color-scheme: dark;
+}
+
+html {
+  background: var(--black);
+  scroll-behavior: smooth;
+  scroll-padding: var(--nav) 0 var(--bar);
+  scrollbar-color: var(--line-strong) var(--black);
 }
 
 body {
   margin: 0;
-  background: var(--hp-bg);
+}
+
+/* Pages change with a cut to black. The two bars stay where they are. */
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root) {
+  animation: hp-fade 0.16s ease-in both reverse;
+}
+
+::view-transition-new(root) {
+  animation: hp-fade 0.3s 0.16s ease-out both;
+}
+
+::view-transition {
+  background: var(--black);
+}
+
+@keyframes hp-fade {
+  from {
+    opacity: 0;
+  }
 }
 
 .hp {
-  color: var(--hp-text);
-  background: var(--hp-bg);
-  font-family: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-  font-size: 16px;
-  line-height: 1.6;
   overflow-x: clip;
+  color: var(--text);
+  font: 400 1.0625rem/1.6 var(--body);
+  text-size-adjust: 100%;
 }
 
-/* Set on every element so each one can change its own --hp-cut. */
-.hp *,
-.hp *::before,
-.hp *::after {
+:where(.hp) *,
+:where(.hp) *::before,
+:where(.hp) *::after {
   box-sizing: border-box;
-  --hp-cut-shape: polygon(
-    var(--hp-cut) 0,
-    100% 0,
-    100% calc(100% - var(--hp-cut)),
-    calc(100% - var(--hp-cut)) 100%,
-    0 100%,
-    0 var(--hp-cut)
-  );
 }
 
-.hp a {
+:where(.hp) :is(h1, h2, h3, p, ul, ol, dl, dd, figure, fieldset) {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+:where(.hp) ul {
+  list-style: none;
+}
+
+:where(.hp) img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+:where(.hp) a {
   color: inherit;
 }
 
-/* Headings, buttons and names */
-.hp h1,
-.hp h2,
-.hp h3,
-.hp-display {
-  font-family: var(--hp-head);
-  font-weight: 700;
-  text-transform: uppercase;
+:where(.hp) button {
+  font: inherit;
+  cursor: pointer;
 }
 
-/* Small monospace captions */
-.hp-label {
-  font-family: var(--hp-mono);
-  font-size: 13px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--hp-muted);
+:where(.hp) h3 {
+  color: var(--bright);
+  font: 700 1.375rem/1.2 var(--head);
 }
 
-.hp h1,
-.hp h2,
-.hp h3 {
-  letter-spacing: 0.06em;
-  line-height: 1.1;
-  margin: 0;
+:where(.hp) dt {
+  color: var(--muted);
+  font: 500 0.875rem/1.5 var(--mono);
 }
 
-.hp img {
-  display: block;
-  max-width: 100%;
-}
-
-.hp-wrap {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 24px;
-}
-
-/* Two clipped layers draw the edge; a border would be cut off at the corners. */
-.hp-plate {
+/* A link to a section takes the navigation away, so its top may use the whole screen. */
+:where(.hp) section {
   position: relative;
-  isolation: isolate;
+  scroll-margin-top: calc(var(--nav) * -1);
 }
 
-.hp-plate::before,
-.hp-plate::after {
-  content: "";
+:where(.hp) :focus-visible {
+  outline: 3px solid var(--bright);
+  outline-offset: 3px;
+}
+
+/* The corners of the logo. An outline outside the shape would be cut off, so the focus ring goes inside. */
+.hp-cut {
+  --cut: 10px;
+  clip-path: polygon(
+    var(--cut) 0,
+    calc(100% - var(--cut)) 0,
+    100% var(--cut),
+    100% calc(100% - var(--cut)),
+    calc(100% - var(--cut)) 100%,
+    var(--cut) 100%,
+    0 calc(100% - var(--cut)),
+    0 var(--cut)
+  );
+}
+
+.hp-cut:focus-visible {
+  outline-offset: -6px;
+}
+
+.hp-hidden {
   position: absolute;
-  z-index: -1;
-  clip-path: var(--hp-cut-shape);
-  transition: background-color 0.18s;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
-.hp-plate::before {
-  inset: 0;
-  background: var(--hp-line);
-}
-
-.hp-plate::after {
-  inset: 1px;
-  background: var(--hp-surface);
+.hp-icon {
+  width: 1em;
+  height: 1em;
+  fill: currentcolor;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hp *,
-  .hp *::before,
-  .hp *::after {
-    transition: none !important;
+  html {
+    scroll-behavior: auto;
+  }
+
+  @view-transition {
+    navigation: none;
   }
 }

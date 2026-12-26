@@ -1,0 +1,33 @@
+@* The title of a page or a section in the large stencil face, with an optional sentence below. *@
+<div class="hp-heading @Class">
+  @if (IsPageTitle)
+  {
+    <h1>@Title</h1>
+  }
+  else
+  {
+    <h2>@Title</h2>
+  }
+  @if (Lead is not null)
+  {
+    <p>@Lead</p>
+  }
+</div>
+
+@code {
+
+  [Parameter, EditorRequired]
+  public required string Title { get; set; }
+
+  [Parameter]
+  public string? Lead { get; set; }
+
+  /// <summary>Makes it the h1. Every page has one.</summary>
+  [Parameter]
+  public bool IsPageTitle { get; set; }
+
+  /// <summary>"is-large" for the title of a chapter, "is-screen" for one that fills a black screen.</summary>
+  [Parameter]
+  public string? Class { get; set; }
+
+}

@@ -1,0 +1,32 @@
+.hp-heading :is(h1, h2) {
+  color: var(--text);
+  font: 900 clamp(3.75rem, 9vw, 9.5rem) / 0.84 var(--display);
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.hp-heading p {
+  max-width: 34rem;
+  margin-top: 1.25rem;
+  font-size: 1.1875rem;
+}
+
+.hp-heading.is-large :is(h1, h2) {
+  font-size: clamp(4.5rem, 16vw, 17rem);
+}
+
+/* Two short lines across the whole page, for a title on a black screen. */
+.hp-heading.is-screen :is(h1, h2) {
+  font-size: 18.6vw;
+  text-wrap: wrap;
+}
+
+@media (max-width: 700px) {
+  .hp-heading.is-large :is(h1, h2) {
+    font-size: 25vw;
+  }
+
+  .hp-heading.is-screen :is(h1, h2) {
+    font-size: 34vw;
+  }
+}

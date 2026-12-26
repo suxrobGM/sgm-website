@@ -1,0 +1,79 @@
+.hp-follow {
+  height: 100svh;
+  min-height: 620px;
+  overflow: hidden;
+}
+
+/* Wider than the screen, so the soldier stands to the right of the links. */
+.hp-follow > img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 160%;
+  max-width: none;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hp-follow::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to top, var(--black), transparent 34%),
+    linear-gradient(90deg, rgb(10 12 14 / 0.75), transparent 60%);
+}
+
+.hp-follow-text {
+  position: absolute;
+  inset: auto var(--edge) calc(var(--bar) + 6vh);
+  z-index: 1;
+}
+
+.hp-follow h2 {
+  margin-bottom: 1rem;
+  color: var(--bright);
+  font: 600 1.375rem/1.3 var(--head);
+}
+
+.hp-follow li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 1.5rem;
+}
+
+.hp-follow li > :first-child {
+  color: var(--text);
+  font: 900 clamp(5rem, 13vw, 13rem) / 0.86 var(--display);
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.hp-follow a:is(:hover, :focus-visible) {
+  color: var(--ember);
+}
+
+.hp-follow li > .is-soon {
+  color: var(--muted);
+}
+
+.hp-follow .hp-label {
+  font-size: 1.125rem;
+}
+
+@media (max-width: 700px) {
+  .hp-follow > img {
+    width: 100%;
+    height: 74%;
+    object-position: 45% 50%;
+  }
+
+  .hp-follow::after {
+    background: linear-gradient(to top, var(--black) 27%, transparent 62%);
+  }
+
+  .hp-follow li > :first-child {
+    font-size: 27vw;
+  }
+}

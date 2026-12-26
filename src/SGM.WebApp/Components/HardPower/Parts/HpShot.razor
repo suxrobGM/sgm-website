@@ -1,0 +1,33 @@
+@* A picture from images/hardpower/shots in two sizes. The caption is the alt text unless Alt is set. *@
+<img class="@Class"
+     src="@Path(null)"
+     srcset="@Path("-960") 960w, @Path(null) 1920w"
+     sizes="@Sizes"
+     width="1920" height="1080"
+     alt="@(Alt ?? GameShots.Find(Name).Caption)"
+     loading="@(Eager ? "eager" : "lazy")"
+     fetchpriority="@(Eager ? "high" : null)"
+     decoding="async" />
+
+@code {
+
+  /// <summary>File name without the extension.</summary>
+  [Parameter, EditorRequired]
+  public required string Name { get; set; }
+
+  [Parameter]
+  public string Sizes { get; set; } = "100vw";
+
+  [Parameter]
+  public string? Alt { get; set; }
+
+  [Parameter]
+  public string? Class { get; set; }
+
+  /// <summary>Loads at once, for a picture in the first view.</summary>
+  [Parameter]
+  public bool Eager { get; set; }
+
+  private string Path(string? size) => $"images/hardpower/shots/{Name}{size}.webp";
+
+}

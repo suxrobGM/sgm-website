@@ -1,0 +1,27 @@
+@* The black bar at the bottom: a button for all moving pictures, the chapters and how far the page is. Needs player-bar.js. *@
+<div class="hp-player" data-player hidden>
+  <button type="button" class="hp-player-motion" data-motion-toggle aria-pressed="false" aria-label="Stop moving pictures">
+    <HpIcon Name="pause" /><HpIcon Name="play" />
+  </button>
+  <nav class="hp-player-chapters" aria-label="Chapters">
+    @foreach (var chapter in Chapters)
+    {
+      <a href="@($"{Path}#{chapter.Id}")" data-part="@chapter.Id"><span>@chapter.Name</span></a>
+    }
+    @if (Chapters.Length == 0)
+    {
+      <i data-part="content"></i>
+    }
+  </nav>
+  <p class="hp-player-now" aria-hidden="true"></p>
+</div>
+
+@code {
+
+  [Parameter, EditorRequired]
+  public required string Path { get; set; }
+
+  [Parameter]
+  public GameChapter[] Chapters { get; set; } = [];
+
+}

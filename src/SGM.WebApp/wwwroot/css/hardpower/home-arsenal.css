@@ -1,0 +1,117 @@
+.hp-arsenal {
+  padding: calc(var(--gap) * 1.2) var(--edge) var(--gap);
+  scroll-margin-top: calc(var(--gap) * -1 - var(--nav));
+}
+
+.hp-arsenal-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 16px 40px;
+  margin-bottom: clamp(28px, 5vh, 56px);
+}
+
+.hp-classes {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: repeat(7, auto) 1fr;
+  gap: 0 clamp(24px, 6vw, 110px);
+}
+
+.hp-classes input {
+  position: absolute;
+  opacity: 0;
+}
+
+.hp-classes label {
+  grid-column: 1;
+  color: #68737c;
+  font: 900 clamp(3rem, 6.2vw, 6.5rem) / 0.92 var(--display);
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.12s;
+}
+
+.hp-classes label:hover {
+  color: var(--text);
+}
+
+.hp-classes input:checked + label {
+  color: var(--text);
+}
+
+.hp-classes input:focus-visible + label {
+  outline: 3px solid var(--bright);
+  outline-offset: 2px;
+}
+
+.hp-pair {
+  display: none;
+  grid-area: 1 / 2 / -1 / 2;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  justify-self: end;
+  max-width: 1000px;
+}
+
+.hp-classes input:checked + label + .hp-pair {
+  display: grid;
+}
+
+.hp-pair .hp-unit > img {
+  aspect-ratio: 6 / 5;
+}
+
+/* The two units come in from their own sides. */
+@media (prefers-reduced-motion: no-preference) {
+  .hp-pair > * {
+    animation: hp-face-off 0.35s cubic-bezier(0.1, 0.7, 0.2, 1);
+  }
+}
+
+.hp-pair > .is-usa {
+  --from: -40px;
+}
+
+.hp-pair > .is-russia {
+  --from: 40px;
+}
+
+@keyframes hp-face-off {
+  from {
+    translate: var(--from) 0;
+    opacity: 0;
+  }
+}
+
+@media (max-width: 900px) {
+  .hp-classes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 20px;
+  }
+
+  .hp-classes label {
+    font-size: clamp(2.75rem, 12vw, 5rem);
+    min-height: 44px;
+  }
+
+  .hp-pair {
+    order: 1;
+    width: 100%;
+    margin-top: 24px;
+  }
+}
+
+@media (max-width: 560px) {
+  .hp-pair .hp-unit > div {
+    padding: 0.75rem 0.875rem 1.25rem;
+  }
+
+  .hp-pair .hp-unit p {
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+}

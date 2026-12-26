@@ -1,0 +1,28 @@
+@page "/hardpower"
+
+@* Texts: Data/HardPower/GameStart.cs. *@
+<HpPage Title="@GameStart.Title" Description="@GameStart.Description" Path="@GameSite.Home"
+        Image="images/og/hardpower-home.jpg" ImageAlt="The Hard Power logo over a tank battle"
+        Styles="Styles" Scripts="Scripts" Chapters="GameStart.Chapters">
+  <HomeOpening />
+  <HomeGame />
+  <HomeMatch />
+  <HomeScouting />
+  <HomeStrike />
+  <HomeFactions />
+  <HomeArsenal />
+  <HomePictures />
+  <HomeFollow />
+</HpPage>
+
+@code {
+
+  private static readonly string[] Styles =
+  [
+    "home-opening", "home-game", "home-match", "home-scouting", "home-strike", "home-factions", "home-arsenal", "home-pictures",
+    "home-follow",
+  ];
+
+  private static readonly string[] Scripts = ["home-match", "home-scouting", "home-strike"];
+
+}

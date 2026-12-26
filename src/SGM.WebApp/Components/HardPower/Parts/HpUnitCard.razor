@@ -1,0 +1,16 @@
+@* The studio picture of a unit with its role and one or two sentences. *@
+<article class="hp-unit hp-cut @(Unit.Card.StartsWith("usa/") ? "is-usa" : "is-russia")">
+  <img src="@($"images/hardpower/cards/{Unit.Card}.webp")" alt="" width="384" height="384" loading="lazy" decoding="async" />
+  <div>
+    <HpLabel Text="@Unit.Role" />
+    <h3>@Unit.Name</h3>
+    <p>@Unit.Text</p>
+  </div>
+</article>
+
+@code {
+
+  [Parameter, EditorRequired]
+  public required GameUnit Unit { get; set; }
+
+}

@@ -1,0 +1,12 @@
+@* A text link to another page of the game. *@
+<a class="hp-link" href="@Href">@Text <HpIcon Name="next" /></a>
+
+@code {
+
+  [Parameter, EditorRequired]
+  public required string Href { get; set; }
+
+  [Parameter, EditorRequired]
+  public required string Text { get; set; }
+
+}

@@ -1,0 +1,23 @@
+@* Two pictures share one front line. The side under the pointer pushes it. *@
+<section id="factions" class="hp-factions">
+  <HpHeading Title="Factions" />
+  <div class="hp-front">
+    <HomeFactionSide Faction="GameFactions.Usa" />
+    <HomeFactionSide Faction="GameFactions.Russia" />
+  </div>
+  <div class="hp-planned">
+    <h3>Planned</h3>
+    <ul>
+      @foreach (var faction in GameFactions.Planned)
+      {
+        <li>
+          <a href="@faction.Link">
+            <img src="@faction.Flag" alt="" width="240" height="160" loading="lazy" />
+            <strong>@faction.Name</strong>
+            <span>@faction.Text</span>
+          </a>
+        </li>
+      }
+    </ul>
+  </div>
+</section>

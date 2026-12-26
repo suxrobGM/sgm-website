@@ -1,54 +1,85 @@
-/* Solid for the primary action, outlined for the rest */
-.hp-btn {
-  --hp-cut: 10px;
-  position: relative;
-  isolation: isolate;
+.hp-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.hp-buttons[hidden] {
+  display: none;
+}
+
+.hp-button {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  padding: 13px 26px;
-  font-size: 14px;
-  letter-spacing: 0.14em;
+  justify-content: center;
+  gap: 0.625em;
+  min-width: 48px;
+  min-height: 48px;
+  padding: 0 1.375rem;
+  border: 0;
+  background: var(--line);
+  color: var(--bright);
+  font: 600 1.0625rem/1 var(--head);
   text-decoration: none;
-  background: var(--hp-text);
-  clip-path: var(--hp-cut-shape);
-  transition: background-color 0.15s;
+  transition: background-color 0.12s, color 0.12s;
 }
 
-.hp a.hp-btn {
-  color: var(--hp-bg);
+
+.hp-button.is-primary {
+  background: var(--ember);
+  color: var(--black);
 }
 
-.hp-btn:hover,
-.hp-btn:focus-visible {
-  background: var(--hp-bright);
+@media (hover: hover) {
+  .hp-button:hover {
+    background: var(--text);
+    color: var(--black);
+  }
+
+  .hp-button.is-primary:hover {
+    background: var(--bright);
+  }
 }
 
-.hp a.hp-btn-ghost,
-.hp a.hp-btn-small {
-  color: var(--hp-text);
+.hp-button:disabled {
+  opacity: 0.4;
+  pointer-events: none;
 }
 
-.hp-btn-ghost::after,
-.hp-btn-small::after {
-  content: "";
-  position: absolute;
-  inset: 1px;
-  z-index: -1;
-  background: var(--hp-bg-2);
-  clip-path: var(--hp-cut-shape);
-  transition: background-color 0.15s;
+.hp-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  min-height: 44px;
+  color: var(--bright);
+  font: 600 1.0625rem/1.2 var(--head);
+  text-decoration: underline 1px var(--muted);
+  text-underline-offset: 0.35em;
 }
 
-.hp-btn-ghost:hover::after,
-.hp-btn-ghost:focus-visible::after,
-.hp-btn-small:hover::after,
-.hp-btn-small:focus-visible::after {
-  background: var(--hp-surface-2);
+.hp-link .hp-icon {
+  width: 0.7em;
+  height: 0.7em;
+  transition: translate 0.15s;
 }
 
-.hp-btn-small {
-  --hp-cut: 8px;
-  padding: 9px 18px;
-  font-size: 12px;
+.hp-link:hover {
+  text-decoration-color: var(--bright);
+  text-decoration-thickness: 2px;
+}
+
+.hp-link:hover .hp-icon {
+  translate: 0.3em 0;
+}
+
+.hp-skip {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 30;
+  translate: 0 -120%;
+}
+
+.hp-skip:focus {
+  translate: 0;
 }

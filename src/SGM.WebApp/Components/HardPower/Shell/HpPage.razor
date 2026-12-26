@@ -1,0 +1,67 @@
+@* The frame around every page of the game: head tags, navigation, footer, player bar and the shared scripts. *@
+@inject StaticAssetVersion AssetVersion
+
+<PageHead Title="@Title" Description="@Description" Path="@Path" Image="@Image" ImageAlt="@ImageAlt"
+          Keywords="@GameSite.Keywords" Author="@GameSite.Studio" MetaImage="@Image">
+  <meta name="theme-color" content="#0a0c0e" />
+  <link rel="icon" href="images/hardpower/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" href="images/hardpower/favicon-32.png" sizes="32x32" />
+  <link rel="apple-touch-icon" href="images/hardpower/apple-touch-icon.png" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil:opsz,wght@72,900&family=Exo+2:wght@600;700&family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" />
+  <ThemeStyles Folder="hardpower" Files="@([.. SharedStyles, .. Styles])" />
+</PageHead>
+
+<div class="hp">
+  <a class="hp-skip hp-button" href="@Path#content">Skip to the content</a>
+  <HpNav Path="@Path" />
+  <main id="content">@ChildContent</main>
+  <HpFooter />
+  <HpPlayerBar Path="@Path" Chapters="Chapters" />
+</div>
+
+@foreach (var file in (string[])[.. SharedScripts, .. Scripts])
+{
+  <script type="module" src="@AssetVersion.Url($"js/hardpower/{file}.js")"></script>
+}
+
+@code {
+
+  private static readonly string[] SharedStyles =
+    ["base", "heading", "buttons", "label", "nav", "player-bar", "footer", "pictures", "trailer", "unit-card", "compare", "gallery"];
+
+  private static readonly string[] SharedScripts =
+    ["motion", "loops", "nav", "player-bar", "trailer", "compare", "gallery"];
+
+  [Parameter, EditorRequired]
+  public required string Title { get; set; }
+
+  [Parameter, EditorRequired]
+  public required string Description { get; set; }
+
+  /// <summary>Route without the leading slash.</summary>
+  [Parameter, EditorRequired]
+  public required string Path { get; set; }
+
+  /// <summary>Share picture under images/og.</summary>
+  [Parameter, EditorRequired]
+  public required string Image { get; set; }
+
+  [Parameter, EditorRequired]
+  public required string ImageAlt { get; set; }
+
+  /// <summary>Stylesheets of this page alone, from css/hardpower.</summary>
+  [Parameter]
+  public string[] Styles { get; set; } = [];
+
+  /// <summary>Scripts of this page alone, from js/hardpower.</summary>
+  [Parameter]
+  public string[] Scripts { get; set; } = [];
+
+  /// <summary>Sections the player bar lists. Without them it only shows the progress.</summary>
+  [Parameter]
+  public GameChapter[] Chapters { get; set; } = [];
+
+  [Parameter, EditorRequired]
+  public required RenderFragment ChildContent { get; set; }
+
+}

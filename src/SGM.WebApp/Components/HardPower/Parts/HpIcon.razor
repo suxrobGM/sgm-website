@@ -1,0 +1,19 @@
+@* Small drawn icons. Brand logos come from Font Awesome instead. *@
+<svg class="hp-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="@Shapes[Name]" /></svg>
+
+@code {
+
+  private static readonly Dictionary<string, string> Shapes = new()
+  {
+    ["play"] = "M6 3l15 9-15 9z",
+    ["pause"] = "M5 4h5v16H5zM14 4h5v16h-5z",
+    ["close"] = "M5 3l7 7 7-7 2 2-7 7 7 7-2 2-7-7-7 7-2-2 7-7-7-7z",
+    ["menu"] = "M3 6h18v3H3zM3 15h18v3H3z",
+    ["next"] = "M8 3l9 9-9 9-3-3 6-6-6-6z",
+    ["previous"] = "M16 3l-9 9 9 9 3-3-6-6 6-6z",
+  };
+
+  [Parameter, EditorRequired]
+  public required string Name { get; set; }
+
+}

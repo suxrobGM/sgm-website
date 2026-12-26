@@ -1,0 +1,97 @@
+.hp-player {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  height: var(--bar);
+  padding-right: var(--edge);
+  background: var(--black);
+  view-transition-name: hp-player;
+}
+
+.hp-player[hidden] {
+  display: none;
+}
+
+.hp-player-motion {
+  display: grid;
+  place-items: center;
+  width: calc(var(--edge) + 28px);
+  min-width: 48px;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text);
+}
+
+.hp-player-motion:hover {
+  color: var(--bright);
+}
+
+.hp-player-motion[aria-pressed="false"] .hp-icon:last-child,
+.hp-player-motion[aria-pressed="true"] .hp-icon:first-child {
+  display: none;
+}
+
+/* One part per chapter, as wide as its share of the page. The white part is behind the visitor. */
+.hp-player-chapters {
+  position: relative;
+  display: flex;
+  flex: 1;
+  gap: 3px;
+  height: 100%;
+}
+
+.hp-player-chapters > * {
+  position: relative;
+  flex: var(--share, 1) 0 0;
+}
+
+.hp-player-chapters > *::before {
+  content: "";
+  position: absolute;
+  inset: calc(50% - 2px) 0;
+  background: linear-gradient(90deg, var(--text) calc(var(--done, 0) * 100%), var(--line-strong) 0);
+  transition: inset 0.12s;
+}
+
+.hp-player-chapters > a:is(:hover, :focus-visible)::before {
+  inset: calc(50% - 5px) 0;
+}
+
+.hp-player-chapters span {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  padding: 0.35em 0.8em;
+  background: var(--black);
+  color: var(--bright);
+  font: 600 1rem/1.4 var(--head);
+  white-space: nowrap;
+  translate: -50% 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.hp-player-chapters > a:is(:hover, :focus-visible) span {
+  opacity: 1;
+}
+
+.hp-player-now {
+  min-width: 9.5em;
+  color: var(--text);
+  font: 600 1rem/1 var(--head);
+  text-align: right;
+}
+
+.hp-player-now.is-alert {
+  color: var(--ember);
+}
+
+@media (max-width: 700px) {
+  .hp-player-chapters {
+    pointer-events: none;
+  }
+}

@@ -1,0 +1,13 @@
+@* A short word on a dark plate, such as "Planned". *@
+<span class="hp-label @Class">@Text</span>
+
+@code {
+
+  [Parameter, EditorRequired]
+  public required string Text { get; set; }
+
+  /// <summary>"is-usa" or "is-russia" for the color of a nation.</summary>
+  [Parameter]
+  public string? Class { get; set; }
+
+}

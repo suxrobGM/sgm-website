@@ -1,0 +1,37 @@
+@* A strip of pictures that scrolls sideways. gallery.js opens them large; without it each one is a link to the file. *@
+<div class="hp-gallery" data-gallery>
+  <ul class="hp-gallery-strip" tabindex="0" aria-label="@Name">
+    @foreach (var shot in Shots)
+    {
+      <li>
+        <a href="@($"images/hardpower/shots/{shot.Name}.webp")" data-caption="@shot.Caption">
+          <HpShot Name="@shot.Name" Sizes="(max-width: 700px) 80vw, 50vw" />
+        </a>
+      </li>
+    }
+  </ul>
+  <div class="hp-gallery-steps" hidden>
+    <button type="button" class="hp-button hp-cut" data-step="-1" aria-label="Scroll back"><HpIcon Name="previous" /></button>
+    <button type="button" class="hp-button hp-cut" data-step="1" aria-label="Scroll on"><HpIcon Name="next" /></button>
+  </div>
+  <dialog class="hp-viewer" aria-label="@Name">
+    <img alt="" width="1920" height="1080" />
+    <div>
+      <p aria-live="polite"></p>
+      <button type="button" class="hp-button hp-cut" data-show="-1" aria-label="Previous picture"><HpIcon Name="previous" /></button>
+      <button type="button" class="hp-button hp-cut" data-show="1" aria-label="Next picture"><HpIcon Name="next" /></button>
+      <button type="button" class="hp-button hp-cut" data-close aria-label="Close"><HpIcon Name="close" /></button>
+    </div>
+  </dialog>
+</div>
+
+@code {
+
+  [Parameter, EditorRequired]
+  public required GameShot[] Shots { get; set; }
+
+  /// <summary>What the strip holds, for screen readers.</summary>
+  [Parameter, EditorRequired]
+  public required string Name { get; set; }
+
+}

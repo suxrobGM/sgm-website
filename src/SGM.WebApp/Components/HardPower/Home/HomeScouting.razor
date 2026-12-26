@@ -1,0 +1,32 @@
+@* The picture is gray and dark except around the drone. home-scouting.js flies it after the pointer or to a chosen building. *@
+<section id="scouting" class="hp-scouting" data-scouting>
+  <HpHeading Title="Fog of war" />
+  <div class="hp-scouting-view" data-view>
+    <div class="hp-scouting-map">
+      <HpShot Name="ru-base-wide" Class="hp-scouting-dark" Alt="" Sizes="@Sizes" />
+      <HpShot Name="ru-base-wide" Class="hp-scouting-lit" Sizes="@Sizes" />
+      <span class="hp-scouting-sight" aria-hidden="true"></span>
+    </div>
+  </div>
+  <div class="hp-scouting-text">
+    <p>
+      Units and buildings stay hidden until somebody on the same side sees them. A recon drone circles high over the map and
+      is often the first to find a base. <span class="hp-scouting-hint">The drone follows the pointer.</span><span class="hp-scouting-hint is-touch">The drone follows the finger.</span>
+    </p>
+    <ul>
+      @foreach (var sighting in GameStart.Sightings)
+      {
+        <li>
+          <button type="button" data-x="@sighting.X" data-y="@sighting.Y">@sighting.Name</button>
+          <p>@sighting.Text</p>
+        </li>
+      }
+    </ul>
+  </div>
+</section>
+
+@code {
+
+  private const string Sizes = "(max-width: 700px) 200vw, 100vw";
+
+}

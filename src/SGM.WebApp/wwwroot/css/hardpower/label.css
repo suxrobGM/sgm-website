@@ -1,0 +1,15 @@
+.hp-label {
+  display: inline-block;
+  padding: 0.2em 0.6em;
+  background: var(--black);
+  color: var(--text);
+  font: 500 0.875rem/1.5 var(--mono);
+}
+
+.hp-label.is-usa {
+  color: var(--usa);
+}
+
+.hp-label.is-russia {
+  color: var(--russia);
+}
