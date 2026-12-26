@@ -8,7 +8,7 @@ public sealed record SupportRank(SupportPower First, SupportPower Second);
 
 public sealed record SupportTree(PlayableFaction Faction, SupportRank[] Ranks);
 
-/// <summary>Texts of the support section on the gameplay page. The factions page shows the powers too.</summary>
+/// <summary>Texts of the support section on the combat page. The factions page shows the powers too.</summary>
 public static class GameplaySupport
 {
     public const string Lead =

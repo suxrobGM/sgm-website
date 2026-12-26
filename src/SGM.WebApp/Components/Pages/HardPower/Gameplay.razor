@@ -5,18 +5,13 @@
 <HpPage Title="@GameplayStart.Title" Description="@GameplayStart.Description" Path="@GameplayStart.Path"
         Image="images/og/hardpower-gameplay.jpg" ImageAlt="A tank battle at night with the interface of Hard Power"
         Styles="Styles" Scripts="Scripts" Chapters="GameplayStart.Chapters">
-  <GameplayOpening />
+  <GameplayOpening Title="Gameplay" Lead="@GameplayStart.Lead" Path="@GameplayStart.Path" Topics="GameplayStart.Topics"
+                   Loop="battle" Alt="A tank battle at night with the interface on" />
   <MatchSection />
   <BaseSection />
   <FrontSection />
   <ScoutingSection />
   <PlansSection />
-  <InfantrySection />
-  <ArmorSection />
-  <ArtillerySection />
-  <AirSection />
-  <SupportSection />
-  <StrikesSection />
   <ModesSection />
 </HpPage>
 
@@ -25,15 +20,10 @@
   private static readonly string[] Styles =
   [
     "gameplay-parts", "gameplay-opening", "gameplay-match", "gameplay-base", "gameplay-base-plan", "gameplay-front",
-    "gameplay-scouting", "gameplay-plans",
-    "gameplay-infantry", "gameplay-armor", "gameplay-artillery", "gameplay-air", "gameplay-support", "gameplay-strikes",
-    "gameplay-modes",
+    "gameplay-scouting", "gameplay-plans", "gameplay-modes",
   ];
 
   private static readonly string[] Scripts =
-  [
-    "gameplay-opening", "gameplay-match", "gameplay-front", "gameplay-scouting", "gameplay-plans",
-    "gameplay-infantry", "gameplay-armor", "gameplay-artillery", "gameplay-support", "gameplay-modes",
-  ];
+    ["gameplay-opening", "gameplay-match", "gameplay-front", "gameplay-scouting", "gameplay-plans", "gameplay-modes"];
 
 }

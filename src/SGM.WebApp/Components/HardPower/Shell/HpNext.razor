@@ -1,0 +1,17 @@
+@* The way on at the end of a page: a picture with the name of the next one. *@
+@if (GameSite.FindNext(Path) is { } next)
+{
+  <a class="hp-next" href="@next.Route">
+    <HpShot Name="@next.Shot" Alt="" />
+    <span>Next page</span>
+    <strong>@next.Name <HpIcon Name="next" /></strong>
+  </a>
+}
+
+@code {
+
+  /// <summary>Route of the page that ends here.</summary>
+  [Parameter, EditorRequired]
+  public required string Path { get; set; }
+
+}

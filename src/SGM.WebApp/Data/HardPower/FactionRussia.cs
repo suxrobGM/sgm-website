@@ -24,7 +24,7 @@ public static class FactionRussia
         [
             new("Jamming", "Around the EW Station enemy guided weapons do less damage, and enemy recon drones turn back.", "ewstation"),
             new("A nuclear launcher on wheels", "The Iskander-M drives to its firing position. Only a Patriot stops the missile.", "iskander"),
-            new("Anti-air infantry", "The Verba Team hides well and shoots at helicopters and drones.", "verbateam"),
+            new("Anti-air infantry", "The Verba Team hides well and shoots at helicopters, drones and jets that come close.", "verbateam"),
             new("Attack drones", "The Lancet circles until it finds a vehicle, and then dives onto it.", "lancet"),
             new("Supplies by rail", "The Rail Depot fills up the reserves of the Supply Depots.", "raildepot"),
         ],

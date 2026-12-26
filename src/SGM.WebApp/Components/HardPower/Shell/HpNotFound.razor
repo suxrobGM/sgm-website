@@ -1,0 +1,21 @@
+@* Stands in for a page under /hardpower that doesn't exist. *@
+<HpPage Title="Page not found | Hard Power" Description="This page of Hard Power doesn't exist." Path="@GameSite.Home"
+        Image="images/og/hardpower-home.jpg" ImageAlt="A column of tanks on a bridge" Styles="Styles"
+        Chapters="Chapters">
+  <section id="lost" class="hp-lost">
+    <HpShot Name="crater-rim" Alt="A soldier at the rim of a crater" Eager />
+    <HpHeading Title="Page not found" IsPageTitle />
+    <div class="hp-buttons">
+      <HpButton Href="@GameSite.Home">Start page</HpButton>
+      <HpButton Href="@CombatStart.Path">Combat</HpButton>
+      <HpButton Href="hardpower/media">Media</HpButton>
+    </div>
+  </section>
+</HpPage>
+
+@code {
+
+  private static readonly string[] Styles = ["lost"];
+  private static readonly GameChapter[] Chapters = [new("lost", "Page not found")];
+
+}

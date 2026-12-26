@@ -16,7 +16,7 @@ public sealed record AirThreat(AirThreats Kind, string Name, string Card);
 /// <param name="Hits">Everything it shoots at.</param>
 public sealed record AirDefense(string Name, string Card, AirThreats Hits, string Text);
 
-/// <summary>Texts of the aircraft section on the gameplay page.</summary>
+/// <summary>Texts of the aircraft section on the combat page.</summary>
 public static class GameplayAir
 {
     public const string Lead =
@@ -67,5 +67,5 @@ public static class GameplayAir
 
     public const string Jamming =
         "The Russian EW Station covers its base with a jamming field. Enemy recon drones turn back there, enemy guided weapons do less " +
-        "damage, and Russian units vanish from the enemy's minimap.";
+        "damage, and Russian units vanish from the enemy's minimap. A power cut switches the field off.";
 }

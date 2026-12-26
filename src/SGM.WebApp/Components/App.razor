@@ -55,6 +55,6 @@
   public required HttpContext Context { get; set; }
 
   /// <summary>The pages of the game share the site, but not its keywords, icon font and scripts.</summary>
-  private bool IsGame => Context.Request.Path.StartsWithSegments($"/{GameSite.Home}");
+  private bool IsGame => GameSite.Holds(Context);
 
 }

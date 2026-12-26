@@ -16,6 +16,7 @@
   <a class="hp-skip hp-button" href="@Path#content">Skip to the content</a>
   <HpNav Path="@Path" />
   <main id="content">@ChildContent</main>
+  <HpNext Path="@Path" />
   <HpFooter />
   <HpPlayerBar Path="@Path" Chapters="Chapters" />
 </div>
@@ -28,7 +29,7 @@
 @code {
 
   private static readonly string[] SharedStyles =
-    ["base", "heading", "buttons", "label", "nav", "player-bar", "footer", "pictures", "trailer", "unit-card", "compare", "gallery"];
+    ["base", "heading", "buttons", "label", "nav", "player-bar", "next", "footer", "pictures", "trailer", "unit-card", "compare", "gallery"];
 
   private static readonly string[] SharedScripts =
     ["motion", "loops", "nav", "player-bar", "trailer", "compare", "gallery"];
@@ -58,9 +59,9 @@
   [Parameter]
   public string[] Scripts { get; set; } = [];
 
-  /// <summary>Sections the player bar lists. Without them it only shows the progress.</summary>
-  [Parameter]
-  public GameChapter[] Chapters { get; set; } = [];
+  /// <summary>Sections the player bar lists.</summary>
+  [Parameter, EditorRequired]
+  public required GameChapter[] Chapters { get; set; }
 
   [Parameter, EditorRequired]
   public required RenderFragment ChildContent { get; set; }

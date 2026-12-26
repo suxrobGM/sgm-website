@@ -1,0 +1,29 @@
+@page "/hardpower/combat"
+@using SGM.WebApp.Components.HardPower.Gameplay
+
+@* Texts: Data/HardPower/CombatStart.cs, and a Gameplay*.cs for each section. *@
+<HpPage Title="@CombatStart.Title" Description="@CombatStart.Description" Path="@CombatStart.Path"
+        Image="images/og/hardpower-combat.jpg" ImageAlt="Infantry holds a house against a tank in Hard Power"
+        Styles="Styles" Scripts="Scripts" Chapters="CombatStart.Chapters">
+  <GameplayOpening Title="Combat" Lead="@CombatStart.Lead" Path="@CombatStart.Path" Topics="CombatStart.Topics"
+                   Loop="combat" Alt="An American column crosses a bridge while the hill behind it burns" />
+  <InfantrySection />
+  <ArmorSection />
+  <ArtillerySection />
+  <AirSection />
+  <SupportSection />
+  <StrikesSection />
+</HpPage>
+
+@code {
+
+  private static readonly string[] Styles =
+  [
+    "gameplay-parts", "gameplay-opening", "gameplay-infantry", "gameplay-armor", "gameplay-artillery", "gameplay-air",
+    "gameplay-support", "gameplay-strikes",
+  ];
+
+  private static readonly string[] Scripts =
+    ["gameplay-opening", "gameplay-infantry", "gameplay-armor", "gameplay-artillery", "gameplay-support"];
+
+}

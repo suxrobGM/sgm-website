@@ -19,8 +19,8 @@ public static class GameplayStart
     public const string Title = "Gameplay | Hard Power";
 
     public const string Description =
-        "How a match of Hard Power goes: base building and supplies, the front line, scouting, battle plans, infantry, armor, " +
-        "artillery, aircraft, support powers, nuclear strikes and match modes.";
+        "How a match of Hard Power goes: base building and supplies, the front line, scouting, battle plans, match modes, maps " +
+        "and bots.";
 
     public const string Lead =
         "Each player builds a base, brings in supplies and sends out an army. A player without buildings and dozers is out.";
@@ -32,17 +32,10 @@ public static class GameplayStart
         new("front", "The front line", "shots/tank-attack"),
         new("scouting", "Scouting", "gameplay/recon-drone"),
         new("plans", "Battle plans", "shots/night-battle"),
-        new("infantry", "Infantry", "shots/garrisoned-house"),
-        new("armor", "Armor", "shots/abrams-column"),
-        new("artillery", "Artillery", "shots/howitzers"),
-        new("air", "Aircraft", "shots/ka52"),
-        new("support", "Support powers", "shots/airborne-drop"),
-        new("strikes", "Nuclear strikes", "shots/missile-launch"),
         new("modes", "Match modes", "shots/base-at-sunrise"),
     ];
 
-    public static readonly GameChapter[] Chapters =
-        [new("opening", "Opening"), .. Topics.Select(topic => new GameChapter(topic.Id, topic.Name))];
+    public static readonly GameChapter[] Chapters = ListChapters(Topics);
 
     public static readonly MatchStage[] Stages =
     [
@@ -107,4 +100,8 @@ public static class GameplayStart
             new("Rank 5", 23, 28),
         ]),
     ];
+
+    /// <summary>The chapters of a page that starts with a <c>GameplayOpening</c>.</summary>
+    public static GameChapter[] ListChapters(GameplayTopic[] topics) =>
+        [new("opening", "Opening"), .. topics.Select(topic => new GameChapter(topic.Id, topic.Name))];
 }

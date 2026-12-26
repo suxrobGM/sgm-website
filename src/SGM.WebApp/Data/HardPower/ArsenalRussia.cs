@@ -343,7 +343,7 @@ public static class ArsenalRussia
         {
             Also = "energy generator plant",
             Use = "Running the base",
-            Weakness = "When power runs short, factories slow down and the Rail Depot stops.",
+            Weakness = "When power runs short, factories slow down, and the Rail Depot and the EW Station stop.",
             FromLabel = "Built by",
             From = ["russia-dozer"],
             Upgrade = new("Upgrade", "Second Power Unit", "Doubles the power of one plant and makes it harder to destroy."),

@@ -76,27 +76,27 @@ public static class GameStart
             "Each soldier in a house takes a window and covers the ground in front of it. Explosives break the walls open, " +
             "and a fire spreads from room to room until the squad has to leave.",
             "garrison", "garrisoned-house",
-            "hardpower/gameplay#infantry", "Infantry and cover"),
+            "hardpower/combat#infantry", "Infantry and cover"),
         new("Armor",
             "Shells land where they were aimed, so a moving tank can get out of the way. Armor is weaker on the sides and " +
             "the rear. Wrecks stay on the field, and squads take cover behind them.",
             "armor", "abrams-column",
-            "hardpower/gameplay#armor", "Tanks and vehicles"),
+            "hardpower/combat#armor", "Tanks and vehicles"),
         new("Artillery",
             "Howitzers and rocket launchers reach far past their own sight, so a scout or a drone has to find the targets. " +
             "Rockets can also be fired blind into the fog of war.",
             "artillery", "howitzers",
-            "hardpower/gameplay#artillery", "Artillery and scouting"),
+            "hardpower/combat#artillery", "Artillery and scouting"),
         new("Aircraft",
             "Jets take off from an airfield, attack in passes and return there to rearm. Helicopters fly low over the trees. " +
             "Patriot and S-400 launchers shoot at both.",
             "air", "f35-runway",
-            "hardpower/gameplay#air", "Aircraft and air defense"),
+            "hardpower/combat#air", "Aircraft and air defense"),
         new("Support",
             "Destroying enemy forces earns points for support powers. There are five ranks, and each one offers two powers to " +
             "pick from. One of the American powers is a C-130J that drops paratroopers.",
             "airborne", "airborne-drop",
-            "hardpower/gameplay#support", "Support powers"),
+            "hardpower/combat#support", "Support powers"),
     ];
 
     /// <summary>What the drone finds on the picture of the Russian base.</summary>
@@ -104,7 +104,7 @@ public static class GameStart
     [
         new("Power House", "Makes the power. Without it the factories slow down.", 22, 45),
         new("Headquarters", "Builds the dozers that put up every other building.", 33, 58),
-        new("Rail Depot", "Brings in supplies that don't come from a field.", 58, 34),
+        new("Rail Depot", "Fills up the reserve of every Supply Depot.", 58, 34),
         new("Tank Repair Plant", "Builds the vehicles and repairs the ones parked next to it.", 75, 58),
         new("Krona Shelter", "Holds a Yars missile. Without the shelter there is no launch.", 58, 80),
         new("Command Post", "Opens the way to tanks, artillery and drones.", 11, 74),

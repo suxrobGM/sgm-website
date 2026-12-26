@@ -8,10 +8,6 @@
     {
       <a href="@($"{Path}#{chapter.Id}")" data-part="@chapter.Id"><span>@chapter.Name</span></a>
     }
-    @if (Chapters.Length == 0)
-    {
-      <i data-part="content"></i>
-    }
   </nav>
   <button type="button" class="hp-player-now" popovertarget="hp-chapters">
     <span class="hp-hidden">Chapters, now</span> <span data-now></span> <HpIcon Name="previous" />
@@ -29,7 +25,7 @@
   [Parameter, EditorRequired]
   public required string Path { get; set; }
 
-  [Parameter]
-  public GameChapter[] Chapters { get; set; } = [];
+  [Parameter, EditorRequired]
+  public required GameChapter[] Chapters { get; set; }
 
 }

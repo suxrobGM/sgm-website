@@ -16,7 +16,8 @@ two themes that render the same content, a research page, and a contact form.
 | `/xp`                     | Windows XP: the portfolio as desktop windows                                 |
 | `/research`               | Papers, summaries and BibTeX                                                 |
 | `/hardpower`              | Hard Power, the RTS game I'm making as Volty Games                           |
-| `/hardpower/gameplay`     | How a match goes: base, fighting, aircraft, strikes and modes                |
+| `/hardpower/gameplay`     | How a match goes: base, front line, scouting, battle plans and modes         |
+| `/hardpower/combat`       | Infantry, armor, artillery, aircraft, support powers and nuclear strikes     |
 | `/hardpower/arsenal`      | Every unit and building of both factions                                     |
 | `/hardpower/factions`     | The United States, Russia and the planned nations                            |
 | `/hardpower/media`        | Trailer, screenshots, logos and texts for articles                           |

@@ -3,7 +3,7 @@ namespace SGM.WebApp.Data.HardPower;
 /// <param name="Id">Name of the side in gameplay-armor.js.</param>
 public sealed record ArmorSide(string Id, string Name, string Text);
 
-/// <summary>Texts of the armor section on the gameplay page.</summary>
+/// <summary>Texts of the armor section on the combat page.</summary>
 public static class GameplayArmor
 {
     public const string Lead =

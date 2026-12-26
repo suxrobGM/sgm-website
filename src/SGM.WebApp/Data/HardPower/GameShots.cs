@@ -78,7 +78,6 @@ public static class GameShots
         new("battle-from-above", "Missiles cross a battlefield seen from above", "battle", "vehicles"),
         new("abrams-factory", "An Abrams tank leaves the Vehicle Factory", "vehicles", "bases"),
         new("usa-patriot", "Two Patriot launchers in a wheat field", "vehicles"),
-        new("ru-tanks", "T-90M tanks in a green field by a river", "vehicles"),
         new("apache-over-village", "An Apache helicopter and an F-35A fly over a village", "aircraft", "battle"),
     ];
 

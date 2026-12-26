@@ -6,7 +6,7 @@ public sealed record StrikeMoment(string Name, string Text, string Shot);
 /// <param name="Card">Path under images/hardpower/cards, without the extension.</param>
 public sealed record LaunchSite(string Name, string Text, string Card);
 
-/// <summary>Texts of the strikes section on the gameplay page.</summary>
+/// <summary>Texts of the strikes section on the combat page.</summary>
 public static class GameplayStrikes
 {
     public const string Lead = "A nuclear strike sets a player back, but it doesn't end the match on its own. The pictures show one base before and after.";

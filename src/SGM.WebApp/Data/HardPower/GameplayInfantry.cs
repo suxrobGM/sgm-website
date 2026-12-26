@@ -1,6 +1,6 @@
 namespace SGM.WebApp.Data.HardPower;
 
-/// <summary>Texts of the infantry section on the gameplay page.</summary>
+/// <summary>Texts of the infantry section on the combat page.</summary>
 public static class GameplayInfantry
 {
     public const string Lead =
