@@ -55,6 +55,19 @@
   border-bottom-color: var(--text);
 }
 
+.hp-nav-notice {
+  color: var(--muted);
+  font: 600 0.9375rem/44px var(--head);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.hp-nav-notice:hover {
+  color: var(--bright);
+  text-decoration: underline;
+  text-underline-offset: 0.35em;
+}
+
 .hp-nav > .hp-button {
   min-height: 44px;
   font-size: 1rem;
@@ -95,13 +108,20 @@
   color: var(--ember);
 }
 
+/* No room for it next to the links, nor on a phone. The footer says it too. */
+@media (max-width: 580px), (min-width: 941px) and (max-width: 1239px) {
+  .hp-nav-notice {
+    display: none;
+  }
+}
+
 @media (max-width: 940px) {
   .hp-nav-links {
     display: none;
   }
 
-  .hp-nav > .hp-button {
-    margin-left: auto;
+  .hp-nav-home {
+    margin-right: auto;
   }
 
   .hp-nav-menu {

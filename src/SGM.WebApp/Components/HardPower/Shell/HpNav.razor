@@ -1,4 +1,5 @@
 @* The black bar on top. shared/nav.js slides it away while the page scrolls down. *@
+@using SGM.WebApp.Data.HardPower.Status
 <header class="hp-nav">
   <a class="hp-nav-home" href="@GameSite.Home" aria-current="@Current(GameSite.Home)">
     <img src="images/hardpower/logo-hardpower.webp" alt="Hard Power" width="1200" height="563" />
@@ -9,6 +10,7 @@
       <a href="@entry.Route" aria-current="@Current(entry.Route)">@entry.Name</a>
     }
   </nav>
+  <a class="hp-nav-notice" href="@StatusPage.Page.Route">In development, not final</a>
   <HpButton Href="@GameSite.Discord"><HpIcon Name="discord" /> Discord</HpButton>
   <button type="button" class="hp-nav-menu" popovertarget="hp-menu"><HpIcon Name="menu" /> Menu</button>
 
