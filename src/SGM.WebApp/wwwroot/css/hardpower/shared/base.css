@@ -1,6 +1,6 @@
-/* Stands in for the stencil face while it loads, and is as narrow, so nothing jumps. */
+/* Stands in for the title face while it loads, and is as narrow, so nothing jumps. */
 @font-face {
-  font-family: "Stencil Stand-In";
+  font-family: "Title Stand-In";
   src: local("Arial Bold"), local("Roboto Bold"), local("Helvetica Bold");
   size-adjust: 62%;
 }
@@ -28,7 +28,7 @@
   /* The screen above the player bar. */
   --view: calc(100svh - var(--bar));
 
-  --display: "Big Shoulders Stencil", "Stencil Stand-In", Impact, sans-serif;
+  --display: "Big Shoulders", "Title Stand-In", Impact, sans-serif;
 
   --edge: clamp(20px, 5vw, 8rem);
 

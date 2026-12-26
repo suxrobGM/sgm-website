@@ -65,7 +65,7 @@
   border-color: var(--muted);
 }
 
-/* The same stencil list as on the start page. */
+/* The same list as on the start page. */
 .ar-classes span {
   display: flex;
   align-items: baseline;
