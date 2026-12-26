@@ -19,7 +19,7 @@ public sealed class EmailSender(
 
         try
         {
-            var client = ResendClient.Create(_options.ApiKey!);
+            var client = ResendClient.Create(_options.ApiKey);
             var message = new EmailMessage
             {
                 From = $"{_options.SenderName} <{_options.SenderMail}>",

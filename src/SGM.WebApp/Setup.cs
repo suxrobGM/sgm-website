@@ -29,17 +29,13 @@ internal static class Setup
 
     public static WebApplication ConfigurePipeline(this WebApplication app)
     {
-        if (app.Environment.IsDevelopment())
-        {
-            app.UseDeveloperExceptionPage();
-        }
-        else
+        if (!app.Environment.IsDevelopment())
         {
             app.UseExceptionHandler("/Error");
             app.UseHsts();
         }
 
-        // Empty 404s (unknown URLs) re-run the pipeline as /not-found, which renders the "Wasted" page.
+        // Empty 404s (unknown URLs) re-run the pipeline as /not-found.
         app.UseStatusCodePagesWithReExecute("/not-found", createScopeForStatusCodePages: true);
         app.UseHttpsRedirection();
 
@@ -59,11 +55,10 @@ internal static class Setup
             },
         });
         app.UseRouting();
-        app.UseCookiePolicy();
         app.UseAntiforgery();
 
         app.MapControllers();
-        app.MapGet($"/{GameSite.Discord}", () => Results.Redirect("https://discord.gg/BzwDYsNxaM"));
+        app.MapGet($"/{GameSite.Discord}", () => Results.Redirect(GameSite.DiscordInvite));
         app.MapRazorComponents<App>()
             .AddInteractiveServerRenderMode();
 

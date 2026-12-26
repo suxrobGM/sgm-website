@@ -18,7 +18,7 @@ try
 
     builder.ConfigureServices().ConfigurePipeline().Run();
 }
-catch (Exception ex) when (ex.GetType().Name is not "StopTheHostException")
+catch (Exception ex)
 {
     Log.Fatal(ex, "Unhandled exception");
 }
