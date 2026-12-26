@@ -1,0 +1,9 @@
+[fmt]
+printWidth = 120
+
+[lint.globals]
+Blazor = "readonly"
+grecaptcha = "readonly"
+
+[lint.rules]
+curly = ["error", "all"]

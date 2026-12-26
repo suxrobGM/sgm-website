@@ -1,0 +1,14 @@
+{
+  "name": "sgm-website",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "dotnet watch --project src/SGM.WebApp",
+    "start": "dotnet run --project src/SGM.WebApp",
+    "build": "dotnet build",
+    "resume": "powershell -ExecutionPolicy Bypass -File ./resume/build.ps1",
+    "lint": "bun lint --no-script src/SGM.WebApp/wwwroot/js",
+    "format": "bun fmt --no-script src/SGM.WebApp/wwwroot/js src/SGM.WebApp/wwwroot/css",
+    "format:check": "bun fmt --no-script --check src/SGM.WebApp/wwwroot/js src/SGM.WebApp/wwwroot/css"
+  }
+}

@@ -12,6 +12,9 @@ dotnet run --project src/SGM.WebApp            # http://localhost:8000
 dotnet build                                   # fails while the site runs, because bin/ is locked
 dotnet build src/SGM.WebApp -o <temp dir>      # builds anyway
 ./resume/build.ps1                             # rebuilds the resume PDFs and copies them into the site
+bun run dev                                    # runs the site with hot reload; also start, build, resume
+bun run lint                                   # lints the scripts; every if and loop needs braces
+bun run format                                 # formats wwwroot css and js; format:check only checks
 ```
 
 There are no tests. Check UI changes in the browser.
