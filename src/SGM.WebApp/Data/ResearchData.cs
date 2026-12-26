@@ -235,7 +235,7 @@ public static class ResearchData
         {
             ["@type"] = "ScholarlyArticle",
             ["headline"] = p.Title,
-            ["author"] = "Sukhrob Ilyosbekov",
+            ["author"] = p.Authors.Replace("S. Ilyosbekov", PortfolioData.FullName).Split(", "),
             ["url"] = p.ArxivUrl,
             ["identifier"] = $"arXiv:{p.ArxivId}",
         }).ToArray(),

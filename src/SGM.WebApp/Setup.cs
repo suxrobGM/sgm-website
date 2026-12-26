@@ -31,7 +31,7 @@ internal static class Setup
     {
         if (!app.Environment.IsDevelopment())
         {
-            app.UseExceptionHandler("/Error");
+            app.UseExceptionHandler("/Error", createScopeForErrors: true);
             app.UseHsts();
         }
 
@@ -54,6 +54,18 @@ internal static class Setup
                 }
             },
         });
+
+        // Pages are mapped for GET only. The server leaves the body out of the answer to a HEAD request.
+        app.Use((context, next) =>
+        {
+            if (HttpMethods.IsHead(context.Request.Method) && !context.Request.Path.StartsWithSegments("/api"))
+            {
+                context.Request.Method = HttpMethods.Get;
+            }
+
+            return next(context);
+        });
+
         app.UseRouting();
         app.UseAntiforgery();
 

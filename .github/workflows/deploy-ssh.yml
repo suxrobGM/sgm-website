@@ -89,7 +89,7 @@ jobs:
           GOOGLE_CREDENTIALS: ${{ secrets.GOOGLE_CREDENTIALS }}
         run: |
           mkdir -p out/keys
-          printf '%s' "$ENV_DOCKER" > out/.env
+          printf '%s\n' "$ENV_DOCKER" > out/.env
           printf '%s' "$GOOGLE_CREDENTIALS" > out/keys/sa.json
           cp deploy/docker-compose.yml out/docker-compose.yml
 
@@ -153,10 +153,17 @@ jobs:
             sleep 15
 
             echo "=== App Health Check ==="
-            curl -sfI http://127.0.0.1:8000/ | head -1 || echo "App not responding yet"
+            up=false
+            for attempt in 1 2 3 4 5; do
+              if curl -sf -o /dev/null http://127.0.0.1:8000/; then up=true; break; fi
+              sleep 3
+            done
+            echo "App is up: $up"
 
             echo "=== Container Status ==="
             docker compose -f ${{ env.APP_DIR }}/docker-compose.yml ps --format "table {{.Name}}\t{{.Status}}"
 
             echo "=== Recent Logs ==="
             docker compose -f ${{ env.APP_DIR }}/docker-compose.yml logs --tail=20 2>/dev/null || true
+
+            [ "$up" = true ]

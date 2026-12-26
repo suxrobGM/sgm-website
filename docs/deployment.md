@@ -5,14 +5,14 @@ Push to `prod` → [`deploy-ssh.yml`](../.github/workflows/deploy-ssh.yml) build
 ## Pipeline
 
 - **`build`** — matrix-driven; builds each Dockerfile, caches layers in GHCR (`:buildcache`), pushes `:latest` to `ghcr.io/suxrobgm/sgm-website/<image>`. Concurrency cancels superseded builds per image.
-- **`deploy`** — writes `.env` and `keys/sa.json` from secrets, SCPs them with `docker-compose.yml` to `~/deploy/sgm-main`, then `docker compose up -d --force-recreate`. `cancel-in-progress: false` so deploys never abort mid-flight. Final step curls `127.0.0.1:8000/` as a health probe.
+- **`deploy`** — writes `.env` and `keys/sa.json` from secrets, SCPs them with `docker-compose.yml` to `~/deploy/sgm-main`, then `docker compose up -d --force-recreate`. `cancel-in-progress: false` so deploys never abort mid-flight. Final step curls `127.0.0.1:8000/` as a health probe and fails if the site does not answer.
 
 ## Compose
 
 [`deploy/docker-compose.yml`](../deploy/docker-compose.yml) — single `sgm-web` service:
 
 - Image: `ghcr.io/${GITHUB_REPOSITORY}/web:${IMAGE_TAG}` (vars appended to `.env` by the deploy step; defaults work for local runs).
-- Mounts `./keys:ro` and `./logs`.
+- Mounts `./keys:ro`, `./logs` and `./data-protection`. The last one keeps the form keys, so a form that was open during a deploy still works.
 - Binds `127.0.0.1:8000 → 8080`. Nginx on the host proxies `suxrobgm.net` to `127.0.0.1:8000`.
 
 ## Secrets
