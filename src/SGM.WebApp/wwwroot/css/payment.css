@@ -1,4 +1,3 @@
-/* Variables live on .pay-wrap so they cascade into the ChildContent each page renders. */
 .pay-wrap {
   --pay-bg: #14161c;
   --pay-card: #1d2029;
@@ -60,11 +59,10 @@
 .pay-brand .name { font-weight: 700; letter-spacing: 0.2px; }
 .pay-brand .name small { display: block; color: var(--pay-muted); font-weight: 400; font-size: 12px; }
 
-/* Shared bits the consumer pages render into ChildContent, reached via ::deep. */
-::deep .pay-title { margin: 0 0 4px; font-size: 20px; }
-::deep .pay-subtitle { margin: 0 0 24px; color: var(--pay-muted); font-size: 14px; }
+.pay-title { margin: 0 0 4px; font-size: 20px; }
+.pay-subtitle { margin: 0 0 24px; color: var(--pay-muted); font-size: 14px; }
 
-::deep .pay-btn {
+.pay-btn {
   box-sizing: border-box;
   display: block;
   width: 100%;
@@ -82,5 +80,85 @@
   transition: filter 0.15s ease, transform 0.05s ease;
 }
 
-::deep .pay-btn:hover { filter: brightness(1.06); }
-::deep .pay-btn:active { transform: translateY(1px); }
+.pay-btn:hover { filter: brightness(1.06); }
+.pay-btn:active { transform: translateY(1px); }
+
+.pay-amount {
+  margin: 8px 0 24px;
+  font-size: 40px;
+  font-weight: 800;
+  text-align: center;
+}
+
+.pay-rows {
+  margin-bottom: 24px;
+  border-top: 1px solid var(--pay-border);
+}
+
+.pay-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--pay-border);
+  font-size: 14px;
+}
+
+.pay-row .label { color: var(--pay-muted); }
+.pay-row .value { font-weight: 600; text-align: right; word-break: break-word; }
+
+.pay-note { margin-top: 16px; color: var(--pay-muted); font-size: 12px; text-align: center; }
+
+.pay-field { display: block; margin-bottom: 16px; }
+
+.pay-label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--pay-muted);
+  font-size: 13px;
+}
+
+.pay-input {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--pay-border);
+  border-radius: 10px;
+  background: var(--pay-bg);
+  color: var(--pay-text);
+  font-family: inherit;
+  font-size: 15px;
+}
+
+.pay-input:focus {
+  outline: none;
+  border-color: var(--pay-accent);
+}
+
+.pay-error-text {
+  margin: -8px 0 16px;
+  color: var(--pay-error);
+  font-size: 13px;
+}
+
+.pay-result {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--pay-border);
+}
+
+.pay-btn.secondary {
+  margin-top: 12px;
+  border: 1px solid var(--pay-border);
+  background: transparent;
+  color: var(--pay-text);
+}
+
+.pay-status-icon {
+  margin-bottom: 12px;
+  font-size: 64px;
+  text-align: center;
+}
+
+.pay-status-icon.success { color: var(--pay-success); }
+.pay-status-icon.error { color: var(--pay-error); }

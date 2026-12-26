@@ -1,8 +1,16 @@
-@* Shared chrome for the payment pages: full-bleed background, centered card, optional FreeKassa brand. *@
+@* The frame of the payment pages: head tags, full-bleed background, centered card, optional FreeKassa brand. *@
+@inject StaticAssetVersion AssetVersion
+
+<PageTitle>@Title | suxrobgm.net</PageTitle>
+
+<HeadContent>
+  @Head
+  <link rel="stylesheet" href="@AssetVersion.Url("css/payment.css")" />
+</HeadContent>
 
 <div class="pay-wrap">
   <div class="pay-card@(Centered ? " pay-center" : null)">
-    @if (!string.IsNullOrEmpty(BrandName))
+    @if (BrandName is not null)
     {
       <div class="pay-brand">
         <div class="logo">FK</div>
@@ -18,8 +26,24 @@
 </div>
 
 @code {
-    [Parameter] public string? BrandName { get; set; }
-    [Parameter] public string? BrandTagline { get; set; }
-    [Parameter] public bool Centered { get; set; }
-    [Parameter] public RenderFragment? ChildContent { get; set; }
+
+  [Parameter, EditorRequired]
+  public required string Title { get; set; }
+
+  /// <summary>Further head tags. Blazor renders one HeadContent per page, so pages must not add their own.</summary>
+  [Parameter]
+  public RenderFragment? Head { get; set; }
+
+  [Parameter]
+  public string? BrandName { get; set; }
+
+  [Parameter]
+  public string? BrandTagline { get; set; }
+
+  [Parameter]
+  public bool Centered { get; set; }
+
+  [Parameter]
+  public RenderFragment? ChildContent { get; set; }
+
 }

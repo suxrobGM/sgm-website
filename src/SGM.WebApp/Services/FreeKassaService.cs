@@ -1,7 +1,6 @@
 using System.Net.Http.Json;
 using Microsoft.Extensions.Options;
 using SGM.WebApp.Options;
-using SGM.WebApp.Utils;
 
 namespace SGM.WebApp.Services;
 

@@ -3,10 +3,8 @@ using SGM.WebApp.Services;
 
 namespace SGM.WebApp.Components.Pages.Payment;
 
-public partial class Pay
+public partial class Pay(IFreeKassaService freeKassa)
 {
-    [Inject] private IFreeKassaService FreeKassa { get; set; } = null!;
-
     [SupplyParameterFromQuery(Name = "order")] public string? Order { get; set; }
     [SupplyParameterFromQuery(Name = "amount")] public string? Amount { get; set; }
     [SupplyParameterFromQuery(Name = "currency")] public string? Currency { get; set; }
@@ -14,8 +12,8 @@ public partial class Pay
     [SupplyParameterFromQuery(Name = "ret")] public string? Ret { get; set; }
     [SupplyParameterFromQuery(Name = "sign")] public string? Sign { get; set; }
 
-    private bool valid;
-    private string checkoutUrl = string.Empty;
+    /// <summary>Null when the link misses a value or has a wrong signature.</summary>
+    private string? checkoutUrl;
 
     protected override void OnInitialized()
     {
@@ -25,10 +23,9 @@ public partial class Pay
             return;
         }
 
-        valid = FreeKassa.VerifyProxyRedirect(Order!, Amount!, Currency!, Ret!, Sign!);
-        if (valid)
+        if (freeKassa.VerifyProxyRedirect(Order!, Amount!, Currency!, Ret!, Sign!))
         {
-            checkoutUrl = FreeKassa.BuildCheckoutUrl(Order!, Amount!, Currency!, Ret!);
+            checkoutUrl = freeKassa.BuildCheckoutUrl(Order!, Amount!, Currency!, Ret!);
         }
     }
 }

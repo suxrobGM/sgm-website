@@ -1,9 +1,7 @@
 @page "/pay/freekassa"
 
-<PageTitle>Payment | suxrobgm.net</PageTitle>
-
-<PaymentLayout BrandName="FreeKassa" BrandTagline="secure payment · suxrobgm.net">
-  @if (!valid)
+<PaymentLayout Title="Payment" BrandName="FreeKassa" BrandTagline="secure payment · suxrobgm.net">
+  @if (checkoutUrl is null)
   {
     <h1 class="pay-title">Invalid payment link</h1>
     <p class="pay-subtitle">
