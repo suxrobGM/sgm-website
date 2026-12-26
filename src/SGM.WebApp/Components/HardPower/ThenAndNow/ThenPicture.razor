@@ -1,0 +1,21 @@
+@* One version of a subject. gallery.js opens it large. *@
+<a class="hp-version @Class" href="@Shot.File" data-caption="@Shot.Caption" data-version="@Shot.Version" style="--focus: @Shot.Focus%">
+  <HpShot Name="@Shot.Name" Folder="@Shot.Folder" Alt="@Shot.Caption" Sizes="@Sizes" Eager="Eager" />
+  <HpLabel Text="@(Shot.Version ?? "")" />
+</a>
+
+@code {
+
+  [Parameter, EditorRequired]
+  public required GameShot Shot { get; set; }
+
+  [Parameter]
+  public string? Class { get; set; }
+
+  [Parameter]
+  public string Sizes { get; set; } = "100vw";
+
+  [Parameter]
+  public bool Eager { get; set; }
+
+}

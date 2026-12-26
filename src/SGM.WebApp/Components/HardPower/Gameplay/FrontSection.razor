@@ -1,0 +1,44 @@
+<section id="front" class="gp-front">
+  <div class="gp-front-text">
+    <HpHeading Title="The front line" />
+    <p class="gp-lead">@GameplayFront.Lead</p>
+    <dl>
+      @foreach (var rule in GameplayFront.Rules)
+      {
+        <div>
+          <dt><img src="@($"images/hardpower/cards/neutral/{rule.Icon}.webp")" alt="" width="384" height="384" loading="lazy" />@rule.Name</dt>
+          <dd>@rule.Text</dd>
+        </div>
+      }
+    </dl>
+    <p class="gp-front-hint">The blue units can be moved with the mouse, a finger or the arrow keys.</p>
+  </div>
+  <FrontMap />
+
+  <h3 class="gp-sub">Points to capture</h3>
+  <ul class="gp-points">
+    @foreach (var point in GameplayFront.Strategic)
+    {
+      <li>
+        <img src="@($"images/hardpower/cards/neutral/{point.Badge}.webp")" alt="" width="384" height="384" loading="lazy" decoding="async" />
+        <h4>@point.Name</h4>
+        <p>@point.Text</p>
+        <p>@point.WeakSpot</p>
+      </li>
+    }
+  </ul>
+
+  <div class="gp-village-text">
+    <h3 class="gp-sub">Neutral buildings</h3>
+    <p>@GameplayFront.BuildingsText</p>
+  </div>
+  <ul class="gp-village" tabindex="0" aria-label="Neutral buildings">
+    @foreach (var building in GameplayFront.Buildings)
+    {
+      <li>
+        <img src="@($"images/hardpower/cards/neutral/{building.Card}.webp")" alt="" width="384" height="384" loading="lazy" decoding="async" />
+        <span>@building.Name</span>
+      </li>
+    }
+  </ul>
+</section>

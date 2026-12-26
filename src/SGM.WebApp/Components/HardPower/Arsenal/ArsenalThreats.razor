@@ -1,0 +1,26 @@
+<section id="threats" class="ar-threats">
+  <HpHeading Title="Threats and answers" />
+  <dl>
+    @foreach (var threat in ArsenalAnswers.Threats)
+    {
+      <div>
+        <dt>@threat.Name</dt>
+        <dd>
+          <p>@threat.Answer</p>
+          <ul>
+            @foreach (var entry in threat.Entries.Select(GameArsenal.Find))
+            {
+              <li>
+                <a href="@entry.Link">
+                  <img src="@entry.Picture" alt="@entry.Name" width="512" height="512" loading="lazy" decoding="async" />
+                  <span aria-hidden="true">@entry.Name</span>
+                </a>
+              </li>
+            }
+          </ul>
+        </dd>
+      </div>
+    }
+  </dl>
+  <HpLink Href="hardpower/factions" Text="How the two armies differ" />
+</section>

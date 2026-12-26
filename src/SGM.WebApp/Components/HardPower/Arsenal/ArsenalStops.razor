@@ -1,0 +1,46 @@
+@* Both armies face each other. arsenal-stops.js draws a line from each unit that stops the picked one. *@
+<section id="stops" class="ar-stops" data-stops>
+  <HpHeading Title="What stops what"
+             Lead="Every unit has something on the other side that stops it. The board shows it for the unit that is picked." />
+  <div class="ar-board" data-board>
+    <fieldset class="ar-side is-usa">
+      <legend>United States</legend>
+      @foreach (var id in ArsenalAnswers.Usa)
+      {
+        <ArsenalTile Entry="GameArsenal.Find(id)" Checked="@(id == ArsenalAnswers.First)" />
+      }
+    </fieldset>
+    <div class="ar-field" aria-live="polite">
+      @foreach (var entry in ArsenalAnswers.Usa.Concat(ArsenalAnswers.Russia).Select(GameArsenal.Find))
+      {
+        <div data-case="@entry.Id" hidden="@(entry.Id != ArsenalAnswers.First)">
+          <h3>@entry.Name</h3>
+          <ul>
+            @foreach (var answer in entry.StoppedBy.Where(answer => IsOnBoard(answer.Entry)))
+            {
+              var enemy = GameArsenal.Find(answer.Entry);
+              <li data-from="@enemy.Id">
+                <strong>@enemy.Name</strong>
+                <span>@answer.Reason</span>
+              </li>
+            }
+          </ul>
+          <HpLink Href="@entry.Link" Text="@($"More about the {entry.Name}")" />
+        </div>
+      }
+    </div>
+    <fieldset class="ar-side is-russia">
+      <legend>Russia</legend>
+      @foreach (var id in ArsenalAnswers.Russia)
+      {
+        <ArsenalTile Entry="GameArsenal.Find(id)" />
+      }
+    </fieldset>
+  </div>
+</section>
+
+@code {
+
+  private static bool IsOnBoard(string id) => ArsenalAnswers.Usa.Contains(id) || ArsenalAnswers.Russia.Contains(id);
+
+}

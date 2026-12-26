@@ -1,0 +1,27 @@
+<section id="logos" class="hp-logos">
+  <HpHeading Title="Logos" Lead="The letters are bone white with a transparent ground, so they need a dark picture or color behind them." />
+  <ul>
+    @foreach (var logo in GameMedia.Logos)
+    {
+      <li class="@logo.Class">
+        @if (logo.Class == "is-game")
+        {
+          <HpShot Name="tank-line" Alt="" />
+        }
+        <img src="@Path(logo, "webp")" alt="@logo.Name" width="@logo.Width" height="@logo.Height" loading="lazy" />
+        <div>
+          <h3>@logo.Name</h3>
+          <span>@logo.Width x @logo.Height</span>
+          <a class="hp-button hp-cut" href="@Path(logo, "png")" download aria-label="@($"{logo.Name} as PNG")">PNG</a>
+          <a class="hp-button hp-cut" href="@Path(logo, "webp")" download aria-label="@($"{logo.Name} as WebP")">WebP</a>
+        </div>
+      </li>
+    }
+  </ul>
+</section>
+
+@code {
+
+  private static string Path(GameLogo logo, string type) => $"images/hardpower/media/{logo.File}.{type}";
+
+}

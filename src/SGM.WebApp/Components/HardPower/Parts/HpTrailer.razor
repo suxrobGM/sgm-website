@@ -1,11 +1,12 @@
 @* A plain link to YouTube. trailer.js turns a click into the player, so nothing loads from YouTube before it. *@
 <div class="hp-trailer @Class" data-trailer="@GameSite.TrailerId">
   <a href="@($"https://www.youtube.com/watch?v={GameSite.TrailerId}")">
-    <img src="images/hardpower/trailer.webp" alt="Tanks and helicopters attack a village road" width="1920" height="1080" loading="lazy" decoding="async" />
+    <img src="images/hardpower/trailer.webp" alt="Tanks and helicopters attack a village road" width="1920" height="1080"
+         loading="@(Eager ? "eager" : "lazy")" fetchpriority="@(Eager ? "high" : null)" decoding="async" />
     <span class="hp-trailer-play hp-cut">
       <HpIcon Name="play" />
       <strong>@GameSite.TrailerName</strong>
-      <time datetime="PT1M15S">@GameSite.TrailerLength</time>
+      <time datetime="PT1M19S">@GameSite.TrailerLength</time>
     </span>
   </a>
 </div>
@@ -14,5 +15,9 @@
 
   [Parameter]
   public string? Class { get; set; }
+
+  /// <summary>Loads the picture at once, for a trailer in the first view.</summary>
+  [Parameter]
+  public bool Eager { get; set; }
 
 }

@@ -1,0 +1,47 @@
+@* A match laid out like the timeline of an editing desk. gameplay-match.js moves the playhead and shows the stage under it.
+   Without it the stages stand below each other. *@
+<section id="match" class="gp-match" data-match>
+  <HpHeading Title="A match from start to end" />
+  <ol class="gp-stages">
+    @foreach (var stage in GameplayStart.Stages)
+    {
+      <li>
+        <HpShot Name="@stage.Shot" Sizes="(max-width: 900px) 100vw, 57vw" />
+        <div>
+          <h3>@stage.Name</h3>
+          <p>@stage.Text</p>
+        </div>
+      </li>
+    }
+  </ol>
+  <div class="gp-timeline" data-timeline>
+    <div class="gp-timeline-strip" style="--quarters: @Quarters">
+      <div class="gp-timeline-stages">
+        @foreach (var stage in GameplayStart.Stages)
+        {
+          <button type="button">@stage.Name</button>
+        }
+      </div>
+      @foreach (var track in GameplayStart.Tracks)
+      {
+        <div class="gp-track">
+          <h3>@track.Name</h3>
+          <ul>
+            @foreach (var span in track.Spans)
+            {
+              <li data-start="@span.Start" data-end="@span.End" style="grid-column: @(span.Start + 1) / @(span.End + 1)">@span.Name</li>
+            }
+          </ul>
+        </div>
+      }
+      <input type="range" min="0" max="@(Quarters - 1)" value="2" aria-label="Moment of the match" hidden />
+      <span class="gp-timeline-head" aria-hidden="true"></span>
+    </div>
+  </div>
+</section>
+
+@code {
+
+  private static readonly int Quarters = GameplayStart.Stages.Length * 4;
+
+}

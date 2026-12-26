@@ -1,0 +1,25 @@
+<div class="fc-answer is-@Faction.Slug">
+  <ul>
+    @foreach (var entry in Answer.Entries.Select(GameArsenal.Find))
+    {
+      <li>
+        <a href="@entry.Link">
+          <img src="@entry.Picture" alt="" width="512" height="512" loading="lazy" decoding="async" />
+          <strong>@entry.Name</strong>
+        </a>
+      </li>
+    }
+  </ul>
+  <h3>@Faction.Name</h3>
+  <p>@Answer.Text</p>
+</div>
+
+@code {
+
+  [Parameter, EditorRequired]
+  public required PlayableFaction Faction { get; set; }
+
+  [Parameter, EditorRequired]
+  public required FactionAnswer Answer { get; set; }
+
+}

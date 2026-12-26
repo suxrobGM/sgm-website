@@ -1,0 +1,27 @@
+<section id="subjects" class="hp-subjects" data-gallery>
+  <HpHeading Title="Side by side" Lead="Old and new pictures of one subject. Each one opens large." />
+  @foreach (var subject in GameThenAndNow.Subjects)
+  {
+    <article id="@subject.Id" class="hp-subject @subject.Layout">
+      <div class="hp-subject-text">
+        <h3>@subject.Title</h3>
+        <p>@subject.Text</p>
+      </div>
+      @if (subject.Layout == "is-panels")
+      {
+        <ThenPanels Shots="subject.Pictures" />
+      }
+      else
+      {
+        <div class="hp-subject-old">
+          @foreach (var shot in subject.Pictures[..^1])
+          {
+            <ThenPicture Shot="shot" Sizes="(max-width: 900px) 100vw, 34vw" />
+          }
+        </div>
+        <ThenPicture Shot="subject.Pictures[^1]" Class="is-today" />
+      }
+    </article>
+  }
+  <HpViewer Name="Old and new pictures of the same subject" />
+</section>

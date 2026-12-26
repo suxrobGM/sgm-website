@@ -1,0 +1,261 @@
+.gp-base {
+  padding: calc(var(--nav) + 4vh) 0 var(--gap);
+}
+
+.gp-base > .gp-sub,
+.gp-base > div > .gp-sub {
+  margin-top: var(--gap);
+}
+
+.gp-base-top {
+  display: grid;
+  grid-template-columns: auto minmax(18rem, 30rem);
+  justify-content: space-between;
+  align-items: end;
+  gap: 24px clamp(32px, 6vw, 120px);
+  padding: 0 var(--edge) 36px;
+}
+
+.gp-base-top p {
+  max-width: 34rem;
+}
+
+.gp-base .hp-compare {
+  max-height: calc(100svh - var(--nav) - var(--bar));
+  width: 100%;
+}
+
+/* The names stand on both sides of the edge and move with it. */
+.gp-base .hp-compare .hp-label {
+  right: calc(100% - var(--at) * 1% + 14px);
+  bottom: 24px;
+  left: auto;
+  white-space: nowrap;
+}
+
+.gp-base .hp-compare-new .hp-label {
+  right: auto;
+  left: calc(var(--at) * 1% + 14px);
+}
+
+.gp-base-note {
+  max-width: calc(46rem + var(--edge) * 2);
+  padding: 20px var(--edge) 0;
+  color: var(--muted);
+}
+
+.gp-sources {
+  width: calc(100% - var(--edge) * 2);
+  margin: 32px var(--edge) 0;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.gp-sources th {
+  font: 600 1.375rem/1.25 var(--head);
+  color: var(--bright);
+}
+
+.gp-sources thead th {
+  padding: 0 0 12px;
+  color: var(--muted);
+  font-size: 1rem;
+}
+
+.gp-sources tr > * {
+  padding: 10px 40px 10px 0;
+}
+
+.gp-sources tr > :last-child {
+  padding-right: 0;
+}
+
+.gp-sources tbody tr {
+  border-top: 1px solid var(--line);
+}
+
+.gp-sources td {
+  width: 38%;
+}
+
+.gp-sources td:first-child {
+  width: 152px;
+}
+
+.gp-sources td:last-child {
+  width: 28%;
+  color: var(--muted);
+}
+
+.gp-sources img {
+  width: 112px;
+  mix-blend-mode: lighten;
+}
+
+.gp-upgrades {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px clamp(24px, 3vw, 48px);
+  margin-top: 32px;
+  padding-inline: var(--edge);
+}
+
+.gp-upgrades div {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3px;
+  margin-bottom: 1.25rem;
+}
+
+.gp-upgrades h4,
+.gp-defenses h4 {
+  margin: 0 0 0.4rem;
+  color: var(--bright);
+  font: 700 1.375rem/1.2 var(--head);
+}
+
+/* Four kinds side by side: the American buildings on top, the Russian ones below them, the text at the bottom. */
+.gp-defenses {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 3px;
+  margin-top: 32px;
+  padding-inline: var(--edge);
+}
+
+.gp-defenses li {
+  grid-row: span 3;
+  display: grid;
+  grid-template-rows: subgrid;
+}
+
+.gp-defenses figure {
+  position: relative;
+}
+
+.gp-upgrades img,
+.gp-defenses img {
+  width: 100%;
+}
+
+.gp-defenses figcaption {
+  position: absolute;
+  bottom: 14px;
+  left: 16px;
+  color: var(--bright);
+  font: 600 1.0625rem/1.2 var(--head);
+}
+
+.gp-defenses figcaption::before {
+  content: "";
+  display: block;
+  width: 28px;
+  height: 3px;
+  margin-bottom: 8px;
+  background: var(--usa);
+}
+
+.gp-defenses .is-russia figcaption::before {
+  background: var(--russia);
+}
+
+.gp-defenses li > div {
+  padding: 24px 28px 0 0;
+}
+
+.gp-beaten {
+  margin-top: 0.75rem;
+  color: var(--muted);
+}
+
+.gp-beaten strong {
+  display: block;
+  color: var(--text);
+  font: 600 1rem/1.5 var(--head);
+}
+
+@media (min-width: 1100px) {
+  .gp-base-top h2 {
+    font-size: clamp(3.75rem, 7.6vw, 9.5rem);
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 1000px) {
+  .gp-base-top {
+    grid-template-columns: 1fr;
+  }
+
+  .gp-upgrades {
+    grid-template-columns: 1fr;
+  }
+
+  .gp-upgrades li {
+    max-width: 34rem;
+  }
+
+  .gp-defenses {
+    grid-template-columns: 1fr 1fr;
+    gap: 48px 24px;
+  }
+
+  .gp-defenses li {
+    grid-row: auto;
+    grid-template: auto 1fr / 1fr 1fr;
+    gap: 3px;
+  }
+
+  .gp-defenses li > div {
+    grid-column: 1 / -1;
+    padding: 16px 0 0;
+  }
+
+  .gp-defenses figcaption {
+    bottom: 10px;
+    left: 12px;
+  }
+}
+
+@media (max-width: 700px) {
+  .gp-base .hp-compare {
+    aspect-ratio: 4 / 5;
+  }
+
+  .gp-base .hp-compare .hp-label {
+    font-size: 0.875rem;
+  }
+
+  .gp-sources thead {
+    display: none;
+  }
+
+  .gp-sources tr {
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    column-gap: 16px;
+    padding: 16px 0;
+  }
+
+  .gp-sources :is(td, th),
+  .gp-sources :is(td:first-child, td:last-child) {
+    width: auto;
+    padding: 0;
+  }
+
+  .gp-sources img {
+    width: 80px;
+  }
+
+  .gp-sources th {
+    align-self: center;
+  }
+
+  .gp-sources td:nth-child(n + 3) {
+    grid-column: 2;
+    margin-top: 6px;
+  }
+
+  .gp-defenses {
+    grid-template-columns: 1fr;
+  }
+}

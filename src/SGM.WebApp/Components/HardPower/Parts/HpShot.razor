@@ -1,4 +1,4 @@
-@* A picture from images/hardpower/shots in two sizes. The caption is the alt text unless Alt is set. *@
+@* A picture in two sizes, from images/hardpower/shots unless Folder is set. The caption is the alt text unless Alt is set. *@
 <img class="@Class"
      src="@Path(null)"
      srcset="@Path("-960") 960w, @Path(null) 1920w"
@@ -15,6 +15,10 @@
   [Parameter, EditorRequired]
   public required string Name { get; set; }
 
+  /// <summary>Folder in images/hardpower. Pictures outside "shots" need an Alt.</summary>
+  [Parameter]
+  public string Folder { get; set; } = "shots";
+
   [Parameter]
   public string Sizes { get; set; } = "100vw";
 
@@ -28,6 +32,6 @@
   [Parameter]
   public bool Eager { get; set; }
 
-  private string Path(string? size) => $"images/hardpower/shots/{Name}{size}.webp";
+  private string Path(string? size) => $"images/hardpower/{Folder}/{Name}{size}.webp";
 
 }

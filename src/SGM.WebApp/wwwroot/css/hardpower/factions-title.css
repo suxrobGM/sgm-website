@@ -1,0 +1,57 @@
+.fc-chapter {
+  --nation: var(--usa);
+}
+
+.fc-chapter.is-russia {
+  --nation: color-mix(in srgb, var(--russia), white 20%);
+}
+
+/* The one large word of the chapter, on a screen of its own. */
+.fc-title {
+  position: relative;
+  height: 100svh;
+  min-height: 560px;
+  margin-top: var(--gap);
+  overflow: hidden;
+}
+
+.fc-title .hp-loop {
+  position: absolute;
+  inset: 0;
+}
+
+.fc-title .hp-loop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgb(10 12 14 / 0.92), rgb(10 12 14 / 0.5) 40%, transparent 72%);
+}
+
+.fc-title-text {
+  position: absolute;
+  inset: auto var(--edge) calc(var(--bar) + 4vh);
+}
+
+.fc-title h2 {
+  color: var(--text);
+  font: 900 clamp(5rem, 15.4vw, 19rem) / 0.8 var(--display);
+  text-transform: uppercase;
+}
+
+.fc-title p {
+  max-width: 40rem;
+  margin-top: 1.25rem;
+  color: var(--bright);
+  font: 600 clamp(1.1875rem, 1.7vw, 1.625rem) / 1.4 var(--head);
+}
+
+.fc-chapter h3 {
+  color: var(--text);
+}
+
+@media (max-width: 900px) {
+  .fc-title h2 {
+    font-size: 25vw;
+    line-height: 0.88;
+  }
+}

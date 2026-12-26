@@ -1,4 +1,5 @@
 using SGM.WebApp.Components;
+using SGM.WebApp.Data.HardPower;
 using SGM.WebApp.Options;
 using SGM.WebApp.Services;
 
@@ -62,6 +63,7 @@ internal static class Setup
         app.UseAntiforgery();
 
         app.MapControllers();
+        app.MapGet($"/{GameSite.Discord}", () => Results.Redirect("https://discord.gg/BzwDYsNxaM"));
         app.MapRazorComponents<App>()
             .AddInteractiveServerRenderMode();
 

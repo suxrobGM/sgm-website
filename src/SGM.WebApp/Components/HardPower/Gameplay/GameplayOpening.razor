@@ -1,0 +1,18 @@
+@* The title over the running game, and the contents of the page. gameplay-opening.js shows the picture of the topic under the pointer. *@
+<section id="opening" class="gp-opening">
+  <div class="gp-screen" data-screen>
+    <HpLoop Name="battle">
+      <img src="video/hardpower/battle.webp" width="1280" height="720" fetchpriority="high" alt="A tank battle at night with the interface on" />
+    </HpLoop>
+    <h1>Gameplay</h1>
+  </div>
+  <div class="gp-contents">
+    <p>@GameplayStart.Lead</p>
+    <nav aria-label="On this page">
+      @foreach (var topic in GameplayStart.Topics)
+      {
+        <a href="@($"{GameplayStart.Path}#{topic.Id}")" data-picture="@($"images/hardpower/{topic.Picture}-960.webp")">@topic.Name</a>
+      }
+    </nav>
+  </div>
+</section>

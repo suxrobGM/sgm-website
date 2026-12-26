@@ -1,0 +1,103 @@
+@* Everything about one entry. It stands next to the picture without a script, and lies on the bench with one. *@
+<div class="ar-sheet is-@(Entry.Side.ToString().ToLowerInvariant()) is-@Entry.Class">
+  <img class="ar-sheet-picture" src="@Entry.Picture" alt="@Entry.Name" width="512" height="512" loading="lazy" decoding="async" />
+  <h4>@Entry.Name</h4>
+  <p class="ar-sheet-role">@Army, @Role</p>
+  <p class="ar-sheet-text">@Entry.Text</p>
+  <dl>
+    @if ((Entry.Against ?? Entry.Use) is { } use)
+    {
+      <div>
+        <dt>@(Entry.Against is null ? "Good for" : "Good against")</dt>
+        <dd>@use</dd>
+      </div>
+    }
+    @if (Entry.StoppedBy.Length > 0)
+    {
+      <div>
+        <dt>Stopped by</dt>
+        <dd>
+          <ul>
+            @foreach (var answer in Entry.StoppedBy)
+            {
+              <li><ArsenalLink Id="@answer.Entry" Text="@answer.Reason" /></li>
+            }
+          </ul>
+        </dd>
+      </div>
+    }
+    @if (Entry.Weakness is not null)
+    {
+      <div>
+        <dt>Weak side</dt>
+        <dd>@Entry.Weakness</dd>
+      </div>
+    }
+    @if (Entry.Upgrade is { } upgrade)
+    {
+      <div>
+        <dt>@upgrade.Label</dt>
+        <dd><strong>@upgrade.Name</strong>. @upgrade.Text</dd>
+      </div>
+    }
+    @if (Entry.From.Length > 0)
+    {
+      <div class="is-half">
+        <dt>@Entry.FromLabel</dt>
+        <dd>
+          @for (var i = 0; i < Entry.From.Length; i++)
+          {
+            var maker = GameArsenal.Find(Entry.From[i]);
+            @(i > 0 ? ", " : null)<a href="@maker.Link">@maker.Name</a>
+          }
+          @if (Entry.Needs is not null)
+          {
+            var needs = GameArsenal.Find(Entry.Needs);
+            <span>
+              @if (Entry.NeedsUpgrade)
+              {
+                @:. Needs the @needs.Upgrade!.Name, an upgrade of the <a href="@needs.Link">@needs.Name</a>
+              }
+              else
+              {
+                @:. Needs a <a href="@needs.Link">@needs.Name</a>
+              }
+            </span>
+          }
+        </dd>
+      </div>
+    }
+    @if (Entry.Counterpart is not null || Entry.CounterpartNote is not null)
+    {
+      <div class="is-half">
+        <dt>@(Entry.Side == GameSide.Usa ? "In Russia" : "In the United States")</dt>
+        <dd>
+          @if (Entry.Counterpart is not null)
+          {
+            <ArsenalLink Id="@Entry.Counterpart" Text="@GameArsenal.Find(Entry.Counterpart).Role" />
+          }
+          else
+          {
+            @Entry.CounterpartNote
+          }
+        </dd>
+      </div>
+    }
+  </dl>
+</div>
+
+@code {
+
+  [Parameter, EditorRequired]
+  public required ArsenalEntry Entry { get; set; }
+
+  private string Army => Entry.Side switch
+  {
+    GameSide.Usa => "United States",
+    GameSide.Russia => "Russia",
+    _ => "Both armies",
+  };
+
+  private string Role => char.ToLowerInvariant(Entry.Role[0]) + Entry.Role[1..];
+
+}

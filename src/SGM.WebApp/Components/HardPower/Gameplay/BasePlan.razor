@@ -1,0 +1,84 @@
+@* Plan of an American base. The switch works in CSS alone: gameplay-base-plan.css takes the power away. *@
+<div class="gp-plan">
+  <div class="gp-plan-text">
+    <h3 class="gp-sub">Power</h3>
+    <p>@GameplayBase.PowerText</p>
+    <label class="gp-switch">
+      <input type="checkbox" role="switch" aria-label="Power plant" checked />
+      <span class="gp-switch-track hp-cut" aria-hidden="true"></span>
+      <span class="gp-power-on">Power on</span>
+      <span class="gp-power-off">Power off</span>
+    </label>
+  </div>
+
+  <svg viewBox="0 0 900 600" role="img" aria-label="Plan of a base: a supply field, a power plant that feeds four buildings, and a wall with a gate">
+    <g class="gp-plan-ground">
+      <path d="M0 100L250 22M0 118L252 39M0 136L190 77M0 82L236 8M0 64L200 1M0 46L146 0" />
+      <path d="M838 20L900 60M838 44L900 84M838 68L900 108M838 92L900 132M850 4L900 36" />
+      <path class="gp-plan-road" d="M900 310H438" />
+      <path class="gp-plan-route" d="M352 76H165V146" />
+      <path class="gp-plan-tree" d="M556 26a14 14 0 1 0 .1 0zM529 48a10 10 0 1 0 .1 0zM700 17a13 13 0 1 0 .1 0zM728 34a10 10 0 1 0 .1 0zM680 528a13 13 0 1 0 .1 0zM700 552a10 10 0 1 0 .1 0zM262 546a14 14 0 1 0 .1 0zM287 568a10 10 0 1 0 .1 0zM30 238a14 14 0 1 0 .1 0zM48 266a10 10 0 1 0 .1 0zM860 208a13 13 0 1 0 .1 0zM880 234a10 10 0 1 0 .1 0z" />
+    </g>
+
+    <g class="gp-plan-radar">
+      <circle cx="600" cy="170" r="140" />
+      <path d="M600 170L600 30A140 140 0 0 1 699 71Z" />
+    </g>
+    <path class="gp-plan-shield" d="M822 390A100 100 0 0 1 822 518M846 368A140 140 0 0 1 846 540M868 346A178 178 0 0 1 868 562" />
+    <path class="gp-plan-power" d="M150 440V352H740V428M360 352V420M570 352V410M600 352V206" />
+
+    <g class="gp-plan-buildings">
+      <path class="is-crate" d="M356 40H384V62H356ZM390 40H418V62H390ZM424 48H446V70H424ZM360 70H388V94H360ZM396 72H420V96H396ZM428 78H456V100H428Z" />
+      <path d="M118 140H146V156H118ZM178 140H206V156H178ZM110 152H222V236H110ZM296 176H436V256H384V296H296ZM92 440H216V528H92ZM300 420H424V492H300ZM424 438H436V474H424ZM488 410H656V508H488ZM572 142H628V198H572ZM712 428H768V480H712Z" />
+      <path class="is-wall" d="M800 60H812V280H800ZM800 340H812V560H800ZM796 280H816V292H796ZM796 328H816V340H796Z" />
+      <path class="is-roof" d="M110 194H222M304 184H428V248H376V288H304ZM300 456H424M488 459H656M572 142L628 198M628 142L572 198M105 466a15 15 0 1 0 30 0a15 15 0 1 0-30 0M143 466a15 15 0 1 0 30 0a15 15 0 1 0-30 0M102 496H206V518H102ZM184 452H206V484H184ZM128 496V518M154 496V518M180 496V518M724 440H764V468H724ZM737 440V468M751 440V468M724 454H764M504 508V488H544V508M552 508V488H592V508M600 508V488H640V508" />
+      <path class="is-roof" d="M800 90H812M800 120H812M800 150H812M800 180H812M800 210H812M800 240H812M800 370H812M800 400H812M800 430H812M800 460H812M800 490H812M800 520H812" />
+      <path class="is-lamp is-own" d="M124 166H138V174H124ZM150 166H164V174H150ZM316 202H340V212H316ZM354 202H370V212H354Z" />
+      <path class="is-lamp" d="M316 432H336V442H316ZM348 432H368V442H348ZM392 470H412V480H392ZM506 424H530V436H506ZM560 424H584V436H560ZM612 424H636V436H612ZM592 162H608V178H592ZM716 432H720V436H716Z" />
+    </g>
+
+    <g class="gp-plan-tank">
+      <path d="M552 524H560V562H552ZM584 524H592V562H584ZM560 526H584V560H560ZM571 556H573V584H571ZM564 536H580V552H564Z" />
+    </g>
+
+    <g class="gp-plan-work">
+      <path d="M488 396H656" />
+      <path d="M488 396H656" />
+    </g>
+
+    <path class="gp-plan-truck" d="M-14-6H6V6H-14ZM7-5H14V5H7Z" />
+    <path class="gp-plan-truck is-second" d="M-14-6H6V6H-14ZM7-5H14V5H7Z" />
+
+    <g class="gp-plan-numbers" aria-hidden="true">
+      @for (var i = 0; i < Numbers.Length; i++)
+      {
+        <g transform="translate(@Numbers[i].X @Numbers[i].Y)"><text>@(i + 1)</text></g>
+      }
+    </g>
+  </svg>
+
+  <ol class="gp-plan-places">
+    @foreach (var place in GameplayBase.Places)
+    {
+      <li>
+        <h4>@place.Name</h4>
+        @if (place.WithoutPower is null)
+        {
+          <p>@place.Text</p>
+        }
+        else
+        {
+          <p class="gp-power-on">@place.Text</p>
+          <p class="gp-power-off">@place.WithoutPower</p>
+        }
+      </li>
+    }
+  </ol>
+</div>
+
+@code {
+
+  /// <summary>Where the numbers of <see cref="GameplayBase.Places"/> stand.</summary>
+  private static readonly (int X, int Y)[] Numbers = [(470, 66), (80, 178), (264, 202), (60, 464), (270, 444), (672, 508), (534, 166), (686, 446)];
+
+}

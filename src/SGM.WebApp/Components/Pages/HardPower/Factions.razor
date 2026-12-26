@@ -1,0 +1,23 @@
+@page "/hardpower/factions"
+@using SGM.WebApp.Components.HardPower.Factions
+
+@* Texts: Data/HardPower/Faction*.cs. *@
+<HpPage Title="@FactionStories.Title" Description="@FactionStories.Description" Path="@FactionStories.Path"
+        Image="images/og/hardpower-factions.jpg" ImageAlt="Tanks of the United States and Russia in Hard Power"
+        Styles="Styles" Chapters="FactionStories.Chapters">
+  <FactionsOpening />
+  <FactionChapter Story="FactionUsa.Story" />
+  <FactionChapter Story="FactionRussia.Story" />
+  <FactionsCompare />
+  <FactionsPlanned />
+</HpPage>
+
+@code {
+
+  private static readonly string[] Styles =
+  [
+    "factions-opening", "factions-title", "factions-scenes", "factions-own", "factions-facts", "factions-roster", "factions-powers",
+    "factions-strike", "factions-compare", "factions-planned",
+  ];
+
+}

@@ -1,0 +1,41 @@
+@* Radio buttons, so the arrow keys change the filter. arsenal-filter.js counts and hides, and keeps the choice in the address. *@
+<form class="ar-filter" data-filter>
+  <div class="ar-sides" role="radiogroup" aria-label="Army">
+    @foreach (var (id, name, flag) in Sides)
+    {
+      <label>
+        <input type="radio" name="side" value="@id" checked="@(id == "")" />
+        <span>
+          @if (flag is not null)
+          {
+            <img src="@($"images/hardpower/icons/flag-{flag}.webp")" alt="" width="240" height="160" />
+          }
+          @name
+        </span>
+      </label>
+    }
+  </div>
+  <label class="ar-find">
+    <span class="hp-hidden">Find by name</span>
+    <input type="search" name="find" placeholder="Find" autocomplete="off" spellcheck="false" />
+  </label>
+  <div class="ar-classes" role="radiogroup" aria-label="Class">
+    @foreach (var type in (ArsenalClass[])[new("", "All"), .. GameArsenal.Classes])
+    {
+      <label>
+        <input type="radio" name="class" value="@type.Id" checked="@(type.Id == "")" />
+        <span>@type.Name <small data-count="@type.Id">@Count(type.Id)</small></span>
+      </label>
+    }
+  </div>
+  <p class="hp-hidden" role="status" data-found></p>
+</form>
+
+@code {
+
+  private static readonly (string Id, string Name, string? Flag)[] Sides =
+    [("", "Both", null), ("usa", "US", "usa"), ("russia", "Russia", "russia")];
+
+  private static int Count(string type) => GameArsenal.All.Count(entry => type == "" || entry.Class == type);
+
+}

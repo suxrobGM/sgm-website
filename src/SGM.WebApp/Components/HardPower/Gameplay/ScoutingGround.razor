@@ -1,0 +1,107 @@
+@* A cross-section of the ground. gameplay-scouting.js moves the scout, lights up what it sees and lets the mortars fire.
+   Without it everything is visible. *@
+<div class="gp-ground" data-ground data-profile="@GameplayScouting.Ground">
+  <svg viewBox="0 0 @Width 520" role="img" aria-label="A hill, a wood, a house and a second hill from the side, with enemy units between them">
+    <defs>
+      <clipPath id="gp-sight"><path data-sight d="M0 0H@(Width)V520H0Z" /></clipPath>
+      <radialGradient id="gp-beam" gradientUnits="userSpaceOnUse" cx="440" cy="250" r="1200" data-beam>
+        <stop offset="0" stop-color="#fff6e6" stop-opacity="0.34" />
+        <stop offset="1" stop-color="#fff6e6" stop-opacity="0" />
+      </radialGradient>
+    </defs>
+    <g class="gp-land">@Land</g>
+    <g clip-path="url(#gp-sight)">
+      <rect width="@Width" height="520" fill="url(#gp-beam)" />
+      <g class="gp-land is-lit">@Land</g>
+    </g>
+
+    <g class="gp-ground-jam" data-jam>
+      <path d="M810 430A320 320 0 0 1 1440 330" />
+      <text x="1130" y="146">Jamming</text>
+    </g>
+
+    @foreach (var x in Mortars)
+    {
+      <g class="gp-ground-own" transform="translate(@x 424)"><ScoutingShape Name="mortar" />@Sign("class_mortar", 70)</g>
+    }
+
+    @foreach (var enemy in GameplayScouting.Enemies)
+    {
+      <g class="gp-ground-enemy" data-enemy="@enemy.Found" data-x="@enemy.X" data-y="@enemy.Y" data-top="@enemy.Top" data-reach="@enemy.Reach"
+         transform="translate(@enemy.X @enemy.Y)">
+        <g class="gp-ground-shape" transform="scale(-1 1)"><ScoutingShape Name="@enemy.Shape" /></g>
+        <g class="gp-ground-sign" transform="translate(0 @(-enemy.Top - 34))">
+          <path d="M-8-20H8L20-8V8L8 20H-8L-20 8V-8Z" />
+          <image href="@($"images/hardpower/cards/neutral/{enemy.Icon}.webp")" x="-13" y="-13" width="26" height="26" />
+          <text y="-30" x="@(enemy.X > Width - 80 ? -12 : 0)">@enemy.Name</text>
+        </g>
+        <circle class="gp-ground-blast" r="10" cy="-14" />
+      </g>
+    }
+
+    <g class="gp-ground-scout" data-scout="car" transform="translate(440 293)"><g data-tilt><ScoutingShape Name="car" /></g>@Sign("class_scout", 74)</g>
+    <g class="gp-ground-scout" data-scout="drone" transform="translate(640 96)"><ScoutingShape Name="drone" />@Sign("class_drone", 46)</g>
+    <g data-shells fill="none"></g>
+  </svg>
+
+  <div class="gp-ground-controls" data-controls hidden>
+    <input type="range" min="0" max="@Width" value="230" step="5" aria-label="Place of the scout" data-place />
+    <div class="gp-ground-choice" role="group" aria-label="Scout">
+      <button type="button" class="hp-button hp-cut" data-choose="car" data-idle="@GameplayScouting.CarIdle" aria-pressed="true">Scout car</button>
+      <button type="button" class="hp-button hp-cut" data-choose="drone" data-idle="@GameplayScouting.DroneIdle"
+              data-jammed="@GameplayScouting.DroneJammed" aria-pressed="false">Recon drone</button>
+    </div>
+    <p role="status" data-status data-done="@GameplayScouting.AllFound"></p>
+    <button type="button" class="hp-button hp-cut" data-reset>Start over</button>
+  </div>
+</div>
+
+@code {
+
+  private const int Width = 1440;
+
+  private static readonly int[] Mortars = [70, 132];
+
+  /// <summary>Depth of the grass, the soil and the layers below it.</summary>
+  private static readonly int[] Layers = [0, 5, 18, 40];
+
+  private const string Poplar = "M-2 0V-12C-17-22-14-82 0-106C14-82 17-22 2-12V0Z";
+  private const string Oak = "M-3 0V-24C-26-22-40-34-34-48C-42-62-28-76-14-76C-4-90 20-88 24-72C40-70 42-50 34-42C34-26 14-22 3-24V0Z";
+  private const string Bush = "M-24 1C-28-14-14-20-6-16C0-28 16-24 16-13C28-13 28-2 24 1Z";
+
+  /// <summary>Trees by place, height of the ground and size. The script reads what blocks the view from data-block.</summary>
+  private static readonly (string Shape, int X, int Y, double Size)[] Trees =
+  [
+    (Poplar, 14, 426, 1), (Poplar, 38, 426, 0.86), (Bush, 178, 426, 0.7), (Bush, 356, 354, 0.6), (Bush, 548, 340, 0.6),
+    (Oak, 770, 433, 0.95), (Oak, 806, 433, 1.12), (Oak, 846, 432, 0.98), (Oak, 884, 431, 1.08), (Bush, 742, 432, 0.8), (Bush, 916, 430, 0.8),
+    (Poplar, 1078, 412, 0.9), (Poplar, 1218, 358, 0.7), (Bush, 1306, 352, 0.7), (Poplar, 1434, 426, 0.95),
+  ];
+
+  /// <summary>The blue plate over an American unit.</summary>
+  private static RenderFragment Sign(string icon, int height) => @<g class="gp-ground-sign is-own" transform="translate(0 @(-height))">
+    <path d="M-12-18H12L18-12V12L12 18H-12L-18 12V-12Z" />
+    <image href="@($"images/hardpower/cards/neutral/{icon}.webp")" x="-12" y="-12" width="24" height="24" />
+  </g>;
+
+  private RenderFragment Land => @<text>
+    @for (var layer = 0; layer < Layers.Length; layer++)
+    {
+      <polygon class="gp-land-ground is-@layer" points="@($"0,540 {GameplayScouting.Ground} {Width},540")" transform="translate(0 @Layers[layer])" />
+    }
+    <g class="gp-land-trees" data-block="756 900 74">
+      @foreach (var tree in Trees)
+      {
+        <g transform="@FormattableString.Invariant($"translate({tree.X} {tree.Y}) scale({tree.Size})")">
+          <path d="@tree.Shape" />
+          <path class="is-light" d="@tree.Shape" transform="translate(-4 -12) scale(.62 .78)" />
+        </g>
+      }
+    </g>
+    <g class="gp-land-house" data-block="984 1052 52" transform="translate(1018 424)">
+      <path d="M-36 2V-44H36V2Z" />
+      <path class="is-roof" d="M-44-42L-24-70H24L44-42ZM14-70V-80H22V-68Z" />
+      <path class="is-window" d="M-26-34H-14V-20H-26ZM-6-34H6V-20H-6ZM14-34H26V-20H14Z" />
+    </g>
+  </text>;
+
+}

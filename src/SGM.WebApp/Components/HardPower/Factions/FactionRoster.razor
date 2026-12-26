@@ -1,0 +1,31 @@
+@* Everything the nation builds, as links into the arsenal. *@
+<div class="fc-roster">
+  @foreach (var (name, classes) in Groups)
+  {
+    <h3>@name</h3>
+    <ul>
+      @foreach (var entry in classes.SelectMany(type => GameArsenal.In(type, Story.Side)))
+      {
+        <li>
+          <a href="@entry.Link">
+            <img src="@entry.Picture" alt="" width="512" height="512" loading="lazy" decoding="async" />
+            <strong>@entry.Name</strong>
+          </a>
+        </li>
+      }
+    </ul>
+  }
+</div>
+
+@code {
+
+  private static readonly (string Name, string[] Classes)[] Groups =
+  [
+    ("Army", ["infantry", "vehicles", "artillery", "air-defense", "helicopters", "planes", "drones"]),
+    ("Base", ["buildings", "defenses"]),
+  ];
+
+  [Parameter, EditorRequired]
+  public required FactionStory Story { get; set; }
+
+}

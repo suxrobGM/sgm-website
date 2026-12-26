@@ -1,0 +1,32 @@
+<div>
+  <h3 class="gp-sub">Walls and defenses</h3>
+  <ul class="gp-defenses">
+    @foreach (var defense in GameplayBase.Defenses)
+    {
+      <li>
+        <figure class="is-usa">
+          <img src="@Card(defense.UsaCard)" alt="" width="384" height="384" loading="lazy" decoding="async" />
+          <figcaption>@defense.Usa</figcaption>
+        </figure>
+        <figure class="is-russia">
+          <img src="@Card(defense.RussiaCard)" alt="" width="384" height="384" loading="lazy" decoding="async" />
+          <figcaption>@defense.Russia</figcaption>
+        </figure>
+        <div>
+          <h4>@defense.Name</h4>
+          <p>@defense.Text</p>
+          @if (defense.BeatenBy is not null)
+          {
+            <p class="gp-beaten"><strong>Beaten by</strong> @defense.BeatenBy</p>
+          }
+        </div>
+      </li>
+    }
+  </ul>
+</div>
+
+@code {
+
+  private static string Card(string name) => $"images/hardpower/cards/{name}.webp";
+
+}

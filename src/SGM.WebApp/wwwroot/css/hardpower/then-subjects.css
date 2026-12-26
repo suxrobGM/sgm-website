@@ -1,0 +1,246 @@
+/* Two subjects can share a row. Every other one takes the whole width. */
+.hp-subjects {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(64px, 12vh, 140px) 6px;
+  padding-top: calc(var(--gap) * 1.1);
+  scroll-margin-top: calc(var(--gap) * -0.9 - var(--nav));
+}
+
+.hp-subjects > * {
+  grid-column: 1 / -1;
+}
+
+.hp-subjects > .hp-heading {
+  padding: 0 var(--edge);
+  margin-bottom: calc(clamp(32px, 6vh, 64px) - clamp(64px, 12vh, 140px));
+}
+
+.hp-subject {
+  scroll-margin-top: 24px;
+}
+
+.hp-subject h3 {
+  color: var(--text);
+  font: 900 clamp(3.25rem, 6.4vw, 7rem) / 0.86 var(--display);
+  text-transform: uppercase;
+}
+
+.hp-subject p {
+  max-width: 34rem;
+  margin-top: 1rem;
+}
+
+/* The picture grows a little under the pointer. */
+.hp-subject .hp-version > img {
+  transition: scale 0.4s cubic-bezier(0.2, 0, 0, 1);
+}
+
+.hp-subject .hp-version:is(:hover, :focus-visible) > img {
+  scale: 1.03;
+}
+
+.hp-subject-old > * {
+  aspect-ratio: 16 / 9;
+}
+
+/* Text and the old pictures in a column, today's picture next to it. */
+.hp-subject.is-column {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  grid-template-rows: 1fr auto;
+  gap: 28px 6px;
+  min-height: 50vw;
+}
+
+.hp-subject.is-column .hp-subject-text {
+  padding: 0 clamp(20px, 3vw, 48px) 0 var(--edge);
+}
+
+/* Small enough for the longest title in the narrow column. */
+.hp-subject.is-column h3 {
+  font-size: clamp(3.25rem, 5.4vw, 6.5rem);
+}
+
+.hp-subject.is-column .hp-subject-old {
+  display: grid;
+  gap: 6px;
+}
+
+.hp-subject.is-column > .is-today {
+  grid-area: 1 / 2 / 3 / 2;
+}
+
+.hp-subject.is-column.is-mirrored {
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+}
+
+.hp-subject.is-column.is-mirrored :is(.hp-subject-text, .hp-subject-old) {
+  grid-column: 2;
+}
+
+.hp-subject.is-column.is-mirrored .hp-subject-text {
+  padding: 0 var(--edge) 0 clamp(20px, 3vw, 48px);
+}
+
+.hp-subject.is-column.is-mirrored > .is-today {
+  grid-area: 1 / 1 / 3 / 1;
+}
+
+/* Today's picture whole, the old one over its corner like a print laid on top. */
+.hp-subject.is-overlap {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+}
+
+.hp-subject.is-overlap > .is-today {
+  grid-area: 1 / 4 / 2 / 13;
+  aspect-ratio: 16 / 9;
+}
+
+.hp-subject.is-overlap .hp-subject-old {
+  z-index: 1;
+  grid-area: 1 / 1 / 3 / 6;
+  align-self: end;
+  margin-left: var(--edge);
+  border: 4px solid var(--text);
+}
+
+.hp-subject.is-overlap .hp-subject-text {
+  grid-area: 2 / 6 / 3 / 13;
+  min-height: 11vw;
+  padding: 28px var(--edge) 0 clamp(24px, 3vw, 48px);
+}
+
+.hp-subject.is-overlap > .is-today .hp-label {
+  right: 14px;
+  left: auto;
+}
+
+.hp-subject.is-overlap.is-mirrored > .is-today {
+  grid-area: 1 / 1 / 2 / 10;
+}
+
+.hp-subject.is-overlap.is-mirrored > .is-today .hp-label {
+  right: auto;
+  left: 14px;
+}
+
+.hp-subject.is-overlap.is-mirrored .hp-subject-old {
+  grid-area: 1 / 8 / 3 / 13;
+  margin: 0 var(--edge) 0 0;
+}
+
+.hp-subject.is-overlap.is-mirrored .hp-subject-text {
+  grid-area: 2 / 1 / 3 / 8;
+  padding: 28px clamp(24px, 3vw, 48px) 0 var(--edge);
+}
+
+.hp-subject.is-half {
+  display: grid;
+  grid-column: auto;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  align-content: start;
+  gap: 6px;
+}
+
+.hp-subject.is-half > .is-today {
+  grid-area: 1 / 1 / 2 / 3;
+  aspect-ratio: 5 / 4;
+}
+
+.hp-subject.is-half .hp-subject-old {
+  grid-area: 2 / 1;
+}
+
+.hp-subject.is-half .hp-subject-text {
+  grid-area: 2 / 2;
+  padding: 18px 24px 0 18px;
+}
+
+.hp-subject.is-half h3 {
+  font-size: clamp(2.5rem, 4vw, 4.5rem);
+}
+
+.hp-subject.is-half p {
+  margin-top: 0.75rem;
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.hp-subject.is-panels .hp-subject-text {
+  display: grid;
+  grid-template-columns: auto minmax(0, 34rem);
+  align-items: end;
+  justify-content: space-between;
+  gap: 16px 48px;
+  padding: 0 var(--edge) 28px;
+}
+
+.hp-subject.is-panels .hp-subject-text p {
+  margin: 0;
+}
+
+/* On a narrow screen: the text, the old pictures in a row, today's picture. */
+@media (max-width: 900px) {
+  .hp-subjects {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hp-subject.hp-subject.hp-subject {
+    display: block;
+    min-height: 0;
+  }
+
+  .hp-subject h3,
+  .hp-subject:is(.is-half, .is-column) h3 {
+    font-size: clamp(3.25rem, 15vw, 6rem);
+  }
+
+  .hp-subject.hp-subject.hp-subject .hp-subject-text {
+    display: block;
+    min-height: 0;
+    padding: 0 var(--edge) 20px;
+  }
+
+  .hp-subject.is-panels .hp-subject-text p {
+    margin-top: 1rem;
+  }
+
+  .hp-subject.hp-subject.hp-subject .hp-subject-old {
+    display: grid;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    gap: 4px;
+    margin: 0 0 4px;
+    border: 0;
+  }
+
+  .hp-subject.hp-subject.hp-subject > .is-today {
+    aspect-ratio: 4 / 3;
+  }
+
+  .hp-subject.hp-subject.hp-subject .hp-version .hp-label {
+    inset: auto auto 10px 10px;
+    font-size: 0.875rem;
+  }
+}
+
+@media (max-width: 700px) {
+  .hp-subject.hp-subject.hp-subject .hp-panels > :not(:last-child) .hp-label {
+    bottom: 32px;
+  }
+}
+
+@media (max-width: 600px) {
+  .hp-subject.hp-subject.hp-subject .hp-subject-old {
+    grid-auto-flow: row;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hp-subject .hp-version > img {
+    transition: none;
+  }
+}

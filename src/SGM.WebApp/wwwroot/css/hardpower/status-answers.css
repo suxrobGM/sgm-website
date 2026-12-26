@@ -1,0 +1,43 @@
+.hp-answers {
+  padding: var(--gap) var(--edge) 0;
+  scroll-margin-top: calc(var(--gap) * -0.8 - var(--nav));
+}
+
+.hp-answers dl {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 36px clamp(32px, 5vw, 88px);
+  margin-top: clamp(28px, 6vh, 64px);
+}
+
+.hp-answers dt {
+  color: var(--bright);
+  font: 700 1.25rem/1.3 var(--head);
+}
+
+.hp-answers dd {
+  margin-top: 0.25rem;
+}
+
+.hp-answers-more {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px 32px;
+  margin-top: clamp(48px, 9vh, 96px);
+  padding-top: 28px;
+  border-top: 1px solid var(--line);
+}
+
+@media (max-width: 1000px) {
+  .hp-answers dl {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 620px) {
+  .hp-answers dl {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}

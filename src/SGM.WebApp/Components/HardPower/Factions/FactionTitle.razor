@@ -1,0 +1,14 @@
+<div class="fc-title">
+  <HpLoop Name="@Story.Reel" Poster="@Story.Poster" />
+  <div class="fc-title-text">
+    <h2>@Story.Faction.Name</h2>
+    <p>@Story.Faction.Text</p>
+  </div>
+</div>
+
+@code {
+
+  [Parameter, EditorRequired]
+  public required FactionStory Story { get; set; }
+
+}

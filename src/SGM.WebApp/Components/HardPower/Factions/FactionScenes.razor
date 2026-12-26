@@ -1,0 +1,20 @@
+@* How the army fights: one picture over the whole width and two beside each other. *@
+<div class="fc-scenes">
+  @foreach (var scene in Story.Scenes)
+  {
+    <article class="fc-scene">
+      <HpShot Name="@scene.Shot" />
+      <div>
+        <h3>@scene.Title</h3>
+        <p>@scene.Text</p>
+      </div>
+    </article>
+  }
+</div>
+
+@code {
+
+  [Parameter, EditorRequired]
+  public required FactionStory Story { get; set; }
+
+}

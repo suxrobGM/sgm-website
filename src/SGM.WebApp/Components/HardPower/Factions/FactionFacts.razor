@@ -1,0 +1,24 @@
+<div class="fc-facts">
+  <HpShot Name="@Story.BaseShot" Sizes="(max-width: 900px) 100vw, 50vw" />
+  <dl>
+    <div>
+      <dt>Weak side</dt>
+      <dd>@Story.Weakness</dd>
+    </div>
+    <div>
+      <dt>Supplies</dt>
+      <dd>@Story.Economy</dd>
+    </div>
+    <div>
+      <dt>The base</dt>
+      <dd>@Story.Base</dd>
+    </div>
+  </dl>
+</div>
+
+@code {
+
+  [Parameter, EditorRequired]
+  public required FactionStory Story { get; set; }
+
+}

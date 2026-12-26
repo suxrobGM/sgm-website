@@ -1,0 +1,19 @@
+<section id="answers" class="hp-answers">
+  <HpHeading Title="Short answers" />
+  <dl>
+    @foreach (var answer in GameStatus.Answers)
+    {
+      <div>
+        <dt>@answer.Name</dt>
+        <dd>@answer.Text</dd>
+      </div>
+    }
+  </dl>
+  <div class="hp-answers-more">
+    <p>Other questions can be asked on Discord.</p>
+    <div class="hp-buttons">
+      <HpButton Href="@GameSite.Discord" Brand="discord" Primary>Discord</HpButton>
+      <HpButton Href="@GameSite.YouTube" Brand="youtube">YouTube</HpButton>
+    </div>
+  </div>
+</section>

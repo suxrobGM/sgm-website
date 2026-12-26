@@ -1,0 +1,185 @@
+.hp-models {
+  --at: 50;
+  padding: calc(var(--gap) * 1.1) var(--edge) 0;
+  scroll-margin-top: calc(var(--gap) * -0.9 - var(--nav));
+}
+
+.hp-models-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 20px 48px;
+  margin-bottom: clamp(24px, 4vh, 40px);
+}
+
+.hp-models-slider {
+  display: flex;
+  flex: 0 1 34rem;
+  align-items: center;
+  gap: 16px;
+  color: var(--bright);
+  font: 600 1.0625rem/1.2 var(--head);
+  white-space: nowrap;
+}
+
+/* The handle is the pair of halves from the logo. */
+.hp-models-slider input {
+  flex: 1;
+  min-width: 0;
+  height: 48px;
+  margin: 0;
+  appearance: none;
+  background: linear-gradient(var(--line-strong), var(--line-strong)) center / 100% 4px no-repeat;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+
+.hp-models-slider input::-webkit-slider-thumb {
+  width: 44px;
+  height: 44px;
+  appearance: none;
+  background: linear-gradient(90deg, var(--text) 45%, transparent 45% 55%, var(--ember) 55%);
+  clip-path: polygon(0 36%, 45% 0, 55% 0, 100% 36%, 100% 64%, 55% 100%, 45% 100%, 0 64%);
+}
+
+.hp-models-slider input::-moz-range-thumb {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 0;
+  background: linear-gradient(90deg, var(--text) 45%, transparent 45% 55%, var(--ember) 55%);
+  clip-path: polygon(0 36%, 45% 0, 55% 0, 100% 36%, 100% 64%, 55% 100%, 45% 100%, 0 64%);
+}
+
+.hp-models-all {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 6px;
+}
+
+.hp-model {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: var(--coal);
+}
+
+.hp-model:first-child {
+  grid-area: span 2 / span 2;
+}
+
+.hp-model img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.hp-model img + img {
+  clip-path: inset(0 0 0 calc(var(--at) * 1%));
+}
+
+.hp-model::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 48px calc(var(--at) * 1%);
+  width: 2px;
+  background: var(--text);
+  translate: -50% 0;
+}
+
+.hp-model h3 {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 1;
+  padding: 2.5em 14px 12px;
+  background: linear-gradient(to top, rgb(10 12 14 / 0.9), transparent);
+  font-size: 1.0625rem;
+}
+
+.hp-model:first-child::after {
+  bottom: 64px;
+}
+
+.hp-model:first-child h3 {
+  padding-left: 20px;
+  font-size: 1.75rem;
+}
+
+.hp-models-all {
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+
+.hp-models-same {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 40px;
+  margin-top: 20px;
+}
+
+.hp-models-same ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 32px;
+}
+
+.hp-models-same li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--bright);
+  font: 600 1rem/1.2 var(--head);
+}
+
+.hp-models-same img {
+  width: 64px;
+}
+
+@media (max-width: 1000px) {
+  .hp-models-all {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (max-width: 700px) {
+  .hp-models-all {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .hp-models-slider {
+    position: sticky;
+    flex: 1 0 100%;
+    gap: 10px;
+    font-size: 1rem;
+  }
+}
+
+/* Without the slider the two pictures stand next to each other. */
+@media (scripting: none) {
+  .hp-models-slider {
+    display: none;
+  }
+
+  .hp-models-all {
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  }
+
+  .hp-model,
+  .hp-model:first-child {
+    grid-area: auto;
+    aspect-ratio: 2;
+  }
+
+  .hp-model img {
+    width: 50%;
+    clip-path: none;
+  }
+
+  .hp-model img + img {
+    left: 50%;
+    clip-path: none;
+  }
+}

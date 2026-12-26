@@ -1,0 +1,65 @@
+.hp-status-top {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  height: clamp(460px, 74svh, 860px);
+  padding-top: var(--nav);
+}
+
+.hp-status-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 0 24px clamp(20px, 4vh, 40px) var(--edge);
+}
+
+.hp-status-text > p {
+  max-width: 22rem;
+  margin-top: 1.25rem;
+  color: var(--bright);
+  font: 600 1.375rem/1.4 var(--head);
+}
+
+.hp-status-text ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
+  margin-top: 1rem;
+}
+
+.hp-status-text a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--bright);
+  font: 600 1.0625rem/1.2 var(--head);
+  text-decoration: underline 1px var(--muted);
+  text-underline-offset: 0.35em;
+}
+
+.hp-status-text a:hover {
+  text-decoration-color: var(--bright);
+  text-decoration-thickness: 2px;
+}
+
+/* The left edge has the notch of the H. */
+.hp-status-top .hp-loop {
+  --step: clamp(28px, 4.2vw, 76px);
+  clip-path: polygon(var(--step) 0, 100% 0, 100% 100%, 0 100%, 0 68%, var(--step) 46%);
+}
+
+@media (max-width: 900px) {
+  .hp-status-top {
+    display: flex;
+    flex-direction: column-reverse;
+    height: auto;
+  }
+
+  .hp-status-top .hp-loop {
+    aspect-ratio: 16 / 9;
+    clip-path: none;
+  }
+
+  .hp-status-text {
+    padding-top: 28px;
+  }
+}

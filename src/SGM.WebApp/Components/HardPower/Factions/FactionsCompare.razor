@@ -1,0 +1,16 @@
+@* The same problem for both armies. Radio buttons pick it, so it needs no script. *@
+<section id="compare" class="fc-compare">
+  <HpHeading Title="Side by side" Lead="The same problem, and what each army has for it." />
+  <fieldset>
+    <legend class="hp-hidden">Problem</legend>
+    @for (var i = 0; i < FactionSituations.All.Length; i++)
+    {
+      var situation = FactionSituations.All[i];
+      var id = $"situation-{i}";
+      <input type="radio" name="situation" id="@id" checked="@(i == 0)" />
+      <label for="@id">@situation.Name</label>
+      <FactionsAnswer Faction="GameFactions.Usa" Answer="situation.Usa" />
+      <FactionsAnswer Faction="GameFactions.Russia" Answer="situation.Russia" />
+    }
+  </fieldset>
+</section>

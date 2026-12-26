@@ -1,0 +1,18 @@
+@* Versions of one subject in a row, cut like the H in the logo. The one under the pointer opens. *@
+<div class="hp-panels">
+  @foreach (var shot in Shots)
+  {
+    <ThenPicture Shot="shot" Sizes="(max-width: 700px) 100vw, 75vw" Eager="Eager" />
+  }
+</div>
+
+@code {
+
+  /// <summary>From old to new.</summary>
+  [Parameter, EditorRequired]
+  public required GameShot[] Shots { get; set; }
+
+  [Parameter]
+  public bool Eager { get; set; }
+
+}

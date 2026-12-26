@@ -1,0 +1,48 @@
+<section id="planned" class="fc-planned">
+  <HpHeading Title="Planned" Lead="None of these is in the game yet. This is what the plans say today, and plans can change." />
+  @foreach (var plan in FactionPlans.All)
+  {
+    <article id="@plan.Faction.Slug" class="fc-plan">
+      <header>
+        <img src="@plan.Faction.Flag" alt="" width="240" height="160" loading="lazy" />
+        <h3>@plan.Faction.Name</h3>
+        <HpLabel Text="Planned" />
+      </header>
+      <div>
+        <p>@plan.Text</p>
+        <dl>
+          <div>
+            <dt>Weak side</dt>
+            <dd>@plan.Weakness</dd>
+          </div>
+          <div>
+            <dt>Among the units</dt>
+            <dd>
+              <ul>
+                @foreach (var unit in plan.Units)
+                {
+                  <li>@unit</li>
+                }
+              </ul>
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </article>
+  }
+</section>
+
+<section id="naval" class="fc-naval">
+  <HpHeading Title="Naval units" Lead="@FactionPlans.Naval" />
+  <dl>
+    @foreach (var ship in FactionPlans.Ships)
+    {
+      <div>
+        <dt>@ship.Name</dt>
+        <dd>@ship.Text</dd>
+      </div>
+    }
+  </dl>
+  <HpLabel Text="Planned" />
+  <HpLink Href="hardpower/status" Text="Everything that is planned" />
+</section>

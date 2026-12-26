@@ -1,0 +1,129 @@
+.ar-bench {
+  position: sticky;
+  top: calc(var(--top) + var(--strip));
+  align-self: start;
+  height: var(--stay);
+  transition: top 0.3s cubic-bezier(0.6, 0, 0.2, 1);
+}
+
+.ar-bench-inner {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.ar-bench-sheet {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+/* The picture takes the room that the words leave. */
+.ar-bench .ar-sheet {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+
+.ar-bench .ar-sheet-picture {
+  flex: 1 0 160px;
+  width: 100%;
+  height: 0;
+  max-height: clamp(200px, 100svh - 540px, 480px);
+  margin-bottom: -34px;
+  object-fit: cover;
+  mask: linear-gradient(#000 72%, transparent);
+}
+
+.ar-bench-sheet .is-infantry .ar-sheet-picture {
+  object-position: 50% 12%;
+}
+
+.ar-bench-sheet :is(.is-vehicles, .is-artillery, .is-air-defense) .ar-sheet-picture {
+  object-position: 50% 60%;
+}
+
+.ar-bench-steps {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+}
+
+.ar-bench-steps p {
+  margin-left: 12px;
+  color: var(--muted);
+  font: 600 1rem/1.3 var(--head);
+}
+
+.ar-bench-close {
+  display: none;
+}
+
+/* A thing comes in from the side of its army. */
+@media (prefers-reduced-motion: no-preference) {
+  .ar-bench-sheet .ar-sheet-picture {
+    animation: ar-bring 0.35s cubic-bezier(0.1, 0.7, 0.2, 1);
+  }
+
+  .ar-bench-sheet .is-usa {
+    --from: -48px;
+  }
+
+  .ar-bench-sheet .is-russia {
+    --from: 48px;
+  }
+}
+
+@keyframes ar-bring {
+  from {
+    translate: var(--from, 0) 0;
+    opacity: 0;
+  }
+}
+
+.ar-dialog {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  background: var(--black);
+  color: var(--text);
+}
+
+.ar-dialog .ar-bench-sheet {
+  padding: 0 var(--edge) 24px;
+}
+
+.ar-dialog .ar-bench-steps {
+  padding: 10px var(--edge);
+}
+
+.ar-dialog .ar-sheet-picture {
+  width: 100%;
+  height: 44svh;
+  margin-bottom: -28px;
+  object-fit: cover;
+  mask: linear-gradient(#000 72%, transparent);
+}
+
+.ar-dialog .ar-bench-close {
+  display: inline-flex;
+  margin-left: auto;
+}
+
+@media (max-width: 899px) {
+  .ar-bench {
+    display: none;
+  }
+}
+
+@media (scripting: none) {
+  .ar-bench {
+    display: none;
+  }
+}

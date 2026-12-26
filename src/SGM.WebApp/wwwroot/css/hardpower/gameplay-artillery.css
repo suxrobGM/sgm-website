@@ -1,0 +1,184 @@
+.gp-artillery {
+  margin-top: var(--gap);
+}
+
+/* A wide strip of film. The title stands half on it. */
+.gp-artillery-view .hp-loop {
+  height: min(78svh, 46vw);
+  min-height: 440px;
+}
+
+.gp-artillery-view .hp-loop :is(img, video) {
+  object-position: 50% 30%;
+}
+
+.gp-artillery-view .hp-heading {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: auto minmax(0, 30rem);
+  align-items: end;
+  justify-content: space-between;
+  gap: 16px clamp(32px, 5vw, 96px);
+  margin-top: -5.4vw;
+  padding-inline: var(--edge);
+}
+
+.gp-artillery-view .hp-heading p {
+  margin: 0;
+}
+
+.gp-shell {
+  padding-top: calc(var(--gap) * 0.6);
+}
+
+.gp-shell-scene svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.gp-shell-ground,
+.gp-shell-aim {
+  fill: none;
+  stroke: var(--line-strong);
+}
+
+.gp-shell-aim :is(ellipse, path) {
+  stroke: var(--ember);
+  stroke-width: 2;
+}
+
+.gp-shell-aim text {
+  fill: var(--text);
+  stroke: none;
+  font: 600 17px var(--head);
+  text-anchor: middle;
+}
+
+.gp-shell-arc {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 2;
+  stroke-dasharray: 2 10;
+  stroke-linecap: round;
+}
+
+.gp-shell-trail {
+  fill: none;
+  stroke: var(--bright);
+  stroke-width: 2.5;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.gp-shell-round {
+  fill: var(--bright);
+}
+
+.gp-shell :is(.gp-shell-round, .gp-shell-missile, .gp-shell-flash, .gp-shell-blast, .gp-shell-burst) {
+  visibility: hidden;
+  overflow: hidden;
+}
+
+.gp-shell :is(.gp-shell-round, .gp-shell-missile, .gp-shell-flash, .gp-shell-blast, .gp-shell-burst).is-on {
+  visibility: visible;
+}
+
+/* What is left of the tank after a hit. */
+.gp-shell[data-state="hit"] .gp-shell-tank {
+  filter: brightness(0.22) saturate(0.5);
+  transition: filter 0.1s 0.3s;
+}
+
+.gp-shell-text {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 16px 48px;
+  align-items: start;
+  min-height: 7.5rem;
+  padding: 28px var(--edge) 0;
+}
+
+.gp-shell-text p {
+  max-width: 42rem;
+  color: var(--bright);
+  font: 600 clamp(1.125rem, 1.6vw, 1.5rem) / 1.4 var(--head);
+  text-wrap: pretty;
+}
+
+.gp-artillery-facts {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 32px clamp(20px, 2.6vw, 48px);
+  padding: calc(var(--gap) * 0.5) var(--edge) var(--gap);
+}
+
+.gp-artillery-facts > div {
+  padding-top: 18px;
+  border-top: 1px solid var(--line-strong);
+}
+
+.gp-artillery-facts dt {
+  margin-bottom: 0.5rem;
+  color: var(--bright);
+  font: 700 1.25rem/1.25 var(--head);
+}
+
+@media (max-width: 1200px) {
+  .gp-artillery-view .hp-heading {
+    grid-template-columns: 1fr;
+  }
+
+  .gp-artillery-view .hp-heading p {
+    max-width: 38rem;
+  }
+}
+
+@media (max-width: 1000px) {
+  .gp-shell-text {
+    grid-template-columns: 1fr;
+  }
+
+  .gp-artillery-facts {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* The scene is wider than a phone. The script moves it along with the shell. */
+@media (max-width: 700px) {
+  .gp-artillery-view .hp-loop {
+    height: 62svh;
+  }
+
+  .gp-artillery-view .hp-heading {
+    margin-top: -14vw;
+  }
+
+  .gp-shell-scene {
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .gp-shell-scene svg {
+    width: 960px;
+  }
+
+  .gp-shell-text .hp-buttons > * {
+    flex: 1 1 40%;
+    padding-inline: 0.5rem;
+  }
+
+  .gp-shell-text .is-primary {
+    flex-basis: 100%;
+  }
+
+  .gp-shell-text p {
+    min-height: 5.6em;
+  }
+
+  .gp-artillery-facts {
+    grid-template-columns: 1fr;
+  }
+}

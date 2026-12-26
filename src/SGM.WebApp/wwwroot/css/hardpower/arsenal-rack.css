@@ -1,0 +1,160 @@
+/* Two walls with an aisle between them. Things stand on the shelves without a frame, each in its own light. */
+.ar-rack {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 clamp(20px, 2.4vw, 44px);
+  padding-bottom: 56px;
+}
+
+.ar-rack[hidden],
+.ar-wall[hidden],
+.ar-item[hidden] {
+  display: none;
+}
+
+.ar-rack h3 {
+  grid-column: 1 / -1;
+  color: var(--text);
+  font: 900 clamp(2.75rem, 4.2vw, 5rem) / 0.9 var(--display);
+  text-transform: uppercase;
+}
+
+.ar-wall {
+  --nation: var(--line-strong);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-content: start;
+}
+
+.ar-wall.is-usa {
+  --nation: var(--usa);
+}
+
+.ar-wall.is-russia {
+  --nation: var(--russia);
+}
+
+.ar-wall.is-both,
+.ar-racks[data-side] .ar-wall {
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.ar-item {
+  scroll-margin: calc(var(--nav) + var(--strip) + 24px) 0 calc(var(--bar) + 24px);
+}
+
+.ar-item > a {
+  display: block;
+  text-decoration: none;
+}
+
+.ar-item > a > img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  filter: brightness(0.82);
+  transition: filter 0.15s;
+}
+
+/* The shelf runs on from one thing to the next. */
+.ar-item > a > strong {
+  display: block;
+  min-height: calc(2.5em + 28px);
+  padding: 8px 10px 18px 0;
+  border-top: 2px solid color-mix(in srgb, var(--nation) 45%, var(--black));
+  color: var(--bright);
+  font: 600 1rem/1.25 var(--head);
+  overflow-wrap: break-word;
+}
+
+/* The light goes to the thing under the pointer. */
+@media (hover: hover) {
+  .ar-racks:has(.ar-item > a:hover) .ar-item > a:not(:hover, [aria-current]) > img {
+    filter: brightness(0.5);
+  }
+}
+
+.ar-item > a:is(:hover, :focus-visible, [aria-current]) > img {
+  filter: brightness(1.12);
+}
+
+.ar-item > a[aria-current] > strong {
+  border-color: var(--ember);
+  box-shadow: inset 0 1px var(--ember);
+}
+
+.ar-item > a:focus-visible {
+  outline-offset: -3px;
+}
+
+.ar-item > .ar-sheet {
+  display: none;
+}
+
+@media (max-width: 899px) {
+  .ar-rack {
+    gap: 0 14px;
+  }
+
+  .ar-rack h3 {
+    font-size: 15vw;
+  }
+
+  .ar-wall {
+    grid-template-columns: 1fr;
+  }
+
+  .ar-wall.is-both,
+  .ar-racks[data-side] .ar-wall {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 14px;
+  }
+
+  .ar-item > a > img {
+    aspect-ratio: 5 / 4;
+  }
+
+  .ar-item > a > strong {
+    font-size: 1.0625rem;
+  }
+}
+
+/* Without a script every sheet lies open next to its picture. */
+@media (scripting: none) {
+  .ar-rack {
+    grid-template-columns: 1fr;
+    row-gap: 24px;
+  }
+
+  .ar-rack .ar-wall {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 34rem), 1fr));
+    gap: 32px 40px;
+  }
+
+  .ar-item {
+    display: grid;
+    grid-template-columns: minmax(96px, 30%) 1fr;
+    gap: 20px;
+  }
+
+  .ar-item > a > strong,
+  .ar-item .ar-sheet-picture {
+    display: none;
+  }
+
+  .ar-item > .ar-sheet {
+    display: block;
+  }
+}
+
+@media (scripting: none) and (max-width: 700px) {
+  .ar-item {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .ar-item > a > img {
+    width: 60%;
+  }
+}

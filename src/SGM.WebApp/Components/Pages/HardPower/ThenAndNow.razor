@@ -1,0 +1,27 @@
+@page "/hardpower/then-and-now"
+@using SGM.WebApp.Components.HardPower.ThenAndNow
+
+@* Texts and pictures: Data/HardPower/GameThenAndNow.cs. *@
+<HpPage Title="@GameThenAndNow.Title" Description="@GameThenAndNow.Description" Path="hardpower/then-and-now"
+        Image="images/og/hardpower-then-and-now.jpg" ImageAlt="An old and a new picture of the Bradley side by side"
+        Styles="Styles" Scripts="Scripts" Chapters="GameThenAndNow.Chapters">
+  <ThenOpening />
+  <ThenSpots />
+  <ThenModels />
+  <ThenSubjects />
+  <ThenInterface />
+  <ThenTrailers />
+  <ThenLogos />
+  <ThenOlder />
+</HpPage>
+
+@code {
+
+  private static readonly string[] Styles =
+  [
+    "then-panels", "then-spots", "then-models", "then-subjects", "then-interface", "then-trailers", "then-logos", "then-older",
+  ];
+
+  private static readonly string[] Scripts = ["then-spots", "then-models", "then-trailers"];
+
+}

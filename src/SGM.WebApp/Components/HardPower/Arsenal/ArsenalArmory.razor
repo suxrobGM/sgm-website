@@ -1,0 +1,30 @@
+@* The racks of both armies side by side. A picked entry lies on the bench next to them, on a phone in a dialog over them. *@
+<section id="armory" class="ar-armory" data-armory>
+  <h2 class="hp-hidden">Units and buildings</h2>
+  <ArsenalFilter />
+  <div class="ar-racks">
+    @foreach (var type in GameArsenal.Classes)
+    {
+      <ArsenalRack Class="type" />
+    }
+    <p class="ar-nothing" data-nothing hidden>
+      No unit or building fits this filter. <button type="button" class="hp-button hp-cut" data-reset>Show everything</button>
+    </p>
+    <p class="ar-more">
+      Paratroopers, barrages and other help from off the map are support powers.
+      <HpLink Href="hardpower/gameplay#support" Text="Support powers" />
+    </p>
+  </div>
+  <aside class="ar-bench" aria-label="Details" data-bench>
+    <div class="ar-bench-inner" data-bench-inner>
+      <div class="ar-bench-sheet" data-bench-sheet></div>
+      <div class="ar-bench-steps">
+        <button type="button" class="hp-button hp-cut" data-turn="-1" aria-label="Previous" aria-keyshortcuts="ArrowLeft"><HpIcon Name="previous" /></button>
+        <button type="button" class="hp-button hp-cut" data-turn="1" aria-label="Next" aria-keyshortcuts="ArrowRight"><HpIcon Name="next" /></button>
+        <p data-place aria-live="polite"></p>
+        <button type="button" class="hp-button hp-cut ar-bench-close" data-close><HpIcon Name="close" /> Close</button>
+      </div>
+    </div>
+  </aside>
+  <dialog class="ar-dialog" aria-label="Details" data-bench-dialog></dialog>
+</section>

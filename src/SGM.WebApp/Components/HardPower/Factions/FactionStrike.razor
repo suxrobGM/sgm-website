@@ -1,0 +1,15 @@
+<div class="fc-strike">
+  <HpShot Name="@Story.Strike.Shot" />
+  <div>
+    <h3>@Story.Strike.Title</h3>
+    <p>@Story.Strike.Text</p>
+    <HpLink Href="hardpower/gameplay#strikes" Text="Nuclear strikes" />
+  </div>
+</div>
+
+@code {
+
+  [Parameter, EditorRequired]
+  public required FactionStory Story { get; set; }
+
+}

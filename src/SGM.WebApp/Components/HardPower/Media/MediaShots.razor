@@ -1,0 +1,29 @@
+@* media-shots.js filters the pictures, gallery.js opens them large. Without scripts all of them show and link to the files. *@
+<section id="screenshots" class="hp-shots" data-gallery data-shots>
+  <HpHeading Title="Screenshots" Lead="All of them show the game as it is today, in 1920 x 1080." />
+  <div class="hp-shots-filter" role="group" aria-label="Show">
+    <button type="button" data-kind="" aria-pressed="true">All <span>@GameShots.All.Length</span></button>
+    @foreach (var kind in GameMedia.Kinds)
+    {
+      <button type="button" data-kind="@kind.Slug" aria-pressed="false">@kind.Name <span>@Count(kind)</span></button>
+    }
+  </div>
+  <ul class="hp-shots-all">
+    @foreach (var shot in GameShots.All)
+    {
+      <li data-kinds="@string.Join(' ', shot.Kinds)">
+        <a href="@shot.File" data-caption="@shot.Caption">
+          <HpShot Name="@shot.Name" Alt="" Sizes="(max-width: 700px) 100vw, 66vw" />
+          <span>@shot.Caption</span>
+        </a>
+      </li>
+    }
+  </ul>
+  <HpViewer Name="Screenshots" />
+</section>
+
+@code {
+
+  private static int Count(GameShotKind kind) => GameShots.All.Count(shot => shot.Kinds.Contains(kind.Slug));
+
+}

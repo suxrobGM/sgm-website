@@ -1,0 +1,17 @@
+@* One nation from its title to its launch site. *@
+<section id="@Story.Faction.Slug" class="fc-chapter is-@Story.Faction.Slug">
+  <FactionTitle Story="Story" />
+  <FactionScenes Story="Story" />
+  <FactionOwnList Story="Story" />
+  <FactionFacts Story="Story" />
+  <FactionRoster Story="Story" />
+  <FactionPowers Story="Story" />
+  <FactionStrike Story="Story" />
+</section>
+
+@code {
+
+  [Parameter, EditorRequired]
+  public required FactionStory Story { get; set; }
+
+}

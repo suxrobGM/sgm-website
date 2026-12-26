@@ -4,8 +4,8 @@
     @foreach (var shot in Shots)
     {
       <li>
-        <a href="@($"images/hardpower/shots/{shot.Name}.webp")" data-caption="@shot.Caption">
-          <HpShot Name="@shot.Name" Sizes="(max-width: 700px) 80vw, 50vw" />
+        <a href="@shot.File" data-caption="@shot.Caption" data-version="@shot.Version">
+          <HpShot Name="@shot.Name" Folder="@shot.Folder" Alt="@shot.Caption" Sizes="(max-width: 700px) 80vw, 50vw" />
         </a>
       </li>
     }
@@ -14,15 +14,7 @@
     <button type="button" class="hp-button hp-cut" data-step="-1" aria-label="Scroll back"><HpIcon Name="previous" /></button>
     <button type="button" class="hp-button hp-cut" data-step="1" aria-label="Scroll on"><HpIcon Name="next" /></button>
   </div>
-  <dialog class="hp-viewer" aria-label="@Name">
-    <img alt="" width="1920" height="1080" />
-    <div>
-      <p aria-live="polite"></p>
-      <button type="button" class="hp-button hp-cut" data-show="-1" aria-label="Previous picture"><HpIcon Name="previous" /></button>
-      <button type="button" class="hp-button hp-cut" data-show="1" aria-label="Next picture"><HpIcon Name="next" /></button>
-      <button type="button" class="hp-button hp-cut" data-close aria-label="Close"><HpIcon Name="close" /></button>
-    </div>
-  </dialog>
+  <HpViewer Name="@Name" />
 </div>
 
 @code {

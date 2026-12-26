@@ -1,0 +1,61 @@
+@* The front line of the minimap, large. gameplay-front.js moves the units and the line; without it the map stands still. *@
+@inject StaticAssetVersion AssetVersion
+
+<div class="gp-front-map" data-front>
+  <div class="gp-front-sheet">
+    <img src="@AssetVersion.Url("images/hardpower/gameplay/front-map.webp")"
+         srcset="@AssetVersion.Url("images/hardpower/gameplay/front-map-800.webp") 800w, @AssetVersion.Url("images/hardpower/gameplay/front-map.webp") 1600w"
+         sizes="(max-width: 1000px) 100vw, 60vw" width="1600" height="1440" loading="lazy" decoding="async"
+         alt="A map of farmland with a river across it, and units of both sides along the river" />
+    <canvas width="800" height="720" aria-hidden="true"></canvas>
+    @foreach (var point in GameplayFront.Points)
+    {
+      <span class="gp-point" data-side="@point.Side" style="@Place(point.X, point.Y)" title="@point.Name">
+        <img src="@Icon(point.Badge)" alt="@point.Name" width="384" height="384" loading="lazy" />
+      </span>
+    }
+    @foreach (var unit in GameplayFront.Units)
+    {
+      if (unit.Side == "usa")
+      {
+        <button type="button" class="gp-tag is-usa" data-unit="@unit.Kind" style="@Place(unit.X, unit.Y)" aria-label="@Names[unit.Kind]">
+          <img src="@Icon(Icons[unit.Kind])" alt="" width="384" height="384" />
+        </button>
+      }
+      else
+      {
+        <span class="gp-tag is-russia" data-unit="@unit.Kind" style="@Place(unit.X, unit.Y)">
+          <img src="@Icon(Icons[unit.Kind])" alt="" width="384" height="384" />
+        </span>
+      }
+    }
+  </div>
+  <div class="gp-front-share" data-share hidden>
+    <span>United States <b data-side="usa"></b></span>
+    <i aria-hidden="true"></i>
+    <span><b data-side="russia"></b> Russia</span>
+    <button type="button" class="hp-button hp-cut" data-reset>Start over</button>
+  </div>
+</div>
+
+@code {
+
+  private static readonly Dictionary<string, string> Names = new()
+  {
+    ["infantry"] = "Rifle squad",
+    ["tank"] = "Tank",
+    ["truck"] = "Supply truck",
+  };
+
+  private static readonly Dictionary<string, string> Icons = new()
+  {
+    ["infantry"] = "class_rifle",
+    ["tank"] = "class_tank",
+    ["truck"] = "class_supply",
+  };
+
+  private static string Icon(string name) => $"images/hardpower/cards/neutral/{name}.webp";
+
+  private static string Place(double x, double y) => FormattableString.Invariant($"--x: {x}; --y: {y}");
+
+}

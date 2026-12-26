@@ -1,0 +1,124 @@
+/* Pieces that several sections of the gameplay page share. */
+.gp-sub {
+  padding: 0 var(--edge);
+  color: var(--text);
+  font: 900 clamp(2.5rem, 4.6vw, 5rem) / 0.9 var(--display);
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+/* A picture with a title over it and one or two sentences, for the start of a section. */
+.gp-lead {
+  max-width: 36rem;
+  color: var(--bright);
+  font: 600 clamp(1.125rem, 1.4vw, 1.375rem) / 1.45 var(--head);
+  text-wrap: pretty;
+}
+
+/* The sign over a unit in the game: a plate with cut corners for the own side, an octagon for the enemy. */
+.gp-tag,
+.gp-point {
+  position: absolute;
+  top: calc(var(--y) * 1%);
+  left: calc(var(--x) * 1%);
+  translate: -50% -50%;
+}
+
+.gp-tag {
+  --side: var(--usa);
+  --cut: 20%;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.gp-tag::before,
+.gp-tag::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--side);
+  clip-path: polygon(
+    var(--cut) 0,
+    calc(100% - var(--cut)) 0,
+    100% var(--cut),
+    100% calc(100% - var(--cut)),
+    calc(100% - var(--cut)) 100%,
+    var(--cut) 100%,
+    0 calc(100% - var(--cut)),
+    0 var(--cut)
+  );
+}
+
+.gp-tag::after {
+  inset: 2px;
+  background: #1a2a3c;
+}
+
+.gp-tag.is-russia {
+  --side: var(--russia);
+  --cut: 29%;
+  width: 42px;
+  height: 42px;
+}
+
+.gp-tag.is-russia::after {
+  background: #3b1a13;
+}
+
+.gp-tag img {
+  position: relative;
+  z-index: 1;
+  width: 30px;
+  pointer-events: none;
+}
+
+.gp-tag.is-russia img {
+  width: 25px;
+}
+
+button.gp-tag {
+  cursor: grab;
+  touch-action: none;
+}
+
+button.gp-tag:is(:hover, .is-held, :focus-visible) {
+  --side: var(--bright);
+}
+
+button.gp-tag.is-held {
+  z-index: 3;
+  cursor: grabbing;
+}
+
+/* The badge of a point that infantry captures, with a rim in the color of its holder. */
+.gp-point {
+  --side: var(--line-strong);
+  z-index: 1;
+  width: 38px;
+}
+
+.gp-point[data-side="usa"] {
+  --side: var(--usa);
+}
+
+.gp-point[data-side="russia"] {
+  --side: var(--russia);
+}
+
+.gp-point::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--side);
+  mask: url("../../images/hardpower/cards/neutral/point_fuel_rim.webp") center / contain;
+}
+
+.gp-point.is-taken {
+  --side: var(--bright);
+}

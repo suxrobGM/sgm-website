@@ -1,0 +1,33 @@
+<section id="interface" class="hp-interface">
+  <HpHeading Title="The interface" Lead="The first pictures have none. The later ones do, and today it shows more in less space." />
+  <div class="hp-interface-screens" data-gallery>
+    @foreach (var shot in GameThenAndNow.Screens)
+    {
+      <ThenPicture Shot="shot" Sizes="(max-width: 700px) 100vw, 50vw" />
+    }
+    <HpViewer Name="The interface in a later picture and today" />
+  </div>
+  @foreach (var detail in GameThenAndNow.Details)
+  {
+    <article class="hp-detail">
+      <div>
+        <h3>@detail.Name</h3>
+        <p>@detail.Text</p>
+      </div>
+      <figure>
+        <img src="@File(detail, "old")" alt="@($"{detail.Name} in the later pictures")" width="@detail.OldWidth" height="@detail.OldHeight" loading="lazy" />
+        <figcaption>@GameThenAndNow.LaterVersion</figcaption>
+      </figure>
+      <figure>
+        <img src="@File(detail, "new")" alt="@($"{detail.Name} today")" width="@detail.NewWidth" height="@detail.NewHeight" loading="lazy" />
+        <figcaption>@GameThenAndNow.TodayVersion</figcaption>
+      </figure>
+    </article>
+  }
+</section>
+
+@code {
+
+  private static string File(GameDetail detail, string age) => $"images/hardpower/then-and-now/{detail.Slug}-{age}.webp";
+
+}

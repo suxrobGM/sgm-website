@@ -1,0 +1,34 @@
+@* Six strips, one per nation. The two in the game have a picture, the planned ones only their name. *@
+<section id="opening" class="fc-opening">
+  <div class="fc-opening-head">
+    <HpHeading Title="Factions" IsPageTitle="true" />
+    <p>
+      Two nations are in the game today, and four more are planned. They fill the same roles, each with its own equipment and
+      its own weak side.
+    </p>
+  </div>
+  <nav class="fc-strips" aria-label="Nations">
+    @foreach (var (faction, shot) in Playable)
+    {
+      <a class="fc-strip is-@faction.Slug" href="@($"{FactionStories.Path}#{faction.Slug}")">
+        <HpShot Name="@shot" Eager="true" Alt="" Sizes="(max-width: 900px) 100vw, 40vw" />
+        <strong>@faction.Name</strong>
+      </a>
+    }
+    @foreach (var faction in GameFactions.Planned)
+    {
+      <a class="fc-strip is-planned" href="@faction.Link">
+        <img src="@faction.Flag" alt="" width="240" height="160" />
+        <strong>@faction.Name</strong>
+        <span>Planned</span>
+      </a>
+    }
+  </nav>
+</section>
+
+@code {
+
+  private static readonly (PlayableFaction Faction, string Shot)[] Playable =
+    [(GameFactions.Usa, "javelin"), (GameFactions.Russia, "ka52")];
+
+}

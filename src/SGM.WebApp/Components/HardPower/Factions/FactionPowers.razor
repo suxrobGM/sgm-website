@@ -1,0 +1,34 @@
+@* Five ranks with two powers each. A pick dims the other one, as in a match. Radio buttons, so it needs no script. *@
+<div class="fc-powers">
+  <div class="fc-powers-head">
+    <h3>Support powers</h3>
+    <p>
+      Destroyed enemies earn ranks, and each rank offers two powers. The one that is picked stays for the rest of the match.
+    </p>
+  </div>
+  <div class="fc-ranks">
+    @for (var i = 0; i < Story.Ranks.Length; i++)
+    {
+      var rank = $"Rank {i + 1}";
+      <div class="fc-rank" role="radiogroup" aria-label="@rank">
+        <p>@rank</p>
+        @foreach (var power in (FactionPower[])[Story.Ranks[i].First, Story.Ranks[i].Second])
+        {
+          <label class="fc-power hp-cut">
+            <input type="radio" name="@($"{Story.Faction.Slug}-{i}")" />
+            <img src="@($"images/hardpower/cards/neutral/{power.Card}.webp")" alt="" width="384" height="384" loading="lazy" decoding="async" />
+            <strong>@power.Name</strong>
+            <span>@power.Text</span>
+          </label>
+        }
+      </div>
+    }
+  </div>
+</div>
+
+@code {
+
+  [Parameter, EditorRequired]
+  public required FactionStory Story { get; set; }
+
+}

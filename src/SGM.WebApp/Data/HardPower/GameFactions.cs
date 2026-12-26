@@ -24,7 +24,7 @@ public static class GameFactions
         "Heavy armor, artillery and jamming, strongest up close.",
         "tank-at-dawn",
         "Thick front armor, and a jamming station that turns enemy drones away",
-        "Slow units that see less far and are open to flanking");
+        "Slow units that are open to flanking, and no radar");
 
     public static readonly GameFaction[] Planned =
     [

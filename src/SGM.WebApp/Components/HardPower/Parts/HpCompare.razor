@@ -1,12 +1,13 @@
 @* An old and a new picture of the same view. compare.js moves the edge between them with the slider. *@
 <figure class="hp-compare" data-compare>
   <div class="hp-compare-old">
-    <img src="@Old" alt="@($"{Caption}, older picture")" width="1920" height="1080" loading="lazy" decoding="async" />
-    <HpLabel Text="Then" />
+    <img src="@Old" srcset="@($"{Old.Replace(".webp", "-960.webp")} 960w, {Old} 1920w")" sizes="@Sizes"
+         alt="@($"{Caption}, older picture")" width="1920" height="1080" loading="lazy" decoding="async" />
+    <HpLabel Text="@OldLabel" />
   </div>
   <div class="hp-compare-new">
     <HpShot Name="@New" Alt="@($"{Caption}, picture from today")" Sizes="@Sizes" />
-    <HpLabel Text="Now" />
+    <HpLabel Text="@NewLabel" />
   </div>
   <input type="range" min="0" max="100" value="50" step="1" aria-label="@($"Edge between the old and the new picture: {Caption}")" />
   <span class="hp-compare-edge" aria-hidden="true"></span>
@@ -14,7 +15,7 @@
 
 @code {
 
-  /// <summary>Path under wwwroot of the old picture.</summary>
+  /// <summary>Path under wwwroot of the old picture. A smaller one with "-960" in its name lies next to it.</summary>
   [Parameter, EditorRequired]
   public required string Old { get; set; }
 
@@ -24,6 +25,12 @@
 
   [Parameter, EditorRequired]
   public required string Caption { get; set; }
+
+  [Parameter]
+  public string OldLabel { get; set; } = "Then";
+
+  [Parameter]
+  public string NewLabel { get; set; } = "Now";
 
   [Parameter]
   public string Sizes { get; set; } = "100vw";

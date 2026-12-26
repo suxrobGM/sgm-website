@@ -1,0 +1,185 @@
+.fc-compare {
+  padding: calc(var(--gap) * 1.2) var(--edge) 0;
+  scroll-margin-top: calc(var(--gap) * -0.8 - var(--nav));
+}
+
+/* The problems stand in the middle like the front line, and each army answers from its side. */
+.fc-compare fieldset {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  grid-template-rows: repeat(8, auto) 1fr;
+  gap: 0 clamp(20px, 3vw, 56px);
+  margin-top: clamp(28px, 5vh, 56px);
+}
+
+.fc-compare input {
+  position: absolute;
+  opacity: 0;
+}
+
+.fc-compare label {
+  grid-column: 2;
+  display: grid;
+  place-items: center;
+  min-height: 56px;
+  padding: 0 24px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font: 600 clamp(1.125rem, 1.5vw, 1.375rem) / 1.2 var(--head);
+  text-align: center;
+  cursor: pointer;
+  transition: color 0.12s;
+}
+
+.fc-compare label:hover {
+  color: var(--bright);
+}
+
+.fc-compare input:checked + label {
+  background: var(--text);
+  color: var(--black);
+}
+
+.fc-compare input:focus-visible + label {
+  outline: 3px solid var(--bright);
+  outline-offset: 3px;
+}
+
+.fc-answer {
+  --nation: var(--usa);
+  display: none;
+  align-content: start;
+  min-height: 430px;
+}
+
+.fc-answer.is-usa {
+  grid-area: 1 / 1 / -1 / 1;
+}
+
+.fc-answer.is-russia {
+  --nation: color-mix(in srgb, var(--russia), white 20%);
+  grid-area: 1 / 3 / -1 / 3;
+}
+
+.fc-compare input:checked + label + .fc-answer,
+.fc-compare input:checked + label + .fc-answer + .fc-answer {
+  display: grid;
+}
+
+.fc-answer h3 {
+  margin-top: 18px;
+  color: var(--nation);
+  font: 600 1.375rem/1.3 var(--head);
+}
+
+.fc-answer p {
+  max-width: 34rem;
+  margin-top: 4px;
+  font-size: 1.125rem;
+}
+
+.fc-answer ul {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.fc-answer li:first-child {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+
+.fc-answer li:first-child:last-child {
+  grid-column: 1 / -1;
+}
+
+.fc-answer a {
+  position: relative;
+  display: block;
+  text-decoration: none;
+}
+
+.fc-answer img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+.fc-answer li:first-child:last-child img {
+  aspect-ratio: 3 / 2;
+}
+
+.fc-answer li strong {
+  position: absolute;
+  inset: auto 0 6px 6px;
+  color: var(--bright);
+  font: 600 1rem/1.2 var(--head);
+}
+
+.fc-answer a:hover strong {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .fc-answer ul {
+    animation: fc-answer 0.35s cubic-bezier(0.1, 0.7, 0.2, 1);
+  }
+
+  .fc-answer.is-usa {
+    --from: -40px;
+  }
+
+  .fc-answer.is-russia {
+    --from: 40px;
+  }
+}
+
+@keyframes fc-answer {
+  from {
+    translate: var(--from) 0;
+    opacity: 0;
+  }
+}
+
+@media (max-width: 1000px) {
+  .fc-compare fieldset {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .fc-compare label {
+    min-height: 44px;
+    padding: 6px 14px;
+    border: 0;
+    background: var(--plate);
+    color: var(--text);
+    font-size: 1rem;
+  }
+
+  .fc-answer {
+    order: 1;
+    width: calc(50% - 12px);
+    min-height: 0;
+    margin-top: 20px;
+  }
+}
+
+@media (max-width: 700px) {
+  .fc-answer {
+    width: 100%;
+  }
+
+  .fc-answer ul {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .fc-answer li:first-child {
+    grid-column: auto;
+    grid-row: auto;
+  }
+
+  .fc-answer li strong {
+    font-size: 0.9375rem;
+  }
+}

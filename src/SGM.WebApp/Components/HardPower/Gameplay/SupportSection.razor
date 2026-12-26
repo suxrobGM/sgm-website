@@ -1,0 +1,53 @@
+@* Texts: Data/HardPower/GameplaySupport.cs. Radio buttons do the picking. gameplay-support.js fills the bar with the picked powers. *@
+<section id="support" class="gp-support">
+  <HpHeading Title="Support powers" />
+  <div class="gp-support-head">
+    <p>@GameplaySupport.Lead</p>
+    <div class="gp-support-bar" data-bar aria-hidden="true" hidden>
+      @for (var rank = 0; rank < 5; rank++)
+      {
+        <div>
+          <img alt="" width="384" height="384" />
+          <kbd>F@(rank + 5)</kbd>
+        </div>
+      }
+    </div>
+  </div>
+
+  <fieldset class="gp-support-nations">
+    <legend class="hp-hidden">Faction</legend>
+    @foreach (var tree in GameplaySupport.Trees)
+    {
+      <label>
+        <input type="radio" name="support-nation" value="@tree.Slug" checked="@(tree == GameplaySupport.Trees[0])" />
+        <img src="@($"images/hardpower/icons/flag-{tree.Slug}.webp")" alt="" width="240" height="160" loading="lazy" />
+        @tree.Name
+      </label>
+    }
+  </fieldset>
+
+  @foreach (var tree in GameplaySupport.Trees)
+  {
+    <div class="gp-powers is-@tree.Slug" data-tree="@tree.Slug">
+      @for (var i = 0; i < tree.Ranks.Length; i++)
+      {
+        var rank = tree.Ranks[i];
+        var group = $"{tree.Slug}-{i}";
+        <fieldset>
+          <legend>Rank @(i + 1)</legend>
+          @foreach (var power in (SupportPower[])[rank.First, rank.Second])
+          {
+            <label>
+              <input type="radio" name="@group" checked="@(power == (i % 2 == 0 ? rank.First : rank.Second))" />
+              <img src="@($"images/hardpower/cards/neutral/{power.Icon}.webp")" alt="" width="384" height="384" loading="lazy" />
+              <strong>@power.Name</strong>
+              <span>@power.Text</span>
+            </label>
+          }
+        </fieldset>
+      }
+    </div>
+  }
+
+  <p class="gp-support-use">@GameplaySupport.Use</p>
+</section>

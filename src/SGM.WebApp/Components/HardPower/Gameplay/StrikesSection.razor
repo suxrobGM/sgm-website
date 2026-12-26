@@ -1,0 +1,54 @@
+@* Texts: Data/HardPower/GameplayStrikes.cs. One view of a base, cut into four moments. Radio buttons open one of them. *@
+<section id="strikes" class="gp-strikes">
+  <div class="gp-strikes-head">
+    <HpHeading Title="Nuclear strikes" />
+    <p>@GameplayStrikes.Lead</p>
+    <fieldset class="gp-strikes-rule">
+      <legend>Nuclear strikes in this match</legend>
+      <label><input type="radio" name="strikes" value="on" checked /> On</label>
+      <label><input type="radio" name="strikes" value="off" /> Off</label>
+    </fieldset>
+  </div>
+
+  <fieldset class="gp-moments">
+    <legend class="hp-hidden">Moment of the strike</legend>
+    @for (var i = 0; i < GameplayStrikes.Moments.Length; i++)
+    {
+      var moment = GameplayStrikes.Moments[i];
+      <label style="--n: @i">
+        <input type="radio" name="moment" value="@i" />
+        <HpShot Name="@moment.Shot" />
+        <span>
+          <strong>@moment.Name</strong>
+          <small>@moment.Text</small>
+        </span>
+      </label>
+    }
+    <p class="gp-moments-off">@GameplayStrikes.Off</p>
+  </fieldset>
+
+  <div class="gp-strikes-facts">
+    <div>
+      <h3>What stops a strike</h3>
+      <dl>
+        @foreach (var answer in GameplayStrikes.Answers)
+        {
+          <div>
+            <dt>@answer.Name</dt>
+            <dd>@answer.Text</dd>
+          </div>
+        }
+      </dl>
+    </div>
+    <ul>
+      @foreach (var site in GameplayStrikes.Sites)
+      {
+        <li class="@(site.Card.StartsWith("usa/") ? "is-usa" : "is-russia")">
+          <img src="@($"images/hardpower/cards/{site.Card}.webp")" alt="" width="384" height="384" loading="lazy" />
+          <h4>@site.Name</h4>
+          <p>@site.Text</p>
+        </li>
+      }
+    </ul>
+  </div>
+</section>

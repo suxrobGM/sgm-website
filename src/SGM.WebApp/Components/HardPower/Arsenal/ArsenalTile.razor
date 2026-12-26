@@ -1,0 +1,15 @@
+<label class="ar-tile">
+  <input type="radio" name="stops" value="@Entry.Id" checked="@Checked" />
+  <img src="@Entry.Picture" alt="" width="512" height="512" loading="lazy" decoding="async" />
+  <span>@Entry.Name</span>
+</label>
+
+@code {
+
+  [Parameter, EditorRequired]
+  public required ArsenalEntry Entry { get; set; }
+
+  [Parameter]
+  public bool Checked { get; set; }
+
+}

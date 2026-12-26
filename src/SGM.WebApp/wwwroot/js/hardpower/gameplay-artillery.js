@@ -1,0 +1,145 @@
+// Fires a shell at a tank. During its flight the tank can back up or the launcher can shoot it down. See ArtillerySection.razor.
+
+const figure = document.querySelector("[data-shell]");
+const find = (name) => figure.querySelector(`[data-${name}]`);
+const scene = find("scene");
+const path = find("path");
+const text = find("text");
+const flash = figure.querySelector(".gp-shell-flash");
+const fireButton = find("fire-shell");
+const backButton = find("back");
+const interceptButton = find("intercept");
+
+const FLIGHT = 3.6;
+/** The tank is safe from this distance on, in units of the drawing. */
+const CLEAR = 170;
+const LAUNCHER = { x: 1254, y: 334 };
+/** An interceptor started later than this part of the flight comes too late. */
+const LATEST = 0.7;
+const FRAMES = 24;
+
+const length = path.getTotalLength();
+let start = 0;
+let last = 0;
+let speed = 0;
+let moved = 0;
+let isBacking = false;
+/** @type {{ from: number, meet: number } | null} */
+let interceptor = null;
+
+const isStill = () => document.documentElement.dataset.motion === "off";
+
+/** @param {number} part */
+function pointAt(part) {
+  const here = path.getPointAtLength(length * part);
+  const next = path.getPointAtLength(length * Math.min(part + 0.005, 1));
+  return { x: here.x, y: here.y, angle: (Math.atan2(next.y - here.y, next.x - here.x) * 180) / Math.PI };
+}
+
+/** Plays a sheet of 6 by 4 pictures at a place. */
+function explode(element, cell, x, y) {
+  const begin = performance.now();
+  element.setAttribute("x", x - element.getAttribute("width") / 2);
+  element.setAttribute("y", y);
+  element.classList.add("is-on");
+  const play = (now) => {
+    // With motion off one picture of the smoke stands for the whole explosion.
+    const frame = isStill() ? 9 : Math.floor(((now - begin) / 1000) * 14);
+    if (frame >= FRAMES || figure.dataset.state === "flying") {
+      element.classList.remove("is-on");
+      return;
+    }
+    element.setAttribute("viewBox", `${(frame % 6) * cell} ${Math.floor(frame / 6) * cell} ${cell} ${cell}`);
+    if (!isStill()) requestAnimationFrame(play);
+  };
+  requestAnimationFrame(play);
+}
+
+/** @param {number} part How much of the flight is over */
+function draw(part) {
+  const { x, y, angle } = pointAt(part);
+  find("round").setAttribute("transform", `translate(${x} ${y}) rotate(${angle})`);
+  find("trail").style.strokeDashoffset = 1 - part;
+  find("tank").setAttribute("transform", `translate(${-moved} 0)`);
+  find("gun").setAttribute("transform", `translate(${-9 * Math.max(0, 1 - part * 14)} 0)`);
+  flash.classList.toggle("is-on", part > 0 && part < 0.05);
+  scene.scrollLeft = (x / 1440) * scene.scrollWidth - scene.clientWidth / 2;
+  if (interceptor) drawInterceptor(part);
+}
+
+/** @param {number} part */
+function drawInterceptor(part) {
+  const target = pointAt(interceptor.meet);
+  const t = Math.min((part - interceptor.from) / (interceptor.meet - interceptor.from), 1);
+  // It leaves along the tube, up and to the left, and then turns to the shell.
+  const bend = { x: LAUNCHER.x - 130, y: LAUNCHER.y - 170 };
+  const at = (k, axis) => (1 - k) ** 2 * LAUNCHER[axis] + 2 * (1 - k) * k * bend[axis] + k ** 2 * target[axis];
+  const ahead = Math.min(t + 0.02, 1.02);
+  const angle = (Math.atan2(at(ahead, "y") - at(t, "y"), at(ahead, "x") - at(t, "x")) * 180) / Math.PI;
+  find("missile").setAttribute("transform", `translate(${at(t, "x")} ${at(t, "y")}) rotate(${angle})`);
+}
+
+/** @param {number} now */
+function step(now) {
+  const seconds = Math.min((now - last) / 1000, 0.05);
+  last = now;
+  if (isBacking) {
+    speed = Math.min(speed + 190 * seconds, 150);
+    moved += speed * seconds;
+  }
+  const part = Math.min((now - start) / 1000 / FLIGHT, interceptor?.meet ?? 1);
+  // With motion off the shell jumps a quarter at a time.
+  draw(isStill() ? Math.floor(part * 4) / 4 : part);
+  interceptButton.disabled = interceptor !== null || part > LATEST;
+  if (interceptor && part >= interceptor.meet) return end("stopped");
+  if (part < 1) return requestAnimationFrame(step);
+  end(moved > CLEAR ? "missed" : "hit");
+}
+
+/** @param {"hit" | "missed" | "stopped"} state */
+function end(state) {
+  figure.dataset.state = state;
+  text.textContent = text.dataset[state];
+  find("round").classList.remove("is-on");
+  find("missile").classList.remove("is-on");
+  if (state === "stopped") {
+    const { x, y } = pointAt(interceptor.meet);
+    explode(find("burst"), 200, x, y - 125);
+  } else {
+    explode(find("blast"), 256, 905, 62);
+  }
+  const hadFocus = [backButton, interceptButton].includes(document.activeElement);
+  backButton.disabled = interceptButton.disabled = true;
+  fireButton.disabled = false;
+  fireButton.textContent = "Fire again";
+  if (hadFocus) fireButton.focus({ preventScroll: true });
+}
+
+function fire() {
+  speed = moved = 0;
+  isBacking = false;
+  interceptor = null;
+  figure.dataset.state = "flying";
+  text.textContent = text.dataset.text;
+  find("round").classList.add("is-on");
+  fireButton.disabled = true;
+  backButton.disabled = interceptButton.disabled = false;
+  backButton.focus({ preventScroll: true });
+  start = last = performance.now();
+  requestAnimationFrame(step);
+}
+
+fireButton.addEventListener("click", fire);
+backButton.addEventListener("click", () => {
+  isBacking = true;
+  backButton.disabled = true;
+  if (!interceptButton.disabled) interceptButton.focus({ preventScroll: true });
+});
+interceptButton.addEventListener("click", () => {
+  const from = (performance.now() - start) / 1000 / FLIGHT;
+  interceptor = { from, meet: Math.min(Math.max(from + 0.2, 0.5), 0.86) };
+  find("missile").classList.add("is-on");
+  interceptButton.disabled = true;
+});
+
+find("controls").hidden = false;

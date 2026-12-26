@@ -1,0 +1,34 @@
+<section id="scouting" class="gp-scouting">
+  <div class="gp-scouting-opening">
+    <img src="images/hardpower/gameplay/recon-drone.webp"
+         srcset="images/hardpower/gameplay/recon-drone-960.webp 960w, images/hardpower/gameplay/recon-drone.webp 1920w"
+         sizes="100vw" width="1920" height="1080" loading="lazy" decoding="async" alt="A recon drone above a column of tanks on a road" />
+    <div>
+      <HpHeading Title="Scouting and fog of war" />
+      <p class="gp-lead">@GameplayScouting.Lead</p>
+      <HpLink Href="hardpower#scouting" Text="Fly a drone over a Russian base" />
+    </div>
+  </div>
+
+  <div class="gp-ground-text">
+    <h3 class="gp-sub">@GameplayScouting.GroundTitle</h3>
+    <p>@GameplayScouting.GroundText</p>
+  </div>
+  <ScoutingGround />
+
+  <ul class="gp-sensors">
+    @foreach (var sensor in GameplayScouting.Sensors)
+    {
+      <li>
+        <div>
+          @foreach (var card in sensor.Cards)
+          {
+            <img src="@($"images/hardpower/cards/{card}.webp")" alt="" width="384" height="384" loading="lazy" decoding="async" />
+          }
+        </div>
+        <h4>@sensor.Name</h4>
+        <p>@sensor.Text</p>
+      </li>
+    }
+  </ul>
+</section>

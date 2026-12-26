@@ -1,0 +1,23 @@
+<section id="plans" class="gp-plans">
+  <HpHeading Title="Battle plans" />
+  <HpShot Name="battle-plan-wide" Alt="A battle plan on the ground: two attack arrows, a danger zone around enemy tanks, an objective by a bridge and a defend line" />
+  <p class="gp-lead">@GameplayPlans.Lead</p>
+
+  <PlansMap />
+
+  <div class="gp-plans-facts">
+    <img src="images/hardpower/gameplay/command-map.webp"
+         srcset="images/hardpower/gameplay/command-map-800.webp 800w, images/hardpower/gameplay/command-map.webp 1600w"
+         sizes="(max-width: 1000px) 100vw, 50vw" width="1600" height="1600" loading="lazy" decoding="async"
+         alt="The same plan on the command map, with the front line, the bases of eight players and the points to capture" />
+    <dl>
+      @foreach (var fact in GameplayPlans.Facts)
+      {
+        <div>
+          <dt>@fact.Name</dt>
+          <dd>@fact.Text</dd>
+        </div>
+      }
+    </dl>
+  </div>
+</section>

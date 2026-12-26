@@ -1,0 +1,91 @@
+@* A map to draw a battle plan on. gameplay-plans.js opens the ring and draws, gameplay-plans-bots.js lets the bots answer. *@
+@inject StaticAssetVersion AssetVersion
+
+<div class="gp-planner" data-planner>
+  <div class="gp-planner-text">
+    <h3 class="gp-sub">Draw a plan</h3>
+    <p class="is-mouse">@GameplayPlans.TryText</p>
+    <p class="is-touch">@GameplayPlans.TouchText</p>
+  </div>
+
+  <div class="gp-planner-map">
+    <svg viewBox="0 0 1600 800" preserveAspectRatio="xMidYMid slice" role="img"
+         aria-label="A map with a river, two allied bots south of it and the enemy north of it">
+      <defs>
+        @foreach (var mark in GameplayPlans.Marks)
+        {
+          <mask id="@($"gp-rim-{mark.Id}")"><image href="@Badge($"{mark.Id}_rim")" x="-24" y="-24" width="48" height="48" /></mask>
+        }
+        <pattern id="gp-hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+          <path d="M0 4.5H9" />
+        </pattern>
+      </defs>
+      <image href="@AssetVersion.Url("images/hardpower/gameplay/plan-map.webp")" y="-100" width="1600" height="1000" />
+      <g data-marks></g>
+      @foreach (var unit in GameplayPlans.Units)
+      {
+        <g class="gp-plan-unit is-@unit.Side" data-side="@unit.Side" data-kind="@unit.Kind" transform="translate(@unit.X @unit.Y)">
+          <g>
+            <path d="@(unit.Side == "enemy" ? Octagon : Plate)" />
+            <image href="@Picture(unit.Icon)" x="-14" y="-14" width="28" height="28" />
+          </g>
+        </g>
+      }
+      <g data-shots></g>
+      <g class="gp-plan-ring" data-ring>
+        <g class="gp-plan-ring-entries">
+          <circle r="6" />
+          @for (var i = 0; i < GameplayPlans.Marks.Length; i++)
+          {
+            var mark = GameplayPlans.Marks[i];
+            <g data-entry="@mark.Id" transform="@Around(i)">
+              <path class="gp-plan-ring-plate" d="M-20-28H20L28-20V20L20 28H-20L-28 20V-20Z" />
+              <g data-badge>
+                <image href="@Badge(mark.Id)" x="-24" y="-24" width="48" height="48" />
+                <rect x="-24" y="-24" width="48" height="48" mask="@($"url(#gp-rim-{mark.Id})")" />
+              </g>
+            </g>
+          }
+          <g class="gp-plan-ring-name">
+            <path d="M-62-18H62L68-12V12L62 18H-62L-68 12V-12Z" />
+            <g><text y="5" data-name></text></g>
+          </g>
+        </g>
+      </g>
+    </svg>
+    <p role="status" data-answer-line></p>
+  </div>
+
+  <ul class="gp-planner-marks">
+    @foreach (var mark in GameplayPlans.Marks)
+    {
+      <li>
+        <button type="button" data-mark="@mark.Id" data-shape="@mark.Shape" data-answer="@mark.Answer"
+                data-from="@mark.From.X @mark.From.Y" data-to="@mark.To.X @mark.To.Y">
+          <img src="@Badge(mark.Id)" alt="" width="384" height="384" loading="lazy" decoding="async" />
+          <strong>@mark.Name</strong>
+          <span>@mark.Text</span>
+        </button>
+      </li>
+    }
+  </ul>
+</div>
+
+@code {
+
+  private const string Plate = "M-14-20H14L20-14V14L14 20H-14L-20 14V-14Z";
+  private const string Octagon = "M-8-20H8L20-8V8L8 20H-8L-20 8V-8Z";
+  private const int RingRadius = 92;
+
+  private static string Picture(string name) => $"images/hardpower/cards/neutral/{name}.webp";
+
+  private static string Badge(string name) => Picture($"plan_{name}");
+
+  /// <summary>Clockwise from the top, as in the game.</summary>
+  private static string Around(int i)
+  {
+    var angle = Math.PI / 3 * i;
+    return FormattableString.Invariant($"translate({RingRadius * Math.Sin(angle):0} {-RingRadius * Math.Cos(angle):0})");
+  }
+
+}

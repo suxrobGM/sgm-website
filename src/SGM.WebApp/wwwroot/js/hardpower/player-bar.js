@@ -2,11 +2,9 @@
 
 const bar = document.querySelector("[data-player]");
 const now = bar.querySelector(".hp-player-now");
-const chapters = [...bar.querySelectorAll("[data-part]")].map((part) => ({
-  part,
-  name: part.textContent.trim(),
-  section: document.getElementById(part.dataset.part),
-}));
+const chapters = [...bar.querySelectorAll("[data-part]")]
+  .map((part) => ({ part, name: part.textContent.trim(), section: document.getElementById(part.dataset.part) }))
+  .filter(({ section }) => section !== null);
 
 /** A message from another script takes the place of the chapter name, such as the countdown of a strike. */
 let alertText = "";

@@ -1,0 +1,31 @@
+@* One class: the American wall on the left, the Russian one on the right. The same place holds the same job. *@
+<section class="ar-rack" data-class="@Class.Id">
+  <h3>@Class.Name</h3>
+  @foreach (var (side, id, name) in Walls)
+  {
+    var entries = GameArsenal.In(Class.Id, side).ToArray();
+    if (entries.Length == 0) continue;
+    <ul class="ar-wall is-@id" data-side="@id" aria-label="@name">
+      @foreach (var entry in entries)
+      {
+        <li id="@entry.Id" class="ar-item" data-entry data-words="@entry.Role @entry.Also">
+          <a href="@entry.Link">
+            <img src="@entry.Picture" alt="" width="512" height="512" loading="lazy" decoding="async" />
+            <strong>@entry.Name</strong>
+          </a>
+          <ArsenalSheet Entry="entry" />
+        </li>
+      }
+    </ul>
+  }
+</section>
+
+@code {
+
+  private static readonly (GameSide Side, string Id, string Name)[] Walls =
+    [(GameSide.Usa, "usa", "United States"), (GameSide.Russia, "russia", "Russia"), (GameSide.Both, "both", "Both armies")];
+
+  [Parameter, EditorRequired]
+  public required ArsenalClass Class { get; set; }
+
+}

@@ -10,12 +10,19 @@
 My personal site, live at [suxrobgm.net](https://suxrobgm.net). It's a Blazor app on .NET 10 with
 two themes that render the same content, a research page, and a contact form.
 
-| Route        | What it is                                                                   |
-| ------------ | ---------------------------------------------------------------------------- |
-| `/`          | Vice City: a 1980s Miami game, with a HUD, radar, pause menu and mission log |
-| `/xp`        | Windows XP: the portfolio as desktop windows                                 |
-| `/research`  | Papers, summaries and BibTeX                                                 |
-| `/hardpower` | Hard Power, the RTS game I'm making as Volty Games                           |
+| Route                     | What it is                                                                   |
+| ------------------------- | ---------------------------------------------------------------------------- |
+| `/`                       | Vice City: a 1980s Miami game, with a HUD, radar, pause menu and mission log |
+| `/xp`                     | Windows XP: the portfolio as desktop windows                                 |
+| `/research`               | Papers, summaries and BibTeX                                                 |
+| `/hardpower`              | Hard Power, the RTS game I'm making as Volty Games                           |
+| `/hardpower/gameplay`     | How a match goes: base, fighting, aircraft, strikes and modes                |
+| `/hardpower/arsenal`      | Every unit and building of both factions                                     |
+| `/hardpower/factions`     | The United States, Russia and the planned nations                            |
+| `/hardpower/media`        | Trailer, screenshots, logos and texts for articles                           |
+| `/hardpower/then-and-now` | Old and new pictures and trailers side by side                               |
+| `/hardpower/status`       | What works, what is planned, and short answers                               |
+| `/hardpower/discord`      | Redirect to the Discord invite                                               |
 
 ## Run it
 

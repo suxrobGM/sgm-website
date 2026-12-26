@@ -1,0 +1,20 @@
+@page "/hardpower/media"
+@using SGM.WebApp.Components.HardPower.Media
+
+@* Texts and logos: Data/HardPower/GameMedia.cs. Pictures: Data/HardPower/GameShots.cs. *@
+<HpPage Title="@GameMedia.Title" Description="@GameMedia.Description" Path="hardpower/media"
+        Image="images/og/hardpower-media.jpg" ImageAlt="Grain silos collapse behind an Abrams tank"
+        Styles="Styles" Scripts="Scripts" Chapters="GameMedia.Chapters">
+  <MediaTrailer />
+  <MediaShots />
+  <MediaLogos />
+  <MediaTexts />
+</HpPage>
+
+@code {
+
+  private static readonly string[] Styles = ["media-trailer", "media-shots", "media-logos", "media-texts"];
+
+  private static readonly string[] Scripts = ["media-shots", "media-copy"];
+
+}

@@ -1,0 +1,46 @@
+@* Drawings from the side for the cross-section. The ground is at zero, and everything points right. *@
+@switch (Name)
+{
+  case "ifv":
+    <path d="M-48-12L-46-22L-30-28H34L52-18L46-8H-44ZM-16-27L-12-38H12L20-28ZM16-35H50V-32H16ZM14-31H44V-29H14Z" />
+    <path class="is-shade" d="M-46-11H47L39 1H-40Z" />
+    <path d="M-37-5a5 5 0 1 0 10 0a5 5 0 1 0-10 0M-23-5a5 5 0 1 0 10 0a5 5 0 1 0-10 0M-9-5a5 5 0 1 0 10 0a5 5 0 1 0-10 0M5-5a5 5 0 1 0 10 0a5 5 0 1 0-10 0M19-5a5 5 0 1 0 10 0a5 5 0 1 0-10 0" />
+    break;
+  case "howitzer":
+    <path d="M-50-8L-46-20H40L50-12L46-7H-46ZM-34-19V-42L-28-46H10L24-34V-19ZM10-36L66-62L69-57L14-29ZM62-63L74-68L77-60L66-55Z" />
+    <path class="is-shade" d="M-48-10H48L38 1H-40ZM-26-38H-10V-28H-26ZM-2-38H8V-28H-2Z" />
+    <path d="M-39-5a5 5 0 1 0 10 0a5 5 0 1 0-10 0M-25-5a5 5 0 1 0 10 0a5 5 0 1 0-10 0M-11-5a5 5 0 1 0 10 0a5 5 0 1 0-10 0M3-5a5 5 0 1 0 10 0a5 5 0 1 0-10 0M17-5a5 5 0 1 0 10 0a5 5 0 1 0-10 0" />
+    break;
+  case "squad":
+    <path d="@Soldier" />
+    <path d="@Soldier" transform="translate(-24 1) scale(.97)" />
+    <path d="@Soldier" transform="translate(26 0) scale(1.03)" />
+    break;
+  case "jammer":
+    <path class="is-wire" d="M0-118L-58 0M0-118L70 0M0-70L-40 0M-5-20L4-45L-3-70L3-95L-2-120L2-140" />
+    <path d="M-2-150H2L6 0H3L0-140L-3 0H-6ZM14 0V-24H54V0ZM-18-146H18V-142H-18ZM-14-124H14V-120H-14ZM-20-158H-17V-134H-20ZM17-158H20V-134H17ZM-15-134H-12V-112H-15ZM12-134H15V-112H12ZM-1-172H1V-150H-1Z" />
+    <path class="is-shade" d="M20-18H30V0H20ZM36-16H48V-8H36Z" />
+    break;
+  case "mortar":
+    <path d="@Soldier" transform="translate(-18 0)" />
+    <path d="M-2 0L10-30L14-28L4 0ZM8-14L18 0H15L7-11ZM34 0V-10C34-18 26-24 22-20C16-22 14-14 18-10L14 0ZM26-26a4.5 4.5 0 1 1-9 0a4.5 4.5 0 1 1 9 0" />
+    break;
+  case "car":
+    <path d="M-30-8V-19L-24-21L-17-34H7L16-22L30-18V-8ZM-8-34V-39H4V-37H20V-34Z" />
+    <path class="is-shade" d="M-14-31H-5V-22H-19ZM-2-31H5L12-22H-2ZM-25-7a8 8 0 1 0 16 0a8 8 0 1 0-16 0M10-7a8 8 0 1 0 16 0a8 8 0 1 0-16 0" />
+    break;
+  case "drone":
+    <path d="M-20-2C-14-8 14-8 26-2C28 0 26 3 20 4C4 7-10 6-20 3ZM-46-3H-18V0H-46ZM-46-18L-40-20L-34-2H-42ZM-8-9H12L10-6H-6ZM-22-10H-20V10H-22Z" />
+    <path class="is-shade" d="M8 3a5 5 0 1 0 10 0a5 5 0 1 0-10 0" />
+    break;
+}
+
+@code {
+
+  private const string Soldier =
+    "M4-35a4.5 4.5 0 1 1-9 0a4.5 4.5 0 1 1 9 0M-6-29H4L7-22L18-23V-20L6-18L5-14L8 0H4L0-12L-4 0H-8L-5-14ZM-10-28H-6V-16H-11Z";
+
+  [Parameter, EditorRequired]
+  public required string Name { get; set; }
+
+}

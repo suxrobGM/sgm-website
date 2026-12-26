@@ -1,0 +1,23 @@
+@* Two studio pictures per upgrade: the building or squad, and what it gains. *@
+<div>
+  <h3 class="gp-sub">Upgrades</h3>
+  <ul class="gp-upgrades">
+    @foreach (var upgrade in GameplayBase.Upgrades)
+    {
+      <li>
+        <div>
+          <img src="@Card(upgrade.Before)" alt="" width="384" height="384" loading="lazy" decoding="async" />
+          <img src="@Card(upgrade.After)" alt="" width="384" height="384" loading="lazy" decoding="async" />
+        </div>
+        <h4>@upgrade.Name</h4>
+        <p>@upgrade.Text</p>
+      </li>
+    }
+  </ul>
+</div>
+
+@code {
+
+  private static string Card(string name) => $"images/hardpower/cards/{name}.webp";
+
+}

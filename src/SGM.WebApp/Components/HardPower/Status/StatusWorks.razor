@@ -1,0 +1,21 @@
+@* The picture beside the list belongs to the entry in the middle of the screen. status-works.js changes it.
+   On a narrow screen every entry has its own picture. *@
+<section id="works" class="hp-works" data-works>
+  <div class="hp-works-list">
+    <HpHeading Title="In the game" />
+    @foreach (var feature in GameStatus.Works)
+    {
+      <article>
+        <HpShot Name="@feature.Shot" Alt="" />
+        <h3>@feature.Name</h3>
+        <p>@feature.Text</p>
+      </article>
+    }
+  </div>
+  <div class="hp-works-screen" aria-hidden="true">
+    @foreach (var feature in GameStatus.Works)
+    {
+      <HpShot Name="@feature.Shot" Alt="" Sizes="100vw" Class="@(feature == GameStatus.Works[0] ? "is-shown" : null)" />
+    }
+  </div>
+</section>

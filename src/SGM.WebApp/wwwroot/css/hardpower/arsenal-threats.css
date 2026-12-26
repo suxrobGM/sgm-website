@@ -1,0 +1,88 @@
+.ar-threats {
+  padding: var(--gap) var(--edge) 0;
+  scroll-margin-top: calc(var(--gap) * -0.6 - var(--nav));
+}
+
+.ar-threats dl {
+  margin: clamp(28px, 5vh, 56px) 0 20px;
+}
+
+.ar-threats dl > div {
+  display: grid;
+  grid-template-columns: minmax(12rem, 1fr) 3.4fr;
+  gap: 4px clamp(20px, 3vw, 48px);
+  align-items: center;
+  padding: 10px 0 14px;
+  border-top: 1px solid var(--line);
+}
+
+.ar-threats dt {
+  color: var(--bright);
+  font: 600 clamp(1.1875rem, 1.7vw, 1.625rem) / 1.25 var(--head);
+}
+
+.ar-threats dd {
+  display: grid;
+  grid-template-columns: minmax(12rem, 1fr) auto;
+  align-items: center;
+  gap: 8px 32px;
+}
+
+.ar-threats ul {
+  display: flex;
+  justify-content: end;
+}
+
+.ar-threats li {
+  width: clamp(72px, 6vw, 104px);
+}
+
+.ar-threats li a {
+  display: block;
+  color: var(--muted);
+  font: 600 0.8125rem/1.2 var(--head);
+  text-decoration: none;
+}
+
+.ar-threats li img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  filter: brightness(0.85);
+  transition: filter 0.15s;
+}
+
+.ar-threats li span {
+  display: block;
+  padding: 0 4px;
+}
+
+.ar-threats li a:is(:hover, :focus-visible) {
+  color: var(--bright);
+}
+
+.ar-threats li a:is(:hover, :focus-visible) img {
+  filter: brightness(1.2);
+}
+
+@media (max-width: 1100px) {
+  .ar-threats dl > div {
+    grid-template-columns: 1fr;
+    padding: 16px 0 12px;
+  }
+
+  .ar-threats dd {
+    grid-template-columns: 1fr;
+  }
+
+  .ar-threats ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(76px, 1fr));
+    gap: 10px 4px;
+  }
+
+  .ar-threats li {
+    width: auto;
+    max-width: 104px;
+  }
+}

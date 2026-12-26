@@ -1,0 +1,52 @@
+@* media-copy.js puts the text next to a button into the clipboard. *@
+<section id="texts" class="hp-texts">
+  <HpHeading Title="Texts and facts" />
+  <div class="hp-texts-short">
+    <div class="hp-texts-head">
+      <h3>Short description</h3>
+      <button type="button" class="hp-button hp-cut" data-copy="short-text">Copy</button>
+    </div>
+    <p id="short-text">@GameMedia.ShortText</p>
+    <table>
+      <caption>Facts</caption>
+      <tbody>
+        @foreach (var fact in GameMedia.Facts)
+        {
+          <tr>
+            <th scope="row">@fact.Name</th>
+            <td>@fact.Text</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+  <div class="hp-texts-long">
+    <div class="hp-texts-head">
+      <h3>Long description</h3>
+      <button type="button" class="hp-button hp-cut" data-copy="long-text">Copy</button>
+    </div>
+    <div id="long-text">
+      @foreach (var part in GameMedia.LongText)
+      {
+        @if (part.Title is not null)
+        {
+          <h4>@part.Title</h4>
+        }
+        @if (part.Items.Length > 0)
+        {
+          <ul>
+            @foreach (var item in part.Items)
+            {
+              <li>@item</li>
+            }
+          </ul>
+        }
+        @if (part.Text is not null)
+        {
+          <p>@part.Text</p>
+        }
+      }
+    </div>
+  </div>
+  <p class="hp-hidden" role="status" data-copied></p>
+</section>

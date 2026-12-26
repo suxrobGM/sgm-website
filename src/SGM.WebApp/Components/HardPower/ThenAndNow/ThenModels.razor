@@ -1,0 +1,36 @@
+@* One slider moves the edge on all studio pictures. then-models.js also lets the pointer do it. *@
+<section id="models" class="hp-models" data-models>
+  <div class="hp-models-head">
+    <HpHeading Title="The models" Lead="The older vehicles were plain boxes with few parts. Today's have hatches, mirrors, racks, tools and wear in the paint." />
+    <div class="hp-models-slider">
+      <span aria-hidden="true">@GameThenAndNow.LaterVersion</span>
+      <input type="range" min="0" max="100" value="50" aria-label="Edge between the older and today's studio pictures" />
+      <span aria-hidden="true">@GameThenAndNow.TodayVersion</span>
+    </div>
+  </div>
+  <ul class="hp-models-all">
+    @foreach (var model in GameThenAndNow.Models)
+    {
+      <li class="hp-model">
+        <img src="@Old(model)" alt="@($"{model.Name}, older studio picture")" width="400" height="400" loading="lazy" decoding="async" />
+        <img src="@($"images/hardpower/cards/{model.New}.webp")" alt="@($"{model.Name}, today's studio picture")" width="384" height="384" loading="lazy" decoding="async" />
+        <h3>@model.Name</h3>
+      </li>
+    }
+  </ul>
+  <div class="hp-models-same">
+    <p>These three look the same as before.</p>
+    <ul>
+      @foreach (var model in GameThenAndNow.SameModels)
+      {
+        <li><img src="@Old(model)" alt="" width="400" height="400" loading="lazy" decoding="async" /> @model.Name</li>
+      }
+    </ul>
+  </div>
+</section>
+
+@code {
+
+  private static string Old(GameModel model) => $"images/hardpower/archive/second/units/{model.Old}.webp";
+
+}

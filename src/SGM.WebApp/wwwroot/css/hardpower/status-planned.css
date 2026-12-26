@@ -1,0 +1,66 @@
+.hp-plans {
+  padding: var(--gap) var(--edge) 0;
+  scroll-margin-top: calc(var(--gap) * -0.8 - var(--nav));
+}
+
+.hp-plans ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 clamp(32px, 4vw, 80px);
+  margin-top: clamp(24px, 5vh, 56px);
+}
+
+.hp-plans li {
+  padding: 24px 0 26px;
+  border-top: 1px solid var(--line);
+}
+
+/* The fill covers the inner half of the line and the parts of a letter that overlap. */
+.hp-plans h3 {
+  color: var(--black);
+  font: 900 clamp(2.5rem, 3.8vw, 5rem) / 0.95 var(--display);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  -webkit-text-stroke: 3px var(--text);
+  paint-order: stroke fill;
+}
+
+.hp-plans h3 a {
+  text-decoration: none;
+}
+
+.hp-plans h3 a:is(:hover, :focus-visible) {
+  color: var(--text);
+}
+
+.hp-plans p {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.hp-plans .hp-heading p {
+  display: block;
+  margin-top: 1.25rem;
+}
+
+.hp-plans p img {
+  width: 36px;
+}
+
+@media (max-width: 1000px) {
+  .hp-plans ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 620px) {
+  .hp-plans ul {
+    grid-template-columns: 1fr;
+  }
+
+  .hp-plans h3 {
+    font-size: 15vw;
+  }
+}

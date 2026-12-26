@@ -20,7 +20,43 @@
     <loc>https://suxrobgm.net/hardpower</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
-    <lastmod>2026-12-14T00:00:00Z</lastmod>
+    <lastmod>2026-12-26T00:00:00Z</lastmod>
+  </url>
+  <url>
+    <loc>https://suxrobgm.net/hardpower/gameplay</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <lastmod>2026-12-26T00:00:00Z</lastmod>
+  </url>
+  <url>
+    <loc>https://suxrobgm.net/hardpower/arsenal</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <lastmod>2026-12-26T00:00:00Z</lastmod>
+  </url>
+  <url>
+    <loc>https://suxrobgm.net/hardpower/factions</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <lastmod>2026-12-26T00:00:00Z</lastmod>
+  </url>
+  <url>
+    <loc>https://suxrobgm.net/hardpower/media</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <lastmod>2026-12-26T00:00:00Z</lastmod>
+  </url>
+  <url>
+    <loc>https://suxrobgm.net/hardpower/then-and-now</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <lastmod>2026-12-26T00:00:00Z</lastmod>
+  </url>
+  <url>
+    <loc>https://suxrobgm.net/hardpower/status</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <lastmod>2026-12-26T00:00:00Z</lastmod>
   </url>
   <url>
     <loc>https://suxrobgm.net/xp</loc>

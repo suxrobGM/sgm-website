@@ -1,0 +1,20 @@
+@page "/hardpower/status"
+@using SGM.WebApp.Components.HardPower.Status
+
+@* Texts: Data/HardPower/GameStatus.cs. *@
+<HpPage Title="@GameStatus.Title" Description="@GameStatus.Description" Path="hardpower/status"
+        Image="images/og/hardpower-status.jpg" ImageAlt="A soldier at the rim of a crater"
+        Styles="Styles" Scripts="Scripts" Chapters="GameStatus.Chapters">
+  <StatusTop />
+  <StatusWorks />
+  <StatusPlanned />
+  <StatusAnswers />
+</HpPage>
+
+@code {
+
+  private static readonly string[] Styles = ["status-top", "status-works", "status-planned", "status-answers"];
+
+  private static readonly string[] Scripts = ["status-works"];
+
+}
