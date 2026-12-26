@@ -9,16 +9,16 @@ public sealed record LaunchSite(string Name, string Text, string Card);
 /// <summary>Texts of the strikes section on the gameplay page.</summary>
 public static class GameplayStrikes
 {
-    public const string Lead = "Four moments of one base. A nuclear strike sets a player back and doesn't end the match on its own.";
+    public const string Lead = "A nuclear strike sets a player back, but it doesn't end the match on its own. The pictures show one base before and after.";
 
-    public const string Off = "With strikes off no nuclear weapon can be fired, and the bots don't build any.";
+    public const string Off = "With strikes off, no nuclear weapon can be fired, and bots build no launch sites.";
 
     public static readonly StrikeMoment[] Moments =
     [
-        new("Before", "A launch site needs the last upgrade of the Command Center or the Command Post. Then it charges for several minutes.",
+        new("Before", "A launch site needs the upgrade of the Command Center or the Command Post. Then it charges for several minutes.",
             "base-at-sunrise"),
         new("Missile in the air", "Every player sees where it will land. There is time to drive the units out of the ring.", "strategic-strike"),
-        new("Impact", "The blast wrecks the buildings in the middle. No soldier or vehicle inside survives.", "nuclear-blast"),
+        new("Impact", "The blast wrecks the buildings in the middle. No soldier or vehicle inside the ring survives.", "nuclear-blast"),
         new("After", "The rest of the base stands, and so does a Headquarters that was undamaged. Part of the price of the destroyed buildings comes back.",
             "strike-aftermath"),
     ];

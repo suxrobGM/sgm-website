@@ -1,4 +1,5 @@
 // Fires a shell at a tank. During its flight the tank can back up or the launcher can shoot it down. See ArtillerySection.razor.
+import { isStill } from "./still.js";
 
 const figure = document.querySelector("[data-shell]");
 const find = (name) => figure.querySelector(`[data-${name}]`);
@@ -26,8 +27,6 @@ let moved = 0;
 let isBacking = false;
 /** @type {{ from: number, meet: number } | null} */
 let interceptor = null;
-
-const isStill = () => document.documentElement.dataset.motion === "off";
 
 /** @param {number} part */
 function pointAt(part) {
@@ -141,5 +140,15 @@ interceptButton.addEventListener("click", () => {
   find("missile").classList.add("is-on");
   interceptButton.disabled = true;
 });
+
+// The pictures of the fire and the smoke are large, so they wait until the scene is near.
+new IntersectionObserver(
+  ([entry], observer) => {
+    if (!entry.isIntersecting) return;
+    observer.disconnect();
+    figure.querySelectorAll("[data-href]").forEach((picture) => picture.setAttribute("href", picture.dataset.href));
+  },
+  { rootMargin: "100% 0px" },
+).observe(figure);
 
 find("controls").hidden = false;

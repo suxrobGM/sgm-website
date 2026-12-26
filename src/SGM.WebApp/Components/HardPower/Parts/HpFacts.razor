@@ -1,0 +1,20 @@
+@* A list of names with a sentence for each. *@
+<dl class="@Class">
+  @foreach (var fact in Facts)
+  {
+    <div>
+      <dt>@fact.Name</dt>
+      <dd>@GameText.KeepNames(fact.Text)</dd>
+    </div>
+  }
+</dl>
+
+@code {
+
+  [Parameter, EditorRequired]
+  public required GameFact[] Facts { get; set; }
+
+  [Parameter]
+  public string? Class { get; set; }
+
+}

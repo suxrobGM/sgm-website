@@ -11,13 +11,20 @@
   <meta property="og:type" content="website"/>
   <meta name="twitter:card" content="summary_large_image" />
   <base href="/"/>
-
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
-        integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
-        crossorigin="anonymous" referrerpolicy="no-referrer"/>
-  <link rel="stylesheet" href="SGM.WebApp.styles.css"/>
+
+  @if (!IsGame)
+  {
+    <meta name="keywords"
+          content="Sukhrob Ilyosbekov, Full Stack Developer, AI Researcher, Computer Vision, Deep Learning, .NET Developer, React, Python, Machine Learning, Software Engineer"/>
+    <meta name="author" content="Sukhrob Ilyosbekov"/>
+    <meta name="image" content="@($"{SiteLinks.Root}/images/about.jpg")"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+          integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
+          crossorigin="anonymous" referrerpolicy="no-referrer"/>
+    <link rel="stylesheet" href="SGM.WebApp.styles.css"/>
+  }
 
   <style>
     /* FocusOnNavigate moves focus to the h1 for screen readers; it isn't interactive, so no ring. */
@@ -32,9 +39,22 @@
 @* Each page has its own styles and scripts, so links do a full load. Forms can still post in place. *@
 <body data-enhance-nav="false">
 <Routes/>
-<script src="_framework/blazor.web.js"></script>
-<script src="@AssetVersion.Url("js/site.js")"></script>
-<script type="module" src="@AssetVersion.Url("js/vice-city.js")"></script>
+@if (!IsGame)
+{
+  <script src="_framework/blazor.web.js"></script>
+  <script src="@AssetVersion.Url("js/site.js")"></script>
+  <script type="module" src="@AssetVersion.Url("js/vice-city.js")"></script>
+}
 </body>
 
 </html>
+
+@code {
+
+  [CascadingParameter]
+  public required HttpContext Context { get; set; }
+
+  /// <summary>The pages of the game share the site, but not its keywords, icon font and scripts.</summary>
+  private bool IsGame => Context.Request.Path.StartsWithSegments($"/{GameSite.Home}");
+
+}

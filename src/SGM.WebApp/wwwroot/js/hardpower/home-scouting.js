@@ -1,4 +1,5 @@
 // Flies the drone over the enemy base and names the building below it. See HomeScouting.razor.
+import { isStill } from "./still.js";
 
 const section = document.querySelector("[data-scouting]");
 const view = section.querySelector("[data-view]");
@@ -40,7 +41,7 @@ function flyTo(x, y, slow) {
 /** The drone flies its own round until somebody takes it over. */
 function updatePatrol() {
   clearInterval(patrol);
-  if (!visible || document.documentElement.dataset.motion === "off") return;
+  if (!visible || isStill()) return;
   patrol = setInterval(() => {
     next = (next + 1) % sightings.length;
     flyTo(sightings[next].x, sightings[next].y, true);

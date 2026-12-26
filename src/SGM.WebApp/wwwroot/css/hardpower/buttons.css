@@ -4,10 +4,6 @@
   gap: 12px;
 }
 
-.hp-buttons[hidden] {
-  display: none;
-}
-
 .hp-button {
   display: inline-flex;
   align-items: center;
@@ -23,7 +19,6 @@
   text-decoration: none;
   transition: background-color 0.12s, color 0.12s;
 }
-
 
 .hp-button.is-primary {
   background: var(--ember);
@@ -42,11 +37,13 @@
 }
 
 .hp-button:disabled {
-  opacity: 0.4;
+  background: var(--plate);
+  color: var(--muted);
   pointer-events: none;
 }
 
-.hp-link {
+.hp-link,
+.hp-links a {
   display: inline-flex;
   align-items: center;
   gap: 0.5em;
@@ -63,13 +60,21 @@
   transition: translate 0.15s;
 }
 
-.hp-link:hover {
+.hp-link:hover,
+.hp-links a:hover {
   text-decoration-color: var(--bright);
   text-decoration-thickness: 2px;
 }
 
 .hp-link:hover .hp-icon {
   translate: 0.3em 0;
+}
+
+/* A row of links below the title of a page. */
+.hp-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 clamp(20px, 2.6vw, 44px);
 }
 
 .hp-skip {

@@ -13,7 +13,15 @@
       <i data-part="content"></i>
     }
   </nav>
-  <p class="hp-player-now" aria-hidden="true"></p>
+  <button type="button" class="hp-player-now" popovertarget="hp-chapters">
+    <span class="hp-hidden">Chapters, now</span> <span data-now></span> <HpIcon Name="previous" />
+  </button>
+  <nav id="hp-chapters" class="hp-chapters" aria-label="All chapters" popover>
+    @foreach (var chapter in Chapters)
+    {
+      <a href="@($"{Path}#{chapter.Id}")">@chapter.Name</a>
+    }
+  </nav>
 </div>
 
 @code {

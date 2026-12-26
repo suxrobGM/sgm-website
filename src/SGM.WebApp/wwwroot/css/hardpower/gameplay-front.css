@@ -13,16 +13,12 @@
   grid-column: 1;
   display: flex;
   flex-direction: column;
-  padding: calc(var(--nav) + 1vh) 0 12px var(--edge);
-}
-
-.gp-front-text h2 {
-  font-size: clamp(4rem, 7.6vw, 9.5rem);
+  padding: var(--start) 0 12px var(--edge);
 }
 
 .gp-front-text .gp-lead {
-  margin: 1.5rem 0;
-  margin-bottom: auto;
+  margin: 1.5rem 0 auto;
+  padding-bottom: 1.5rem;
 }
 
 .gp-front-text dl > div {
@@ -84,10 +80,6 @@
   font: 600 1.0625rem/1 var(--head);
 }
 
-.gp-front-share[hidden] {
-  display: none;
-}
-
 .gp-front-share b {
   display: inline-block;
   min-width: 2.4em;
@@ -123,37 +115,24 @@
   margin: 0 0 0.75rem -8px;
 }
 
-.gp-points h4 {
-  margin: 0 0 0.35rem;
-  color: var(--bright);
-  font: 700 1.25rem/1.2 var(--head);
-}
-
 .gp-points p + p {
   margin-top: 0.5rem;
   color: var(--muted);
 }
 
-.gp-front > .gp-sub {
+.gp-front > :is(.gp-sub, .gp-row) {
   margin-top: var(--gap);
+  padding-inline: var(--edge);
 }
 
-.gp-village-text {
-  display: grid;
-  grid-template-columns: auto minmax(18rem, 36rem);
-  justify-content: space-between;
-  align-items: end;
-  gap: 16px 48px;
-  margin: var(--gap) 0 28px;
-  padding-right: var(--edge);
-}
-
-/* One row over the whole width, like a strip of negatives. */
+/* One row, like a strip of negatives. */
 .gp-village {
   display: grid;
   grid-auto-columns: 1fr;
   grid-auto-flow: column;
   gap: 2px;
+  margin-top: 28px;
+  padding-inline: var(--edge);
 }
 
 .gp-village li {
@@ -163,7 +142,7 @@
 
 .gp-village span {
   display: block;
-  padding: 10px 12px 0;
+  padding: 10px 12px 0 0;
   color: var(--text);
   font: 600 0.9375rem/1.25 var(--head);
 }
@@ -201,10 +180,6 @@
     padding-right: var(--edge);
   }
 
-  .gp-front-text .gp-lead {
-    margin-bottom: 1.5rem;
-  }
-
   .gp-front-map {
     margin-top: 24px;
   }
@@ -213,14 +188,6 @@
     padding-left: var(--edge);
   }
 
-  .gp-village-text {
-    grid-template-columns: 1fr;
-    padding-right: 0;
-  }
-
-  .gp-village-text p {
-    padding-inline: var(--edge);
-  }
 }
 
 @media (max-width: 700px) {

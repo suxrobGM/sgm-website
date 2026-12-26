@@ -1,6 +1,5 @@
 // The machine gun that holds a squad down, and the clip of a house that a slider moves. See InfantrySection.razor.
-
-const hasMotion = () => document.documentElement.dataset.motion !== "off";
+import { isStill } from "./still.js";
 
 // Suppression: 0 is calm, one third suppresses and two thirds pin.
 const fire = document.querySelector("[data-fire]");
@@ -8,6 +7,7 @@ const men = [...fire.querySelectorAll(".gp-fire-man")];
 const levels = [...fire.querySelectorAll(".gp-fire-levels li")];
 const trigger = fire.querySelector("[data-trigger]");
 const cover = fire.querySelector("[data-cover]");
+const status = fire.querySelector("[data-felt]");
 let suppression = 0;
 let last = 0;
 let running = false;
@@ -20,6 +20,8 @@ function showSquad() {
     man.dataset.pose = felt > 2 / 3 ? "prone" : felt > 0 ? "crouch" : calm;
   });
   levels.forEach((level, i) => level.toggleAttribute("data-reached", suppression > i / 3));
+  const reached = levels.findLast((_, i) => suppression > i / 3)?.querySelector("h4").textContent ?? "";
+  if (status.textContent !== reached) status.textContent = reached;
   fire.style.setProperty("--level", suppression.toFixed(3));
 }
 
@@ -28,7 +30,9 @@ function step(now) {
   const seconds = Math.min((now - last) / 1000, 0.05);
   last = now;
   const rise = fire.hasAttribute("data-covered") ? 0.12 : 0.3;
-  const change = fire.hasAttribute("data-firing") ? rise : -0.22;
+  // Behind sandbags the same gun suppresses the squad and doesn't pin it.
+  const isHeld = fire.hasAttribute("data-covered") && suppression > 0.6;
+  const change = fire.hasAttribute("data-firing") && !isHeld ? rise : -0.22;
   suppression = Math.min(Math.max(suppression + change * seconds, 0), 1);
   showSquad();
   running = fire.hasAttribute("data-firing") || suppression > 0;
@@ -109,7 +113,7 @@ new IntersectionObserver(
   ([entry], observer) => {
     if (!entry.isIntersecting) return;
     observer.disconnect();
-    if (hasMotion() && !isTouched) playOnce();
+    if (!isStill() && !isTouched) playOnce();
   },
   { threshold: 0.8 },
 ).observe(video);

@@ -1,5 +1,5 @@
 <section id="planned" class="fc-planned">
-  <HpHeading Title="Planned" Lead="None of these is in the game yet. This is what the plans say today, and plans can change." />
+  <HpHeading Title="Planned" Lead="None of these is in the game yet, and the plans can still change." />
   @foreach (var plan in FactionPlans.All)
   {
     <article id="@plan.Faction.Slug" class="fc-plan">
@@ -34,15 +34,7 @@
 
 <section id="naval" class="fc-naval">
   <HpHeading Title="Naval units" Lead="@FactionPlans.Naval" />
-  <dl>
-    @foreach (var ship in FactionPlans.Ships)
-    {
-      <div>
-        <dt>@ship.Name</dt>
-        <dd>@ship.Text</dd>
-      </div>
-    }
-  </dl>
+  <HpFacts Facts="FactionPlans.Ships" />
   <HpLabel Text="Planned" />
   <HpLink Href="hardpower/status" Text="Everything that is planned" />
 </section>

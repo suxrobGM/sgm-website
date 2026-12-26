@@ -7,16 +7,16 @@
     </p>
   </div>
   <div class="fc-ranks">
-    @for (var i = 0; i < Story.Ranks.Length; i++)
+    @for (var i = 0; i < Ranks.Length; i++)
     {
       var rank = $"Rank {i + 1}";
       <div class="fc-rank" role="radiogroup" aria-label="@rank">
         <p>@rank</p>
-        @foreach (var power in (FactionPower[])[Story.Ranks[i].First, Story.Ranks[i].Second])
+        @foreach (var power in (SupportPower[])[Ranks[i].First, Ranks[i].Second])
         {
           <label class="fc-power hp-cut">
             <input type="radio" name="@($"{Story.Faction.Slug}-{i}")" />
-            <img src="@($"images/hardpower/cards/neutral/{power.Card}.webp")" alt="" width="384" height="384" loading="lazy" decoding="async" />
+            <HpCard Name="@($"neutral/{power.Icon}")" />
             <strong>@power.Name</strong>
             <span>@power.Text</span>
           </label>
@@ -30,5 +30,7 @@
 
   [Parameter, EditorRequired]
   public required FactionStory Story { get; set; }
+
+  private SupportRank[] Ranks => GameplaySupport.Trees.First(tree => tree.Faction == Story.Faction).Ranks;
 
 }

@@ -25,8 +25,8 @@ public static class GameplayBase
         "several dozers finish one sooner.";
 
     public const string SliderText =
-        "The same base with its Vehicle Factory and Barracks under construction and finished. An enemy scout can see how far " +
-        "a building is, and an unfinished one can be sold for all it has cost.";
+        "The same base with its Vehicle Factory and Barracks under construction and finished. An enemy scout can see how much " +
+        "of a building is done, and an unfinished one can be sold for all it has cost.";
 
     public static readonly SupplySource[] Sources =
     [
@@ -44,7 +44,7 @@ public static class GameplayBase
             "United States. A C-130J flies in from the edge of the map and drops crates on it.",
             "Air defense below its path. When the plane is shot down, the drop is lost."),
         new("Rail Depot", "russia/raildepot",
-            "Russia. Every Supply Depot has a reserve that pays out by itself, and a train fills it up again.",
+            "Russia. Every Supply Depot has a reserve that pays out by itself, and the Rail Depot fills it up again.",
             "Large and expensive, so it draws raids."),
     ];
 

@@ -23,10 +23,6 @@
   font-size: clamp(1.0625rem, 1.4vw, 1.25rem);
 }
 
-.hp-scenes-index[hidden] {
-  display: none;
-}
-
 /* Pinned: one screen stays for the whole length, and only the current scene shows. */
 .hp-scenes[data-pinned] {
   height: calc(var(--scenes) * 85svh + 100svh);
@@ -46,6 +42,11 @@
   pointer-events: none;
 }
 
+/* Only the clips of this scene and the ones next to it load. */
+.hp-scenes[data-pinned] .hp-scene:not(.is-near) video {
+  display: none;
+}
+
 .hp-scenes[data-pinned] .hp-scene.is-current {
   opacity: 1;
   pointer-events: auto;
@@ -60,7 +61,7 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgb(10 12 14 / 0.95), rgb(10 12 14 / 0.75) 32%, transparent 68%);
+  background: linear-gradient(to top, rgb(10 12 14 / 0.95), rgb(10 12 14 / 0.75) 36%, transparent 74%);
 }
 
 .hp-scenes[data-pinned] .hp-scene-text {

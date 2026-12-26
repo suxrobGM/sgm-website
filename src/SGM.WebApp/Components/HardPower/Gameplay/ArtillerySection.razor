@@ -2,7 +2,7 @@
 <section id="artillery" class="gp-artillery">
   <div class="gp-artillery-view">
     <HpLoop Name="artillery" Poster="howitzers" />
-    <HpHeading Title="Artillery" Lead="@GameplayArtillery.Lead" Class="is-large" />
+    <HpHeading Title="Artillery" Lead="@GameplayArtillery.Lead" Class="is-large gp-head" />
   </div>
 
   <div class="gp-shell" data-shell data-state="ready">
@@ -20,18 +20,18 @@
         <g data-gun>
           <image href="@Picture("msta")" x="40" y="226" width="352" height="245" />
         </g>
-        <image class="gp-shell-flash" href="@Picture("flash")" x="372" y="80" width="170" height="166" transform="rotate(-46 386 238)" />
+        <image class="gp-shell-flash" data-href="@Picture("flash")" x="372" y="80" width="170" height="166" transform="rotate(-46 386 238)" />
         <image href="@Picture("shield")" x="1172" y="246" width="250" height="225" />
         <g data-tank>
           <image class="gp-shell-tank" href="@Picture("abrams")" x="756" y="340" width="298" height="131" />
         </g>
         <path class="gp-shell-round" d="M16 0L5-6H-12V6H5Z" data-round />
-        <image class="gp-shell-missile" href="@Picture("plume")" x="-92" y="-9" width="100" height="18" data-missile />
+        <image class="gp-shell-missile" data-href="@Picture("plume")" x="-92" y="-9" width="100" height="18" data-missile />
         <svg class="gp-shell-blast" width="430" height="430" viewBox="0 0 256 256" data-blast>
-          <image href="@Picture("hit")" width="1536" height="1024" />
+          <image data-href="@Picture("hit")" width="1536" height="1024" />
         </svg>
         <svg class="gp-shell-burst" width="250" height="250" viewBox="0 0 200 200" data-burst>
-          <image href="@Picture("burst")" width="1200" height="800" />
+          <image data-href="@Picture("burst")" width="1200" height="800" />
         </svg>
       </svg>
     </div>
@@ -46,15 +46,7 @@
     </div>
   </div>
 
-  <dl class="gp-artillery-facts">
-    @foreach (var fact in GameplayArtillery.Facts)
-    {
-      <div>
-        <dt>@fact.Name</dt>
-        <dd>@fact.Text</dd>
-      </div>
-    }
-  </dl>
+  <HpFacts Facts="GameplayArtillery.Facts" Class="gp-artillery-facts" />
 </section>
 
 @code {

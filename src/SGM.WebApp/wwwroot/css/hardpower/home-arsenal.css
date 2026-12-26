@@ -1,5 +1,5 @@
 .hp-arsenal {
-  padding: calc(var(--gap) * 1.2) var(--edge) var(--gap);
+  padding: calc(var(--gap) * 1.2) var(--edge) 0;
   scroll-margin-top: calc(var(--gap) * -1 - var(--nav));
 }
 
@@ -53,7 +53,7 @@
   grid-template-columns: 1fr 1fr;
   gap: 6px;
   justify-self: end;
-  max-width: 1000px;
+  max-width: 62.5rem;
 }
 
 .hp-classes input:checked + label + .hp-pair {

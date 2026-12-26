@@ -1,4 +1,5 @@
 // Silent loops load just before they scroll in and stop outside the view. See HpLoop.razor.
+import { isStill } from "./still.js";
 
 const loops = document.querySelectorAll("video[data-loop]");
 
@@ -7,7 +8,7 @@ const near = new Set();
 
 /** @param {HTMLVideoElement} video */
 function update(video) {
-  if (document.documentElement.dataset.motion === "off" || !near.has(video)) {
+  if (isStill() || !near.has(video)) {
     video.pause();
     return;
   }
@@ -25,7 +26,7 @@ const observer = new IntersectionObserver(
       update(target);
     }
   },
-  { rootMargin: "25% 0px" },
+  { rootMargin: "75% 0px" },
 );
 
 for (const video of loops) {

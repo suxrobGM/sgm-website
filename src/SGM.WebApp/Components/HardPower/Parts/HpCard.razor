@@ -1,0 +1,21 @@
+@* A studio picture or an icon from images/hardpower/cards. *@
+<img class="@Class" src="@Path(Name)" alt="@Alt" width="384" height="384" loading="lazy" decoding="async" />
+
+@code {
+
+  /// <summary>Path in the folder without the extension, such as "usa/m1a2".</summary>
+  [Parameter, EditorRequired]
+  public required string Name { get; set; }
+
+  [Parameter]
+  public string Alt { get; set; } = "";
+
+  [Parameter]
+  public string? Class { get; set; }
+
+  public static string Path(string name) => $"images/hardpower/cards/{name}.webp";
+
+  /// <summary>Class with the color of the nation that owns it.</summary>
+  public static string Nation(string name) => name.StartsWith("usa/") ? "is-usa" : "is-russia";
+
+}

@@ -12,7 +12,11 @@ function update() {
   const next = Math.min(Math.max(Math.floor(progress * scenes.length), 0), scenes.length - 1);
   if (next === current) return;
   current = next;
-  scenes.forEach((scene, i) => scene.classList.toggle("is-current", i === current));
+  scenes.forEach((scene, i) => {
+    scene.classList.toggle("is-current", i === current);
+    scene.classList.toggle("is-near", Math.abs(i - current) < 2);
+  });
+  scenes[current].querySelector("video").currentTime = 0;
   buttons.forEach((button, i) => (i === current ? button.setAttribute("aria-current", "true") : button.removeAttribute("aria-current")));
 }
 

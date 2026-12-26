@@ -2,15 +2,7 @@
 <section id="modes" class="gp-modes">
   <div class="gp-modes-head">
     <HpHeading Title="Match modes" Lead="@GameplayModes.Lead" />
-    <dl>
-      @foreach (var format in GameplayModes.Formats)
-      {
-        <div>
-          <dt>@format.Name</dt>
-          <dd>@format.Text</dd>
-        </div>
-      }
-    </dl>
+    <HpFacts Facts="GameplayModes.Formats" />
   </div>
 
   <fieldset class="gp-weather" data-weather>
@@ -20,17 +12,15 @@
       <label>
         <input type="radio" name="weather" value="@weather.Slug" checked="@(weather == GameplayModes.Weathers[0])" />
         <span>@weather.Name</span>
-        <img src="@($"{Folder}/modes-{weather.Slug}-960.webp")"
-             srcset="@($"{Folder}/modes-{weather.Slug}-960.webp 960w, {Folder}/modes-{weather.Slug}.webp 1920w")" sizes="100vw"
-             alt="@($"Two Abrams tanks against two T-90M tanks: {weather.Name.ToLowerInvariant()}")" width="1920" height="1080" loading="lazy" decoding="async" />
+        <HpShot Folder="gameplay" Name="@($"modes-{weather.Slug}")" Alt="@($"Two Abrams tanks against two T-90M tanks: {weather.Name.ToLowerInvariant()}")" />
       </label>
     }
     <p>@GameplayModes.Weather</p>
   </fieldset>
 
   <div class="gp-map-list">
-    <div>
-      <h3>Maps</h3>
+    <div class="gp-row">
+      <h3 class="gp-sub">Maps</h3>
       <p>@GameplayModes.Maps</p>
     </div>
     <ul>
@@ -46,8 +36,8 @@
   </div>
 
   <div class="gp-bots">
-    <div class="gp-bots-text">
-      <h3>Bots</h3>
+    <div class="gp-row">
+      <h3 class="gp-sub">Bots</h3>
       <p>@GameplayModes.Bots</p>
     </div>
     <ol class="gp-levels">
@@ -55,22 +45,19 @@
       {
         <li>
           <h4>@level.Name</h4>
-          @if (level.Text.Length > 0)
-          {
-            <p>@level.Text</p>
-          }
+          <p>@level.Text</p>
         </li>
       }
     </ol>
     @foreach (var nation in GameplayModes.Nations)
     {
-      <div class="gp-plans-of is-@nation.Slug">
-        <h4>@nation.Name</h4>
+      <div class="gp-plans-of is-@nation.Faction.Slug">
+        <h4>@nation.Faction.Name</h4>
         <ul>
           @foreach (var plan in nation.Plans)
           {
             <li>
-              <img src="@($"images/hardpower/cards/neutral/{plan.Icon}.webp")" alt="" width="384" height="384" loading="lazy" />
+              <HpCard Name="@($"neutral/{plan.Icon}")" />
               <strong>@plan.Name</strong>
               <span>@plan.Text</span>
             </li>
@@ -82,15 +69,7 @@
 
   <div class="gp-modes-facts">
     <HpShot Name="tank-in-mist" />
-    <dl>
-      @foreach (var fact in GameplayModes.Facts)
-      {
-        <div>
-          <dt>@fact.Name</dt>
-          <dd>@fact.Text</dd>
-        </div>
-      }
-    </dl>
+    <HpFacts Facts="GameplayModes.Facts" />
   </div>
 </section>
 

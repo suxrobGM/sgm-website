@@ -1,6 +1,6 @@
 @* Everything about one entry. It stands next to the picture without a script, and lies on the bench with one. *@
 <div class="ar-sheet is-@(Entry.Side.ToString().ToLowerInvariant()) is-@Entry.Class">
-  <img class="ar-sheet-picture" src="@Entry.Picture" alt="@Entry.Name" width="512" height="512" loading="lazy" decoding="async" />
+  <HpEntryPicture Entry="Entry" Class="ar-sheet-picture" Alt="@Entry.Name" />
   <h4>@Entry.Name</h4>
   <p class="ar-sheet-role">@Army, @Role</p>
   <p class="ar-sheet-text">@Entry.Text</p>

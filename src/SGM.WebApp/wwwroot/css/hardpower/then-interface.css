@@ -41,7 +41,7 @@
 .hp-detail figcaption {
   margin-top: 8px;
   color: var(--muted);
-  font: 500 0.875rem/1.5 var(--mono);
+  font: 500 0.9375rem/1.5 var(--mono);
 }
 
 @media (max-width: 1000px) {

@@ -44,4 +44,8 @@
   .fc-strike > img {
     object-position: 40% 50%;
   }
+
+  .fc-strike::after {
+    background: linear-gradient(to top, rgb(10 12 14 / 0.95), rgb(10 12 14 / 0.75) 50%, transparent 80%);
+  }
 }

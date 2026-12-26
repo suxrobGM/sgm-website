@@ -2,17 +2,18 @@
 <section id="infantry" class="gp-infantry">
   <div class="gp-infantry-view">
     <HpLoop Name="garrison" Poster="garrisoned-house" />
-    <HpHeading Title="Infantry" Lead="@GameplayInfantry.Lead" Class="is-large" />
+    <HpHeading Title="Infantry" Lead="@GameplayInfantry.Lead" Class="is-large gp-head" />
   </div>
 
   <div class="gp-fire" data-fire>
     <div class="gp-fire-text">
-      <h3>Suppression</h3>
+      <h3 class="gp-sub">Suppression</h3>
       <p>@GameplayInfantry.Fire</p>
       <div class="hp-buttons" data-controls hidden>
         <button type="button" class="hp-button hp-cut is-primary" data-trigger>Open fire</button>
         <button type="button" class="hp-button hp-cut" data-cover aria-pressed="false">Stack sandbags</button>
       </div>
+      <p class="hp-hidden" role="status" data-felt></p>
     </div>
     <div class="gp-fire-stage" role="img" aria-label="Four American riflemen face a Russian machine gun">
       @for (var man = 1; man <= 4; man++)
@@ -32,7 +33,7 @@
         }
         <img class="gp-fire-flash" src="@($"{Folder}/infantry-flash.webp")" alt="" width="260" height="139" loading="lazy" />
       </div>
-      <img class="gp-fire-gun" src="@($"{Folder}/infantry-gun.webp")" alt="" width="900" height="500" loading="lazy" />
+      <img class="gp-fire-gun" src="@($"{Folder}/infantry-gun.webp")" alt="" width="1075" height="500" loading="lazy" />
     </div>
     <ol class="gp-fire-levels">
       @foreach (var level in GameplayInfantry.FireLevels)
@@ -65,40 +66,24 @@
       </figcaption>
     </figure>
     <div class="gp-house-text">
-      <h3>Houses</h3>
+      <h3 class="gp-sub">Houses</h3>
       <p>@GameplayInfantry.Houses</p>
-      <dl>
-        @foreach (var fact in GameplayInfantry.HouseFacts)
-        {
-          <div>
-            <dt>@fact.Name</dt>
-            <dd>@fact.Text</dd>
-          </div>
-        }
-      </dl>
+      <HpFacts Facts="GameplayInfantry.HouseFacts" />
     </div>
   </div>
 
   <div class="gp-cover">
     <div>
-      <h3>Cover</h3>
-      <dl>
-        @foreach (var cover in GameplayInfantry.Cover)
-        {
-          <div>
-            <dt>@cover.Name</dt>
-            <dd>@cover.Text</dd>
-          </div>
-        }
-      </dl>
+      <h3 class="gp-sub">Cover</h3>
+      <HpFacts Facts="GameplayInfantry.Cover" />
     </div>
-    <HpShot Name="sandbag-firefight" Sizes="(max-width: 900px) 100vw, 64vw" />
+    <HpShot Name="sandbag-firefight" Sizes="(max-width: 900px) 70vw, 64vw" />
   </div>
 
   <div class="gp-antitank">
     <HpShot Name="javelin" />
     <div>
-      <h3>Anti-tank teams</h3>
+      <h3 class="gp-sub">Anti-tank teams</h3>
       <p>@GameplayInfantry.AntiTank</p>
     </div>
   </div>

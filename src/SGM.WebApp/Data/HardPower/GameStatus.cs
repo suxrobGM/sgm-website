@@ -7,7 +7,7 @@ public sealed record GameFeature(string Name, string Text, string Shot);
 /// <param name="Flag">Path of a flag under wwwroot.</param>
 public sealed record GamePlan(string Name, string Text, string? Link = null, string? Flag = null);
 
-/// <summary>Texts of the status page. What is in the game and what is planned comes from the game's own design.</summary>
+/// <summary>Texts of the status page.</summary>
 public static class GameStatus
 {
     public const string Title = "Status: what works and what is planned | Hard Power";
@@ -34,7 +34,7 @@ public static class GameStatus
             "close a base off.",
             "usa-base-wide"),
         new("Ground combat",
-            "Infantry takes cover, digs trenches and holds houses. Tanks, howitzers and rocket launchers fight with it. " +
+            "Infantry takes cover, digs trenches and holds houses. Tanks, howitzers and rocket launchers support it. " +
             "Buildings and bridges collapse, and fire spreads.",
             "sandbag-firefight"),
         new("Aircraft and drones",
@@ -56,8 +56,8 @@ public static class GameStatus
             "Five levels of difficulty. Bots scout, raid supply trucks, defend their base and change a plan that keeps failing.",
             "tank-attack"),
         new("Maps and weather",
-            "A hand-made map of Eastern European farmland, and random maps. The weather can be clear, overcast, haze, rain, snow " +
-            "or night.",
+            "A hand-made map of Eastern European farmland, and random maps. Matches can be played in clear or overcast weather, " +
+            "haze, rain and snow, and at night.",
             "ru-base-wide"),
     ];
 

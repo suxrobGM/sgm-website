@@ -32,10 +32,14 @@
         <g class="gp-ground-shape" transform="scale(-1 1)"><ScoutingShape Name="@enemy.Shape" /></g>
         <g class="gp-ground-sign" transform="translate(0 @(-enemy.Top - 34))">
           <path d="M-8-20H8L20-8V8L8 20H-8L-20 8V-8Z" />
-          <image href="@($"images/hardpower/cards/neutral/{enemy.Icon}.webp")" x="-13" y="-13" width="26" height="26" />
+          <image href="@HpCard.Path($"neutral/{enemy.Icon}")" x="-13" y="-13" width="26" height="26" />
           <text y="-30" x="@(enemy.X > Width - 80 ? -12 : 0)">@enemy.Name</text>
         </g>
-        <circle class="gp-ground-blast" r="10" cy="-14" />
+        <g class="gp-ground-blast">
+          <path class="is-smoke" d="M-52-2C-68-14-60-38-42-38C-46-62-20-74-6-62C6-82 36-72 34-50C54-52 66-28 52-14C56-6 50 0 44 0H-46Z" />
+          <path class="is-fire" d="M-46 0L-34-12L-54-26L-30-28L-36-54L-16-40L-6-72L6-42L26-60L24-34L50-34L34-16L46 0Z" />
+          <path class="is-core" d="M-24 0L-18-12L-26-20L-12-22L-6-40L4-24L16-30L14-16L26-12L20 0Z" />
+        </g>
       </g>
     }
 
@@ -51,7 +55,7 @@
       <button type="button" class="hp-button hp-cut" data-choose="drone" data-idle="@GameplayScouting.DroneIdle"
               data-jammed="@GameplayScouting.DroneJammed" aria-pressed="false">Recon drone</button>
     </div>
-    <p role="status" data-status data-done="@GameplayScouting.AllFound"></p>
+    <p role="status" data-status data-hit="@GameplayScouting.Hit" data-done="@GameplayScouting.AllFound"></p>
     <button type="button" class="hp-button hp-cut" data-reset>Start over</button>
   </div>
 </div>
@@ -80,7 +84,7 @@
   /// <summary>The blue plate over an American unit.</summary>
   private static RenderFragment Sign(string icon, int height) => @<g class="gp-ground-sign is-own" transform="translate(0 @(-height))">
     <path d="M-12-18H12L18-12V12L12 18H-12L-18 12V-12Z" />
-    <image href="@($"images/hardpower/cards/neutral/{icon}.webp")" x="-12" y="-12" width="24" height="24" />
+    <image href="@HpCard.Path($"neutral/{icon}")" x="-12" y="-12" width="24" height="24" />
   </g>;
 
   private RenderFragment Land => @<text>

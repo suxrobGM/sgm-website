@@ -1,4 +1,5 @@
 // Shows one place at a time, named by the row of buttons. See ThenSpots.razor.
+import { isStill } from "./still.js";
 
 const section = document.querySelector("[data-spots]");
 const spots = [...section.querySelectorAll(".hp-spot")];
@@ -12,7 +13,7 @@ function show(chosen) {
 
 /** The edge comes in from the right once, so the picture shows that it can be moved. */
 function sweep() {
-  if (document.documentElement.dataset.motion === "off") return;
+  if (isStill()) return;
   const slider = section.querySelector(".hp-spot.is-shown input");
   const start = performance.now();
   requestAnimationFrame(function step(now) {

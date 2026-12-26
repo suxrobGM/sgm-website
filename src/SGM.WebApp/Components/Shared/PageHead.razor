@@ -5,9 +5,6 @@
 
 <HeadContent>
   <meta name="description" content="@Description" />
-  <meta name="keywords" content="@Keywords" />
-  <meta name="author" content="@Author" />
-  <meta name="image" content="@($"{SiteLinks.Root}/{MetaImage}")" />
   <link rel="canonical" href="@Url" />
   <meta property="og:url" content="@Url" />
   <meta property="og:title" content="@Title" />
@@ -20,10 +17,6 @@
 </HeadContent>
 
 @code {
-
-  private const string PortfolioKeywords =
-    "Sukhrob Ilyosbekov, Full Stack Developer, AI Researcher, Computer Vision, Deep Learning, .NET Developer, React, Python, " +
-    "Machine Learning, Software Engineer";
 
   [Parameter, EditorRequired]
   public required string Title { get; set; }
@@ -41,16 +34,6 @@
 
   [Parameter, EditorRequired]
   public required string ImageAlt { get; set; }
-
-  [Parameter]
-  public string Keywords { get; set; } = PortfolioKeywords;
-
-  [Parameter]
-  public string Author { get; set; } = PortfolioData.FullName;
-
-  /// <summary>Path under wwwroot for the "image" meta tag.</summary>
-  [Parameter]
-  public string MetaImage { get; set; } = "images/about.jpg";
 
   [Parameter]
   public RenderFragment? ChildContent { get; set; }

@@ -40,6 +40,6 @@ public static class GameplayInfantry
     ];
 
     public const string AntiTank =
-        "AT teams and missile teams stop tanks from a distance. The Javelin climbs and comes down on the roof. A TOW or a Kornet " +
-        "needs a few seconds to set up and then covers a narrow arc, so it stands behind riflemen.";
+        "The missile of a Javelin climbs and comes down on the roof of a tank. A TOW or a Kornet needs a few seconds to set up and " +
+        "then covers a narrow arc, so it stands behind riflemen. The Russian RPG Team has to get close.";
 }

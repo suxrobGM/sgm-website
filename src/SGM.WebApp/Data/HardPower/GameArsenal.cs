@@ -15,8 +15,7 @@ public sealed record ArsenalClass(string Id, string Name);
 public sealed record ArsenalAnswer(string Entry, string Reason);
 
 /// <summary>Research or an upgrade that a building offers.</summary>
-/// <param name="Card">Path under images/hardpower/cards, without the extension.</param>
-public sealed record ArsenalUpgrade(string Label, string Name, string Text, string Card);
+public sealed record ArsenalUpgrade(string Label, string Name, string Text);
 
 /// <param name="Id">Anchor of the entry on the page, "#m1a2", and the name of its card unless Card is set.</param>
 public sealed record ArsenalEntry(string Id, GameSide Side, string Class, string Name, string Role, string Text)
@@ -53,6 +52,7 @@ public sealed record ArsenalEntry(string Id, GameSide Side, string Class, string
     public string? CounterpartNote { get; init; }
 
     public string Picture => $"images/hardpower/arsenal/{Folder}/{Card ?? Id}.webp";
+    public string SmallPicture => $"images/hardpower/arsenal/{Folder}/{Card ?? Id}-192.webp";
     public string Link => $"{GameArsenal.Path}#{Id}";
 
     private string Folder => Side switch

@@ -10,8 +10,8 @@
   <nav class="fc-strips" aria-label="Nations">
     @foreach (var (faction, shot) in Playable)
     {
-      <a class="fc-strip is-@faction.Slug" href="@($"{FactionStories.Path}#{faction.Slug}")">
-        <HpShot Name="@shot" Eager="true" Alt="" Sizes="(max-width: 900px) 100vw, 40vw" />
+      <a class="fc-strip is-@faction.Slug" href="@faction.Link">
+        <HpShot Name="@shot" Eager="true" Alt="" Sizes="(max-width: 900px) 70vw, 40vw" />
         <strong>@faction.Name</strong>
       </a>
     }

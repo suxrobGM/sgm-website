@@ -19,15 +19,18 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgb(10 12 14 / 0.92), rgb(10 12 14 / 0.6) 42%, transparent 75%);
+  background: linear-gradient(to top, rgb(10 12 14 / 0.92), rgb(10 12 14 / 0.65) 46%, transparent 78%);
 }
 
 .hp-strike-picture video,
+.hp-strike-before,
 .hp-strike-after {
   visibility: hidden;
 }
 
 .hp-strike-picture video.is-playing,
+.hp-strike[data-state="countdown"] .hp-strike-before,
+.hp-strike[data-state="stopped"] .hp-strike-before,
 .hp-strike.is-still[data-state="hit"] .hp-strike-after {
   visibility: visible;
 }
@@ -52,7 +55,7 @@
 }
 
 .hp-strike[data-state="ready"] [data-for="ready"],
-.hp-strike[data-state="flight"] [data-for="flight"],
+.hp-strike[data-state="countdown"] [data-for="countdown"],
 .hp-strike[data-state="stopped"] [data-for="stopped"],
 .hp-strike[data-state="hit"] [data-for="hit"] {
   display: block;
@@ -62,13 +65,13 @@
   margin-top: 12px;
 }
 
-.hp-strike:not([data-state="flight"]) [data-stop],
-.hp-strike[data-state="flight"] [data-launch] {
+.hp-strike:not([data-state="countdown"]) [data-stop],
+.hp-strike[data-state="countdown"] [data-start] {
   display: none;
 }
 
-/* While the missile flies only the clock and the way to stop it are left. The blast has the screen to itself. */
-.hp-strike[data-state="flight"] :is(.hp-heading, .hp-link) {
+/* During the countdown only the clock and the way to stop it are left. The blast has the screen to itself. */
+.hp-strike[data-state="countdown"] :is(.hp-heading, .hp-link) {
   display: none;
 }
 

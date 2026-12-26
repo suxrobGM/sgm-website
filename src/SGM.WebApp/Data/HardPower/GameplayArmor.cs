@@ -9,6 +9,8 @@ public static class GameplayArmor
     public const string Lead =
         "A shot goes where the gun points. There is no hit chance, and the side of the tank it reaches decides how much it does.";
 
+    public const string Hint = "The T-90M can be moved with the mouse, a finger or the arrow keys.";
+
     public static readonly ArmorSide[] Sides =
     [
         new("front", "Front", "The armor is strongest here."),

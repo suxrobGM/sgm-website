@@ -5,12 +5,16 @@ const bench = armory.querySelector("[data-bench]");
 const dialog = armory.querySelector("[data-bench-dialog]");
 const inner = armory.querySelector("[data-bench-inner]");
 const place = armory.querySelector("[data-place]");
+/** Read out together with the place, since a step through the list changes the whole bench. */
+const spokenName = armory.querySelector("[data-spoken]");
 const surface = armory.querySelector("[data-bench-sheet]");
 const items = [...armory.querySelectorAll("[data-entry]")];
 const phone = matchMedia("(max-width: 899px)");
 
 /** @type {HTMLElement | null} The entry whose sheet lies on the bench. */
 let current = null;
+/** @type {HTMLElement | null} The link outside the racks that opened the dialog, which gives the focus back to it. */
+let opener = null;
 
 const shown = () => items.filter((item) => !item.hidden);
 const linkOf = (item) => item.querySelector(":scope > a");
@@ -34,11 +38,14 @@ function updatePlace() {
   const list = shown();
   const index = list.indexOf(current);
   const name = linkOf(current).querySelector("strong").textContent;
+  dialog.ariaLabel = name;
+  spokenName.textContent = index < 0 ? "" : name;
   place.textContent = index < 0 ? name : `${index + 1} of ${list.length}`;
 }
 
 /** @param {HTMLElement} item */
 function pick(item) {
+  place.parentElement.ariaLive = "polite";
   lay(item);
   history.replaceState(null, "", `${location.pathname}${location.search}#${item.id}`);
   if (phone.matches && !dialog.open) dialog.showModal();
@@ -52,7 +59,7 @@ function turn(step) {
   const next = index < 0 ? list[0] : list[(index + step + list.length) % list.length];
   const hadFocus = armory.querySelector(".ar-racks").contains(document.activeElement);
   pick(next);
-  next.scrollIntoView({ block: "nearest" });
+  if (!opener) next.scrollIntoView({ block: "nearest" });
   if (hadFocus) linkOf(next).focus({ preventScroll: true });
 }
 
@@ -70,8 +77,12 @@ document.addEventListener("click", (event) => {
   if (!item) return;
   event.preventDefault();
   pick(item);
+  if (phone.matches) {
+    if (!dialog.contains(link)) opener = armory.contains(link) ? null : link;
+    return;
+  }
   if (!armory.contains(link)) armory.scrollIntoView();
-  if (!item.contains(link) && !phone.matches) item.scrollIntoView({ block: "nearest" });
+  if (!item.contains(link)) item.scrollIntoView({ block: "nearest" });
 });
 
 inner.addEventListener("click", (event) => {
@@ -91,13 +102,18 @@ document.addEventListener("keydown", (event) => {
 
 // A new filter puts the first thing it finds on the bench, unless the current one is still there.
 armory.addEventListener("hp:filter", () => {
+  // The filter says by itself how much is left.
+  place.parentElement.ariaLive = "off";
   const list = shown();
   if (list.length === 0 || list.includes(current) || phone.matches) return updatePlace();
   lay(list[0]);
   history.replaceState(null, "", `${location.pathname}${location.search}`);
 });
 
-dialog.addEventListener("close", () => linkOf(current).focus({ preventScroll: true }));
+dialog.addEventListener("close", () => {
+  (opener ?? linkOf(current)).focus({ preventScroll: true });
+  opener = null;
+});
 phone.addEventListener("change", moveBench);
 
 const linked = itemOf(location.hash);

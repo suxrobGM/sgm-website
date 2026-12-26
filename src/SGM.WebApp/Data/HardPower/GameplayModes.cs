@@ -9,8 +9,7 @@ public sealed record GameplayMap(string Name, string Slug, string Text);
 /// <param name="Icon">Name of a unit class in images/hardpower/cards/neutral.</param>
 public sealed record BotPlan(string Name, string Icon, string Text);
 
-/// <param name="Slug">"usa" or "russia".</param>
-public sealed record BotNation(string Slug, string Name, BotPlan[] Plans);
+public sealed record BotNation(PlayableFaction Faction, BotPlan[] Plans);
 
 /// <summary>Texts of the modes section on the gameplay page.</summary>
 public static class GameplayModes
@@ -21,7 +20,7 @@ public static class GameplayModes
     [
         new("1v1 to 4v4", "Two teams. Any place can go to a bot."),
         new("Free-for-all", "Up to eight players, each for themselves. The last one standing wins."),
-        new("Sector Control", "An option for team matches. The team that holds more strategic points runs the other team's score down to zero."),
+        new("Sector Control", "An option for team matches. The team that holds more points on the map runs the other team's score down to zero."),
     ];
 
     public const string Weather = "The same fight in every weather. The host picks one in the lobby.";
@@ -38,15 +37,15 @@ public static class GameplayModes
     ];
 
     public const string Maps =
-        "Chornozem is built by hand. The other three are recipes for random maps. A number typed into the lobby decides the map, and the " +
-        "same number gives the same map again.";
+        "Chornozem is built by hand. The other three are random and come out different each time. A number in the lobby decides the map, " +
+        "and the same number gives the same map again.";
 
     public static readonly GameplayMap[] MapList =
     [
         new("Chornozem", "chornozem", "A river with five crossings and a village at the bridge"),
         new("Open Farmland", "open-farmland", "Fields and straight roads"),
-        new("River Valley", "river-valley", "A river between the two sides"),
-        new("Megarandom", "megarandom", "Farmland or a valley, with more variation"),
+        new("River Valley", "river-valley", "A river through the middle"),
+        new("Megarandom", "megarandom", "Rivers, villages, ravines or woods, picked at random"),
     ];
 
     public const string Bots =
@@ -57,15 +56,15 @@ public static class GameplayModes
     public static readonly GameFact[] Levels =
     [
         new("Easy", "Attacks before it is ready and never falls back"),
-        new("Normal", "Also raids trucks and depots"),
-        new("Hard", ""),
-        new("Expert", ""),
+        new("Normal", "Raids supply trucks and falls back from a lost fight"),
+        new("Hard", "Defends behind barriers and a second row of cover"),
+        new("Expert", "Attacks in more places at once"),
         new("Brutal", "Sees the whole map and earns more"),
     ];
 
     public static readonly BotNation[] Nations =
     [
-        new("usa", "United States",
+        new(GameFactions.Usa,
         [
             new("Rapid Assault", "class_rifle", "An early rush"),
             new("Armored Fist", "class_tank", "Tanks"),
@@ -73,7 +72,7 @@ public static class GameplayModes
             new("Precision Siege", "class_rocketartillery", "Rockets from a distance"),
             new("War Chest", "class_supply", "Supplies first, army later"),
         ]),
-        new("russia", "Russia",
+        new(GameFactions.Russia,
         [
             new("Rifle Storm", "class_rifle", "An early rush"),
             new("Tank Front", "class_tank", "Tanks"),
@@ -88,11 +87,11 @@ public static class GameplayModes
         new("Observers",
             "Up to eight people can watch a match while it runs. They see both armies and all battle plans. The camera can find the fights by itself."),
         new("Replays",
-            "The host's PC saves the match. A replay runs at half to eight times the speed, and a timeline marks the big fights."),
+            "The host's PC saves the match. A replay runs from half speed to eight times the speed, and a timeline marks the big fights."),
         new("Lost connection",
             "A player has three minutes to come back. Until then the units defend themselves, and trucks and factories keep working."),
         new("Settings", "The host sets the teams, the starting supplies, fog of war and how many may watch."),
         new("Pause", "Against bots, time can be stopped to look around and give orders."),
-        new("Languages", "All texts are in English and Russian. American units speak English and Russian units speak Russian."),
+        new("Languages", "Menus and texts are in English and Russian. Each army speaks its own language."),
     ];
 }

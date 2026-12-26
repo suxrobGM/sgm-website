@@ -16,10 +16,6 @@
   initial-value: 76%;
 }
 
-.gp-strikes h4 {
-  margin: 0;
-}
-
 .gp-strikes :is(p, dd, small) {
   text-wrap: pretty;
 }
@@ -30,20 +26,16 @@
   align-items: end;
   justify-content: space-between;
   gap: 24px 48px;
-  padding: var(--gap) var(--edge) 36px;
+  padding: var(--start) var(--edge) 36px;
 }
 
 .gp-strikes-head .hp-heading {
   grid-column: 1 / -1;
 }
 
-.gp-strikes-head > p {
-  color: var(--bright);
-  font: 600 clamp(1.125rem, 1.6vw, 1.5rem) / 1.45 var(--head);
-}
-
 .gp-strikes-rule {
   display: flex;
+  justify-self: end;
   align-items: center;
   gap: 3px;
 }
@@ -253,12 +245,11 @@
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   gap: 48px clamp(40px, 6vw, 120px);
-  padding: calc(var(--gap) * 0.7) var(--edge) var(--gap);
+  padding: var(--gap) var(--edge);
 }
 
 .gp-strikes-facts h3 {
-  margin-bottom: 1rem;
-  font-size: clamp(1.75rem, 2.6vw, 2.5rem);
+  margin-bottom: 1.5rem;
 }
 
 .gp-strikes-facts dl > div {
@@ -268,7 +259,7 @@
 
 .gp-strikes-facts dt {
   color: var(--bright);
-  font: 600 1.125rem/1.5 var(--head);
+  font: 700 1.1875rem/1.4 var(--head);
 }
 
 .gp-strikes-facts ul {
@@ -290,18 +281,10 @@
   border-bottom: 3px solid var(--nation);
 }
 
-.gp-strikes-facts li.is-usa {
-  --nation: var(--usa);
-}
-
-.gp-strikes-facts li.is-russia {
-  --nation: var(--russia);
-}
-
 .gp-strikes-facts h4 {
   align-self: end;
-  color: var(--bright);
-  font: 700 1.1875rem/1.3 var(--head);
+  margin: 0;
+  font-size: 1.1875rem;
 }
 
 .gp-strikes-facts li p {
@@ -325,8 +308,16 @@
     grid-template-columns: 1fr;
   }
 
+  .gp-strikes-rule {
+    justify-self: start;
+  }
+
   .gp-moments label > span {
     min-height: 15.5rem;
+  }
+
+  .gp-moments label::after {
+    top: 30%;
   }
 }
 

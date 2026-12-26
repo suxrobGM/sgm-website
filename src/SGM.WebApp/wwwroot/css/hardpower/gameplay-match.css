@@ -1,6 +1,6 @@
 .gp-match {
-  --names: 128px;
-  padding: calc(var(--nav) + 4vh) 0 var(--gap);
+  --names: 8.5rem;
+  padding: var(--start) 0 var(--gap);
 }
 
 .gp-match > .hp-heading {
@@ -24,7 +24,6 @@
 
 .gp-stages h3 {
   margin: 1rem 0 0.4rem;
-  font-size: 1.625rem;
 }
 
 /* The desk: text on the left, the picture runs out of the page on the right, the tracks below. */
@@ -42,7 +41,7 @@
 }
 
 .gp-match[data-live] .hp-heading h2 {
-  font-size: clamp(3.25rem, 5.9vw, 7.5rem);
+  font-size: clamp(3.25rem, min(6.9vw, 11svh), 7.5rem);
 }
 
 .gp-match[data-live] .gp-stages,
@@ -64,6 +63,13 @@
 
 .gp-match[data-live] .gp-stages img {
   grid-area: 1 / 2 / span 2;
+}
+
+/* Only the current picture and its neighbors are laid out, so the others don't load yet. */
+@media (scripting: enabled) {
+  .gp-stages li:not(.is-current, .is-near) img {
+    display: none;
+  }
 }
 
 .gp-match[data-live] .gp-stages li > div {
@@ -140,10 +146,10 @@
 
 .gp-track li {
   overflow: hidden;
-  padding-inline: 10px;
+  padding-inline: 8px;
   background: var(--plate);
   color: var(--text);
-  font: 600 0.875rem/26px var(--head);
+  font: 600 0.9375rem/26px var(--head);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -208,6 +214,15 @@
   outline-offset: 4px;
 }
 
+/* The longest name takes a second line where its part of the row is short. */
+@media (min-width: 901px) and (max-width: 1439px) {
+  .gp-track li {
+    padding-block: 4px;
+    line-height: 1.2;
+    white-space: normal;
+  }
+}
+
 @media (max-width: 900px) {
   .gp-match[data-live] {
     display: block;
@@ -227,15 +242,21 @@
     display: block;
   }
 
+  /* The room of a picture that is not there. */
+  .gp-match[data-live] .gp-stages li:not(.is-current, .is-near) {
+    padding-top: 56.25vw;
+  }
+
   .gp-match[data-live] .gp-stages li > div {
     padding: 20px var(--edge) 0;
   }
 
-  /* The strip moves under a playhead that stays in the middle. */
+  /* The strip moves under a playhead that stays in place. */
   .gp-timeline {
+    --head-at: 30vw;
     position: relative;
-    padding: 28px 0 0;
-    overflow-x: auto;
+    padding: 28px 0 8px;
+    overflow: auto hidden;
     scrollbar-width: none;
   }
 
@@ -246,7 +267,8 @@
   }
 
   .gp-match[data-live] .gp-timeline-strip {
-    margin-inline: 50vw;
+    /* The strip stops with the playhead over the last stage. */
+    margin-inline: var(--head-at) calc(100vw - var(--head-at) - 60px);
   }
 
   .gp-timeline-stages {
@@ -277,7 +299,7 @@
 
   .gp-timeline-head::before {
     position: sticky;
-    left: 50vw;
+    left: var(--head-at);
     display: block;
     height: 100%;
   }

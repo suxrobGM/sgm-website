@@ -20,7 +20,7 @@ public sealed record AirDefense(string Name, string Card, AirThreats Hits, strin
 public static class GameplayAir
 {
     public const string Lead =
-        "An airfield has a runway, two shelters for jets and two pads for helicopters. Each aircraft belongs to its place there.";
+        "An airfield has a runway, two shelters for jets and two pads for helicopters. Each aircraft has its own place there.";
 
     /// <summary>One flight of a jet.</summary>
     public static readonly GameFact[] Sortie =
@@ -35,9 +35,9 @@ public static class GameplayAir
     public static readonly GameFact[] Roles =
     [
         new("Attack helicopters", "They stay low over the trees, hunt tanks with guided missiles and fly to a pad to rearm."),
-        new("Transport helicopters", "The Chinook and the Mi-8 land squads behind rivers and lines. If one is shot down, everyone aboard is lost."),
+        new("Transport helicopters", "The Chinook and the Mi-8AMTSh land squads behind rivers and enemy lines. If one is shot down, everyone aboard is lost."),
         new("Fighters", "The F-22A and the Su-35S shoot only at what flies. They patrol, escort or wait on the airfield."),
-        new("Stealth", "American stealth jets stay hidden until something with a detector is near. After a shot they show for a moment."),
+        new("Strike jets", "The F-35A flies in hidden and drops guided bombs. The Su-34 lets glide bombs go from a distance, and it can be seen coming."),
     ];
 
     public const string Defense = "No launcher stops everything. Interceptors run out and take time to reload.";
@@ -66,6 +66,6 @@ public static class GameplayAir
         "and is gone.";
 
     public const string Jamming =
-        "The Russian EW Station covers its base with a jamming field. Lancets crash in it, recon drones turn back, and guided weapons do " +
-        "less damage. Without power the field is off.";
+        "The Russian EW Station covers its base with a jamming field. Enemy recon drones turn back there, enemy guided weapons do less " +
+        "damage, and Russian units vanish from the enemy's minimap.";
 }

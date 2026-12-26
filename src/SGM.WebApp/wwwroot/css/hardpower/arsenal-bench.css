@@ -17,6 +17,27 @@
   min-height: 0;
   overflow-y: auto;
   scrollbar-width: thin;
+  mask: linear-gradient(to top, transparent, #000 var(--fade));
+}
+
+/* The lower edge fades as long as more words follow below it. */
+@property --fade {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@supports (animation-timeline: scroll()) {
+  .ar-bench .ar-bench-sheet {
+    animation: ar-fade linear;
+    animation-timeline: scroll(self);
+  }
+}
+
+@keyframes ar-fade {
+  from {
+    --fade: 64px;
+  }
 }
 
 /* The picture takes the room that the words leave. */
@@ -40,8 +61,12 @@
   object-position: 50% 12%;
 }
 
-.ar-bench-sheet :is(.is-vehicles, .is-artillery, .is-air-defense) .ar-sheet-picture {
-  object-position: 50% 60%;
+.ar-bench-sheet .is-vehicles .ar-sheet-picture {
+  object-position: 50% 45%;
+}
+
+.ar-bench-sheet .is-artillery .ar-sheet-picture {
+  object-position: 50% 32%;
 }
 
 .ar-bench-steps {
@@ -60,6 +85,59 @@
 
 .ar-bench-close {
   display: none;
+}
+
+/* Closer together on a low screen and on a narrow one, so that the whole sheet fits. */
+@media (max-height: 840px), (max-width: 1199px) {
+  .ar-bench .ar-sheet {
+    line-height: 1.4;
+  }
+
+  .ar-bench .ar-sheet-picture {
+    flex-basis: 124px;
+    margin-bottom: -28px;
+  }
+
+  .ar-bench .ar-sheet h4 {
+    font-size: clamp(2.25rem, 3.6vw, 3rem);
+  }
+
+  .ar-bench .ar-sheet-role {
+    margin-top: 4px;
+  }
+
+  .ar-bench .ar-sheet-text {
+    margin: 4px 0 8px;
+    font-size: 1rem;
+    line-height: 1.4;
+  }
+
+  .ar-bench .ar-sheet dl > div {
+    padding: 5px 0;
+    font-size: 0.9375rem;
+    line-height: 1.35;
+  }
+
+  .ar-bench .ar-sheet dt {
+    font-size: 0.9375rem;
+  }
+
+  .ar-bench .ar-link {
+    padding: 0;
+  }
+
+  .ar-bench .ar-link img {
+    height: 38px;
+  }
+
+  .ar-bench .ar-link :is(strong, span) {
+    font-size: 0.9375rem;
+    line-height: 1.25;
+  }
+
+  .ar-bench-steps {
+    padding: 6px 0;
+  }
 }
 
 /* A thing comes in from the side of its army. */

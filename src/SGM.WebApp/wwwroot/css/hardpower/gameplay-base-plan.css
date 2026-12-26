@@ -5,10 +5,6 @@
   padding-inline: var(--edge);
 }
 
-.gp-plan-text .gp-sub {
-  padding: 0;
-}
-
 .gp-plan-text p {
   max-width: 34rem;
   margin-top: 1.25rem;
@@ -291,6 +287,12 @@
   92%,
   100% {
     offset-distance: 100%;
+  }
+}
+
+@media (max-width: 700px) {
+  .gp-plan-numbers {
+    font-size: 42px;
   }
 }
 

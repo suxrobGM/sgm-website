@@ -1,4 +1,5 @@
 // The units on the battle plan map. Two allied bots answer the newest mark that concerns them, and go home without one.
+import { isStill } from "./still.js";
 
 /** @typedef {{ x: number, y: number }} Point */
 /** @typedef {{ id: string, from: Point, to: Point }} Mark */
@@ -20,8 +21,8 @@ const CROSSINGS = [
 const distance = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
 const isNorth = ({ x, y }) => y < RIVER[Math.round(Math.min(Math.max(x, 0), 1600) / 100)];
 
-/** @param {SVGSVGElement} svg @param {() => boolean} isStill */
-export function createBots(svg, isStill) {
+/** @param {SVGSVGElement} svg */
+export function createBots(svg) {
   const shots = svg.querySelector("[data-shots]");
   const units = [...svg.querySelectorAll("[data-side]")].map((element) => {
     const [x, y] = element.getAttribute("transform").match(/-?\d+/g).map(Number);
@@ -153,8 +154,14 @@ export function createBots(svg, isStill) {
     const flash = add("circle");
     flash.setAttribute("cx", enemy.x);
     flash.setAttribute("cy", enemy.y);
-    flash.setAttribute("r", isLast ? 44 : 12);
-    flash.animate([{ opacity: 0 }, { opacity: 1, offset: 0.4 }, { opacity: 0 }], isLast ? 700 : 340).onfinish = () => flash.remove();
+    flash.animate(
+      [
+        { r: "4px", opacity: 1, fill: "#fff6e6" },
+        { r: isLast ? "30px" : "10px", opacity: 0.85, fill: "#ff8a3d", offset: 0.3 },
+        { r: isLast ? "46px" : "14px", opacity: 0, fill: "#5a2a1a" },
+      ],
+      { duration: isLast ? 700 : 340, easing: "ease-out" },
+    ).onfinish = () => flash.remove();
     if (isLast) setLost(enemy, true);
   }
 

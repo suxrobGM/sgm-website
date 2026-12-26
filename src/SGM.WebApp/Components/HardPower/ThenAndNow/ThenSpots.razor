@@ -1,7 +1,7 @@
 @* One place at a time, chosen with the buttons in then-spots.js. Without scripts all of them stand below each other. *@
 <section id="same-spot" class="hp-spots" data-spots>
   <HpHeading Title="The same spot" Lead="An old and a new picture of one place. The slider moves the edge between them." />
-  <div class="hp-spots-stage">
+  <div>
     <div class="hp-spots-index" role="group" aria-label="Places">
       @foreach (var spot in GameThenAndNow.Spots)
       {
@@ -11,18 +11,9 @@
     @foreach (var spot in GameThenAndNow.Spots)
     {
       <article class="hp-spot @(spot == GameThenAndNow.Spots[0] ? "is-shown" : null)">
-        <HpCompare Old="@($"images/hardpower/{spot.Old}.webp")" OldLabel="@spot.OldVersion"
-                   New="@spot.New" NewLabel="@GameThenAndNow.TodayVersion" Caption="@spot.Caption" />
+        <HpCompare Old="spot.Old" OldLabel="@spot.Old.Version" New="spot.New" NewLabel="@spot.New.Version" />
         <h3>@spot.Name</h3>
-        <dl>
-          @foreach (var change in spot.Changes)
-          {
-            <div>
-              <dt>@change.Name</dt>
-              <dd>@change.Text</dd>
-            </div>
-          }
-        </dl>
+        <HpFacts Facts="spot.Changes" />
       </article>
     }
   </div>

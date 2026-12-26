@@ -1,22 +1,23 @@
-// The nuclear strike: launch, countdown and blast, or a stop on the way. See HomeStrike.razor.
+// The nuclear strike: countdown, launch and blast, or a stop before the launch. See HomeStrike.razor.
+import { isStill } from "./still.js";
 
 const SECONDS = 10;
-/** Second of the clip that shows the ring on the ground. The clip waits there for the countdown. */
-const RING = 2.6;
+/** Second of the clip before the launch. The clip waits there for the countdown. */
+const HOLD = 0.1;
 
 const section = document.querySelector("[data-strike]");
 const video = section.querySelector("video");
 const clock = section.querySelector("[data-clock]");
 const status = section.querySelector("[data-status]");
-const launchButton = section.querySelector("[data-launch]");
+const startButton = section.querySelector("[data-start]");
 const stopButton = section.querySelector("[data-stop]");
 
 let left = 0;
 let timer = 0;
-/** True while moving pictures are off: the strike is told with two still pictures. */
+/** True while moving pictures are off: the strike is told with still pictures. */
 let still = false;
 
-/** @param {"ready" | "flight" | "blast" | "stopped" | "hit"} state */
+/** @param {"ready" | "countdown" | "blast" | "stopped" | "hit"} state */
 function setState(state) {
   section.dataset.state = state;
   status.textContent = section.querySelector(`[data-for="${state}"]`)?.textContent ?? "";
@@ -26,14 +27,14 @@ function setState(state) {
 function setClock(seconds) {
   left = seconds;
   clock.textContent = left > 0 ? left : "";
-  document.dispatchEvent(new CustomEvent("hp:alert", { detail: left > 0 ? `Nuclear strike in ${left}` : "" }));
+  document.dispatchEvent(new CustomEvent("hp:alert", { detail: left > 0 ? `Missile launch in ${left}` : "" }));
 }
 
-function launch() {
+function start() {
   if (section.dataset.state === "blast") return;
-  still = document.documentElement.dataset.motion === "off";
+  still = isStill();
   section.classList.toggle("is-still", still);
-  setState("flight");
+  setState("countdown");
   setClock(SECONDS);
   timer = setInterval(tick, 1000);
   stopButton.focus({ preventScroll: true });
@@ -47,37 +48,36 @@ function launch() {
 
 function tick() {
   setClock(left - 1);
-  if (left === 1 && !still) video.play().catch(() => {});
   if (left > 0) return;
   clearInterval(timer);
-  leaveFlight(still ? "hit" : "blast");
+  if (!still) video.play().catch(() => {});
+  leaveCountdown(still ? "hit" : "blast");
 }
 
 function stop() {
   clearInterval(timer);
   setClock(0);
   video.pause();
-  video.classList.remove("is-playing");
-  leaveFlight("stopped");
+  leaveCountdown("stopped");
 }
 
 /** @param {"blast" | "stopped" | "hit"} state */
-function leaveFlight(state) {
+function leaveCountdown(state) {
   const hadFocus = document.activeElement === stopButton;
   setState(state);
-  launchButton.textContent = "Launch again";
-  if (hadFocus) launchButton.focus({ preventScroll: true });
+  startButton.textContent = "Start again";
+  if (hadFocus) startButton.focus({ preventScroll: true });
 }
 
 video.addEventListener("playing", () => video.classList.add("is-playing"));
 video.addEventListener("timeupdate", () => {
-  if (left > 1 && video.currentTime >= RING) video.pause();
+  if (left > 0 && video.currentTime >= HOLD) video.pause();
 });
 video.addEventListener("ended", () => setState("hit"));
 
 // The button for all moving pictures also ends the clip. The countdown goes on.
 document.addEventListener("hp:motion", () => {
-  if (document.documentElement.dataset.motion !== "off" || !video.src) return;
+  if (!isStill() || !video.src) return;
   still = true;
   section.classList.add("is-still");
   video.pause();
@@ -85,6 +85,6 @@ document.addEventListener("hp:motion", () => {
   if (section.dataset.state === "blast") setState("hit");
 });
 
-launchButton.addEventListener("click", launch);
+startButton.addEventListener("click", start);
 stopButton.addEventListener("click", stop);
 section.querySelector("[data-controls]").hidden = false;

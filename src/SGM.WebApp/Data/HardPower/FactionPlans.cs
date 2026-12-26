@@ -9,13 +9,13 @@ public static class FactionPlans
     public static readonly FactionPlan[] All =
     [
         new(Find("china"),
-            "An army that is built fast and in large numbers. Command posts, relay towers and command vehicles form a network. " +
-            "Units inside it share what they see and fight better than units outside. Drone swarms and rocket artillery fire more " +
-            "than the other side can shoot down.",
+            "An army that is built fast and in large numbers. Headquarters, relay towers and command vehicles form a network. " +
+            "Units inside it share what they see and fight better than units outside. It sends more drones and rockets than the " +
+            "other side can shoot down.",
             "Jamming and raids can break the network.",
             ["ZTZ-99A", "ZBD-04A", "PHL-16", "J-20"]),
         new(Find("ukraine"),
-            "An army built around drones, and most of its anti-tank weapons are small drones flown by infantry teams. Trenches, " +
+            "An army built around drones. Infantry teams fly small ones into enemy tanks. Trenches, " +
             "mines and dug-in vehicles hold the ground. Equipment from abroad is called in as packages, such as a pair of tanks or " +
             "a Patriot. A convoy of trucks brings extra supplies.",
             "Strong jamming, and large groups of infantry.",
@@ -33,15 +33,15 @@ public static class FactionPlans
     ];
 
     public const string Naval =
-        "Ships are planned for maps with water, as a second way around the front on land. They come from a naval yard on the " +
-        "shore. Every nation can also build a coastal battery and hold the coast without a fleet.";
+        "Ships are planned for maps with a coast, where they can go around the front on land. They come from a naval yard on " +
+        "the shore. Every nation can also build a coastal battery and hold the coast without a fleet.";
 
     public static readonly GameFact[] Ships =
     [
         new("Patrol boats", "Fast and cheap, for scouting and against drones and small boats"),
         new("Missile corvettes", "Missiles against ships and the shore, and air defense"),
         new("Landing craft", "Bring infantry and vehicles to a beach"),
-        new("Sea drones", "Used up in one attack on a ship or a building on the shore"),
+        new("Sea drones", "Good for one attack each, on ships or buildings on the shore"),
     ];
 
     private static GameFaction Find(string slug) => GameFactions.Planned.First(faction => faction.Slug == slug);

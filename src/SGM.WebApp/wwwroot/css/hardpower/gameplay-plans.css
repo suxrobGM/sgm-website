@@ -1,6 +1,6 @@
 .gp-plans {
   --plan: #4c86f6;
-  padding-top: calc(var(--nav) + 3vh);
+  padding-top: var(--start);
 }
 
 /* The two words stand over the whole width on the edge of the picture. */
@@ -29,12 +29,7 @@
 }
 
 .gp-planner-text {
-  display: grid;
-  grid-template-columns: auto minmax(20rem, 44rem);
-  justify-content: space-between;
-  align-items: end;
-  gap: 16px 48px;
-  padding-right: var(--edge);
+  padding-inline: var(--edge);
 }
 
 .gp-planner-text .is-touch,
@@ -57,10 +52,18 @@
   margin-top: 28px;
 }
 
+.gp-planner-map img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
 .gp-planner svg {
+  position: relative;
   display: block;
   width: 100%;
-  height: clamp(420px, 100svh - 290px, 50vw);
+  height: clamp(420px, 100svh - 345px, 50vw);
   user-select: none;
   touch-action: manipulation;
 }
@@ -127,10 +130,6 @@
   stroke: #ffd9a0;
   stroke-width: 3;
   stroke-dasharray: 0.3 2;
-}
-
-.gp-planner [data-shots] circle {
-  fill: var(--ember);
 }
 
 .gp-plan-mark {
@@ -243,7 +242,7 @@
 
 .gp-plan-ring-name text {
   fill: var(--bright);
-  font: 600 14px var(--head);
+  font: 600 15px var(--head);
   text-anchor: middle;
 }
 
@@ -352,15 +351,6 @@
 }
 
 @media (max-width: 1100px) {
-  .gp-planner-text {
-    grid-template-columns: 1fr;
-    padding-right: 0;
-  }
-
-  .gp-planner-text p {
-    padding-inline: var(--edge);
-  }
-
   .gp-planner-marks {
     grid-template-columns: repeat(3, 1fr);
   }
@@ -384,6 +374,12 @@
 
   .gp-planner svg {
     --tag: 1.5;
+    height: auto;
+    aspect-ratio: 1;
+  }
+
+  /* The answer of the bots stands below the map here. */
+  .gp-planner-map img {
     height: auto;
     aspect-ratio: 1;
   }

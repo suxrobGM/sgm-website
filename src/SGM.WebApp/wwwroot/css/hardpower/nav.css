@@ -12,7 +12,7 @@
   view-transition-name: hp-nav;
 }
 
-.hp-nav[data-away]:not(:focus-within, :hover) {
+.hp-nav[data-away] {
   translate: 0 -100%;
 }
 
@@ -27,14 +27,15 @@
 
 .hp-nav-links {
   display: flex;
-  gap: clamp(14px, 2vw, 32px);
-  margin-right: auto;
+  gap: clamp(0px, 2vw - 14px, 18px);
+  margin: 0 auto 0 -7px;
 }
 
 .hp-nav-links a {
   display: flex;
   align-items: center;
   height: var(--nav);
+  padding-inline: 7px;
   border-block: 3px solid transparent;
   color: var(--text);
   font: 600 1rem/1 var(--head);
@@ -45,6 +46,10 @@
 .hp-nav-links a:hover {
   border-bottom-color: var(--line-strong);
   color: var(--bright);
+}
+
+.hp-nav-links a:focus-visible {
+  outline-offset: -3px;
 }
 
 .hp-nav-links a[aria-current] {

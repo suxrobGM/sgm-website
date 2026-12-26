@@ -87,7 +87,7 @@ public static class ArsenalRussia
             "the front.") with
         {
             Also = "manpads aa anti-air soldiers",
-            Against = "Helicopters and drones",
+            Against = "Helicopters and drones, and jets that come close",
             StoppedBy =
             [
                 new("riflesquad", "The team has only its rifles against soldiers."),
@@ -129,7 +129,7 @@ public static class ArsenalRussia
             Counterpart = "m2a3",
         },
         New("t90m", "vehicles", "T-90M", "Main battle tank",
-            "The main tank of the army. Its front takes hits that stop other tanks, and its smoke breaks the lock of guided " +
+            "The main tank of the army. Its front takes hits that destroy other tanks, and its smoke breaks the lock of guided " +
             "missiles. It is slow, and the sides and the rear are weaker.") with
         {
             Also = "armor",
@@ -206,7 +206,7 @@ public static class ArsenalRussia
             "Moves with the front. Its missiles are for helicopters at a distance, its fast guns for drones that come close.") with
         {
             Also = "shorad aa anti-air sam",
-            Against = "Helicopters and drones",
+            Against = "Helicopters and drones, and jets that come close",
             StoppedBy =
             [
                 new("m1a2", "The Pantsir-S1 falls quickly to a tank."),
@@ -243,7 +243,7 @@ public static class ArsenalRussia
             StoppedBy =
             [
                 new("mshorad", "Carries a gun and missiles against helicopters."),
-                new("m903", "Reaches it first."),
+                new("m903", "Fires at it from farther away."),
             ],
             From = ["armyaviationbase"],
             Counterpart = "ah64e",
@@ -270,7 +270,7 @@ public static class ArsenalRussia
             Against = "Jets, helicopters and drones",
             StoppedBy =
             [
-                new("f22", "Fires first and stays hidden while it does."),
+                new("f22", "Stays hidden until it fires, and fires from farther away."),
                 new("m903", "Covers its own base from far away."),
             ],
             From = ["armyaviationbase"],
@@ -286,7 +286,7 @@ public static class ArsenalRussia
             Against = "Bases and artillery",
             StoppedBy =
             [
-                new("m903", "Shoots at it for the whole way in."),
+                new("m903", "Shoots at it the whole way in."),
                 new("f22", "Meets it before the bombs are gone."),
             ],
             From = ["armyaviationbase"],
@@ -343,10 +343,10 @@ public static class ArsenalRussia
         {
             Also = "energy generator plant",
             Use = "Running the base",
-            Weakness = "When power runs short, factories slow down and the EW Station stops jamming.",
+            Weakness = "When power runs short, factories slow down and the Rail Depot stops.",
             FromLabel = "Built by",
             From = ["russia-dozer"],
-            Upgrade = new("Upgrade", "Second Power Unit", "Doubles the power of one plant and makes it harder to destroy.", "russia/powerhouseupgrade"),
+            Upgrade = new("Upgrade", "Second Power Unit", "Doubles the power of one plant and makes it harder to destroy."),
             Counterpart = "powerplant",
         },
         New("supplydepot", "buildings", "Supply Depot", "Supply drop-off",
@@ -368,7 +368,7 @@ public static class ArsenalRussia
             FromLabel = "Built by",
             From = ["russia-dozer"],
             Needs = "powerhouse",
-            Upgrade = new("Research", "RPG-7", "Arms one rifleman of every Motor Rifle Squad against vehicles.", "russia/rpg7"),
+            Upgrade = new("Research", "RPG-7", "Arms one rifleman of every Motor Rifle Squad against vehicles."),
             Counterpart = "usa-barracks",
         },
         New("tankrepairplant", "buildings", "Tank Repair Plant", "Vehicle production",
@@ -404,11 +404,11 @@ public static class ArsenalRussia
             FromLabel = "Built by",
             From = ["russia-dozer"],
             Needs = "tankrepairplant",
-            Upgrade = new("Upgrade", "Strategic Command Post", "Adds jets, the Iskander-M and the Krona Shelter.", "russia/commandpostupgrade"),
+            Upgrade = new("Upgrade", "Strategic Command Post", "Adds jets, the Iskander-M and the Krona Shelter."),
             Counterpart = "commandcenter",
         },
         New("raildepot", "buildings", "Rail Depot", "Reserve resupply",
-            "Trains bring supplies here, and they fill up the reserve of every Supply Depot. A player has one.") with
+            "Slowly fills up the reserve of every Supply Depot. A player has one.") with
         {
             Also = "economy income supplies train",
             Use = "Income without a field",

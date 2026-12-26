@@ -1,10 +1,6 @@
 @* A link that looks like a button. Links to other sites open in a new tab. *@
 <a class="hp-button hp-cut @(Primary ? "is-primary" : null)" href="@Href"
-   target="@(IsOtherSite ? "_blank" : null)" rel="@(IsOtherSite ? "noopener" : null)" @attributes="Attributes">
-  @if (Brand is not null)
-  {
-    <i class="fab fa-@Brand" aria-hidden="true"></i>
-  }
+   target="@(IsOtherSite ? "_blank" : null)" rel="@(IsOtherSite ? "noopener" : null)">
   @ChildContent
 </a>
 
@@ -17,15 +13,8 @@
   [Parameter]
   public bool Primary { get; set; }
 
-  /// <summary>Font Awesome brand name, such as "discord".</summary>
-  [Parameter]
-  public string? Brand { get; set; }
-
   [Parameter, EditorRequired]
   public required RenderFragment ChildContent { get; set; }
-
-  [Parameter(CaptureUnmatchedValues = true)]
-  public Dictionary<string, object>? Attributes { get; set; }
 
   private bool IsOtherSite => Href.StartsWith("https://", StringComparison.Ordinal);
 

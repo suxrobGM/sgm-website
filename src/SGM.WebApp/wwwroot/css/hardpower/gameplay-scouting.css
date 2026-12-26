@@ -34,14 +34,9 @@
   margin: 1.25rem 0 0.25rem;
 }
 
-.gp-ground-text {
-  display: grid;
-  grid-template-columns: auto minmax(20rem, 38rem);
-  justify-content: space-between;
-  align-items: end;
-  gap: 16px 48px;
+.gp-scouting > .gp-row {
   margin-top: var(--gap);
-  padding-right: var(--edge);
+  padding-inline: var(--edge);
 }
 
 /* What nobody sees is almost black. The lit copy of the ground is cut to the view of the scout. */
@@ -156,8 +151,19 @@
 }
 
 .gp-ground-blast {
-  fill: var(--ember);
   opacity: 0;
+}
+
+.gp-ground-blast .is-smoke {
+  fill: #75655a;
+}
+
+.gp-ground-blast .is-fire {
+  fill: var(--ember);
+}
+
+.gp-ground-blast .is-core {
+  fill: #ffe3b0;
 }
 
 /* With the script an enemy only shows while a scout sees it. */
@@ -205,10 +211,6 @@
   padding: 0 var(--edge);
 }
 
-.gp-ground-controls[hidden] {
-  display: none;
-}
-
 /* The slider lies below the scene and is as wide, so its handle stands under the scout. */
 .gp-ground-controls input {
   flex: none;
@@ -245,6 +247,7 @@
 .gp-ground-choice [aria-pressed="true"] {
   background: var(--text);
   color: var(--black);
+  outline-color: var(--black);
 }
 
 .gp-ground-controls p {
@@ -273,24 +276,16 @@
   width: calc(50% - 1.5px);
 }
 
-.gp-sensors h4 {
-  margin: 0 0 0.35rem;
-  color: var(--bright);
-  font: 700 1.375rem/1.2 var(--head);
-}
-
 @media (max-width: 1000px) {
-  .gp-ground-text {
-    grid-template-columns: 1fr;
-    padding-right: 0;
-  }
-
-  .gp-ground-text p {
-    padding-inline: var(--edge);
-  }
-
   .gp-sensors {
     grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* The drawing is as wide as the page, so its letters shrink with it. */
+@media (min-width: 701px) and (max-width: 1100px) {
+  .gp-ground text {
+    font-size: 28px;
   }
 }
 

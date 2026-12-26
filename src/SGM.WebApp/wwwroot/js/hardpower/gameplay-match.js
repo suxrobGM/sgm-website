@@ -19,7 +19,10 @@ function show(at) {
   strip.style.setProperty("--at", at);
   slider.value = at;
   slider.setAttribute("aria-valuetext", stages[current].querySelector("h3").textContent);
-  stages.forEach((stage, i) => stage.classList.toggle("is-current", i === current));
+  stages.forEach((stage, i) => {
+    stage.classList.toggle("is-current", i === current);
+    stage.classList.toggle("is-near", Math.abs(i - current) === 1);
+  });
   buttons.forEach((button, i) => (i === current ? button.setAttribute("aria-current", "true") : button.removeAttribute("aria-current")));
   for (const span of spans) {
     span.classList.toggle("is-on", at >= Number(span.dataset.start) && at < Number(span.dataset.end));

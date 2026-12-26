@@ -23,7 +23,7 @@
   --body: "IBM Plex Sans", "Segoe UI", sans-serif;
   --mono: "IBM Plex Mono", Consolas, monospace;
 
-  --edge: clamp(20px, 5vw, 96px);
+  --edge: clamp(20px, 5vw, 8rem);
   --gap: clamp(96px, 16vh, 200px);
   --nav: 60px;
   --bar: 44px;
@@ -32,6 +32,8 @@
 }
 
 html {
+  /* Grows on screens wider than 1600 px. */
+  font-size: clamp(100%, 0.6rem + 0.4vw, 150%);
   background: var(--black);
   scroll-behavior: smooth;
   scroll-padding: var(--nav) 0 var(--bar);
@@ -110,7 +112,20 @@ body {
 
 :where(.hp) dt {
   color: var(--muted);
-  font: 500 0.875rem/1.5 var(--mono);
+  font: 500 0.9375rem/1.5 var(--mono);
+}
+
+.hp [hidden] {
+  display: none !important;
+}
+
+/* Whatever belongs to a nation has its color. */
+.hp .is-usa {
+  --nation: var(--usa);
+}
+
+.hp .is-russia {
+  --nation: var(--russia);
 }
 
 /* A link to a section takes the navigation away, so its top may use the whole screen. */

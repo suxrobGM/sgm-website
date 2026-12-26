@@ -6,6 +6,8 @@ public sealed record GamePage(string Name, string Route);
 /// <param name="Id">Id of the section on the page.</param>
 public sealed record GameChapter(string Id, string Name);
 
+public sealed record GameFact(string Name, string Text);
+
 /// <summary>Names, pages and links that every Hard Power page shares.</summary>
 public static class GameSite
 {

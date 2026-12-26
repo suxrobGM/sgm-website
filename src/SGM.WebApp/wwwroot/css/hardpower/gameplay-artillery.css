@@ -15,17 +15,8 @@
 .gp-artillery-view .hp-heading {
   position: relative;
   z-index: 1;
-  display: grid;
-  grid-template-columns: auto minmax(0, 30rem);
-  align-items: end;
-  justify-content: space-between;
-  gap: 16px clamp(32px, 5vw, 96px);
   margin-top: -5.4vw;
   padding-inline: var(--edge);
-}
-
-.gp-artillery-view .hp-heading p {
-  margin: 0;
 }
 
 .gp-shell {
@@ -112,7 +103,7 @@
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 32px clamp(20px, 2.6vw, 48px);
-  padding: calc(var(--gap) * 0.5) var(--edge) var(--gap);
+  padding: 48px var(--edge) var(--gap);
 }
 
 .gp-artillery-facts > div {
@@ -120,13 +111,12 @@
   border-top: 1px solid var(--line-strong);
 }
 
-.gp-artillery-facts dt {
-  margin-bottom: 0.5rem;
-  color: var(--bright);
-  font: 700 1.25rem/1.25 var(--head);
-}
-
+/* The letters in the drawing shrink with it. */
 @media (max-width: 1200px) {
+  .gp-shell-aim text {
+    font-size: 26px;
+  }
+
   .gp-artillery-view .hp-heading {
     grid-template-columns: 1fr;
   }
@@ -154,6 +144,10 @@
 
   .gp-artillery-view .hp-heading {
     margin-top: -14vw;
+  }
+
+  .gp-artillery-view .hp-heading h2 {
+    font-size: 23.5vw;
   }
 
   .gp-shell-scene {

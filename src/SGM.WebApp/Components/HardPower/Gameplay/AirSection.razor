@@ -13,25 +13,17 @@
         <p>@step.Text</p>
       </li>
     }
-    <li class="gp-sortie-jet" aria-hidden="true"><img src="images/hardpower/cards/neutral/class_plane.webp" alt="" width="384" height="384" loading="lazy" /></li>
+    <li class="gp-sortie-jet" aria-hidden="true"><HpCard Name="neutral/class_plane" /></li>
   </ol>
 
   <div class="gp-roles">
     <HpShot Name="ka52" />
-    <dl>
-      @foreach (var role in GameplayAir.Roles)
-      {
-        <div>
-          <dt>@role.Name</dt>
-          <dd>@role.Text</dd>
-        </div>
-      }
-    </dl>
+    <HpFacts Facts="GameplayAir.Roles" />
   </div>
 
   <div class="gp-defense">
-    <div class="gp-defense-head">
-      <h3>Air defense</h3>
+    <div class="gp-row">
+      <h3 class="gp-sub">Air defense</h3>
       <p>@GameplayAir.Defense</p>
     </div>
     <fieldset class="gp-threats">
@@ -40,7 +32,7 @@
       {
         <label>
           <input type="radio" name="threat" value="@threat.Kind" checked="@(threat.Kind == AirThreats.Shells)" />
-          <img src="@Card(threat.Card)" alt="" width="384" height="384" loading="lazy" />
+          <HpCard Name="@threat.Card" />
           <span>@threat.Name</span>
         </label>
       }
@@ -48,11 +40,11 @@
     <ul class="gp-launchers">
       @foreach (var defense in GameplayAir.Defenses)
       {
-        <li data-hits="@defense.Hits.ToString()" class="@(defense.Card.StartsWith("usa/") ? "is-usa" : "is-russia")">
-          <img src="@Card(defense.Card)" alt="" width="384" height="384" loading="lazy" />
+        <li data-hits="@defense.Hits.ToString()" class="@HpCard.Nation(defense.Card)">
+          <HpCard Name="@defense.Card" />
           <h4>@defense.Name</h4>
           <p>@defense.Text</p>
-          <p class="hp-hidden">Shoots at: @string.Join(", ", GameplayAir.Threats.Where(t => defense.Hits.HasFlag(t.Kind)).Select(t => t.Name.ToLowerInvariant()))</p>
+          <p class="hp-hidden">Stops: @string.Join(", ", GameplayAir.Threats.Where(t => defense.Hits.HasFlag(t.Kind)).Select(t => t.Name.ToLowerInvariant()))</p>
         </li>
       }
     </ul>
@@ -60,17 +52,11 @@
 
   <div class="gp-drones">
     <div>
-      <h3>Drones</h3>
+      <h3 class="gp-sub">Drones</h3>
       <p>@GameplayAir.Drones</p>
-      <h3>Jamming</h3>
+      <h3 class="gp-sub">Jamming</h3>
       <p>@GameplayAir.Jamming</p>
     </div>
-    <HpLoop Name="drones" Poster="drone-dive" Sizes="(max-width: 900px) 100vw, 64vw" />
+    <HpShot Name="drone-dive" Sizes="(max-width: 900px) 100vw, 62vw" />
   </div>
 </section>
-
-@code {
-
-  private static string Card(string name) => $"images/hardpower/cards/{name}.webp";
-
-}

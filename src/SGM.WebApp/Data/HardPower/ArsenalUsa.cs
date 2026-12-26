@@ -140,8 +140,8 @@ public static class ArsenalUsa
             Counterpart = "russia-dozer",
         },
         New("usa-truck", "vehicles", "Supply Truck", "Crate transport",
-            "Loads crates at a supply field and brings them to a Logistics Center. Trucks sent to one field share its piles " +
-            "between them.") with
+            "Loads crates at a supply field and brings them to a Logistics Center or the Headquarters. Trucks sent to one field " +
+            "share its piles between them.") with
         {
             Card = "m1078",
             Also = "economy income",
@@ -174,7 +174,7 @@ public static class ArsenalUsa
             "Drives with the tanks and keeps helicopters and drones away from them. It has a gun and missiles.") with
         {
             Also = "shorad aa anti-air sam",
-            Against = "Helicopters and drones",
+            Against = "Helicopters and drones, and jets that come close",
             StoppedBy =
             [
                 new("t90m", "The M-SHORAD has little armor against the gun of a tank."),
@@ -203,8 +203,8 @@ public static class ArsenalUsa
     private static ArsenalEntry[] Aircraft() =>
     [
         New("ah64e", "helicopters", "AH-64E Apache", "Attack helicopter",
-            "Flies low over the trees and fires guided missiles from beyond the reach of tank guns. It turns its cannon without " +
-            "turning the helicopter. It rearms on a pad.") with
+            "Flies low over the trees and fires guided missiles from beyond the reach of tank guns. The cannon turns on its own, " +
+            "so it can fire to the side. It rearms on a pad.") with
         {
             Also = "gunship",
             Against = "Tanks and all other vehicles",
@@ -212,7 +212,7 @@ public static class ArsenalUsa
             [
                 new("pantsirs1", "Carries guns and missiles against helicopters."),
                 new("verbateam", "Hides in the trees until the helicopter is close."),
-                new("s400", "Reaches it first."),
+                new("s400", "Fires at it from farther away."),
             ],
             From = ["airfield"],
             Counterpart = "ka52",
@@ -292,10 +292,10 @@ public static class ArsenalUsa
             ],
             FromLabel = "Flies to",
             From = ["supplydropzone"],
-            CounterpartNote = "No cargo aircraft. Russia's extra supplies come to the Rail Depot by train.",
+            CounterpartNote = "No cargo aircraft. Russia gets its extra supplies through the Rail Depot.",
         },
         New("rq7b", "drones", "RQ-7B Shadow", "Recon drone",
-            "Circles high over one area, sees far and finds hidden units. It often finds the targets for the HIMARS.") with
+            "Circles high over one area, sees far and finds hidden units. It has no weapon.") with
         {
             Also = "uav scout detector",
             Use = "Finding targets for artillery",
@@ -313,7 +313,8 @@ public static class ArsenalUsa
     private static ArsenalEntry[] Buildings() =>
     [
         New("usa-headquarters", "buildings", "Headquarters", "Main base building",
-            "Stands when the match begins. It builds the dozers and raises the limit for the size of the army.") with
+            "Stands when the match begins. It builds the dozers, takes in crates from trucks and raises the limit for the size of " +
+            "the army.") with
         {
             Card = "headquarters",
             Also = "hq",
@@ -324,14 +325,14 @@ public static class ArsenalUsa
             Counterpart = "russia-headquarters",
         },
         New("powerplant", "buildings", "Power Plant", "Power",
-            "Feeds the other buildings. An American base draws more power than a Russian one, so it has more plants.") with
+            "Feeds the other buildings. An American base draws more power than a Russian one, so it needs more plants.") with
         {
             Also = "energy generator",
             Use = "Running the base",
             Weakness = "When power runs short, factories slow down, the radar goes blind and Enduring Shield stops.",
             FromLabel = "Built by",
             From = ["usa-dozer"],
-            Upgrade = new("Upgrade", "Extra Generators", "Doubles the power of one plant and makes it harder to destroy.", "usa/powerplantupgrade"),
+            Upgrade = new("Upgrade", "Extra Generators", "Doubles the power of one plant and makes it harder to destroy."),
             Counterpart = "powerhouse",
         },
         New("logisticscenter", "buildings", "Logistics Center", "Supply drop-off",
@@ -353,7 +354,7 @@ public static class ArsenalUsa
             FromLabel = "Built by",
             From = ["usa-dozer"],
             Needs = "powerplant",
-            Upgrade = new("Research", "AT4", "Arms one rifleman of every Rifle Squad against vehicles.", "usa/at4"),
+            Upgrade = new("Research", "AT4", "Arms one rifleman of every Rifle Squad against vehicles."),
             Counterpart = "russia-barracks",
         },
         New("vehiclefactory", "buildings", "Vehicle Factory", "Vehicle production",
@@ -379,8 +380,8 @@ public static class ArsenalUsa
             Counterpart = "ewstation",
         },
         New("commandcenter", "buildings", "Command Center", "Tech building",
-            "Opens the way to the Abrams, HIMARS, Patriot, Enduring Shield and Airfield. It also launches the RQ-7B Shadow. A " +
-            "player has one.") with
+            "Opens the way to the Abrams, HIMARS, Patriot, Enduring Shield, Supply Drop Zone and Airfield. It also launches the " +
+            "RQ-7B Shadow. A player has one.") with
         {
             Also = "tier drone",
             Use = "Heavy units and drones",
@@ -388,11 +389,11 @@ public static class ArsenalUsa
             FromLabel = "Built by",
             From = ["usa-dozer"],
             Needs = "vehiclefactory",
-            Upgrade = new("Upgrade", "Strategic Ops Center", "Adds jets, the strike of the B-21 and the Launch Facility.", "usa/commandcenterupgrade"),
+            Upgrade = new("Upgrade", "Strategic Ops Center", "Adds jets, the strike of the B-21 and the Launch Facility."),
             Counterpart = "commandpost",
         },
         New("supplydropzone", "buildings", "Supply Drop Zone", "Supply airdrops",
-            "A C-130J drops crates here at regular intervals, also when the fields are empty. A player has one.") with
+            "A C-130J drops crates here at regular intervals, even when the fields are empty. A player has one.") with
         {
             Also = "economy income supplies",
             Use = "Income without a field",

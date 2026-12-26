@@ -1,0 +1,20 @@
+@* The studio picture of a unit or building in the arsenal. Its edges fade to black. *@
+<img class="@Class" src="@Entry.Picture" srcset="@(Sizes is null ? null : $"{Entry.SmallPicture} 192w, {Entry.Picture} 512w")" sizes="@Sizes"
+     alt="@Alt" width="512" height="512" loading="lazy" decoding="async" />
+
+@code {
+
+  [Parameter, EditorRequired]
+  public required ArsenalEntry Entry { get; set; }
+
+  [Parameter]
+  public string Alt { get; set; } = "";
+
+  /// <summary>How wide it stands, for a place where the small file is enough.</summary>
+  [Parameter]
+  public string? Sizes { get; set; }
+
+  [Parameter]
+  public string? Class { get; set; }
+
+}

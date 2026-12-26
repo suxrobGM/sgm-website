@@ -7,18 +7,9 @@ public sealed record FactionScene(string Title, string Text, string Shot);
 /// <param name="Entry">Id of the unit or building in the arsenal.</param>
 public sealed record FactionOwn(string Name, string Text, string Entry);
 
-/// <param name="Card">Name of a picture in images/hardpower/cards/neutral.</param>
-public sealed record FactionPower(string Name, string Text, string Card);
-
-/// <summary>The two support powers of a rank. A player picks one of them.</summary>
-public sealed record FactionRank(FactionPower First, FactionPower Second);
-
 /// <summary>Everything the factions page tells about a nation that is in the game.</summary>
 public sealed record FactionStory(PlayableFaction Faction, GameSide Side)
 {
-    /// <summary>"the United States" in the middle of a sentence.</summary>
-    public required string InText { get; init; }
-
     /// <summary>Name of a loop in video/hardpower.</summary>
     public required string Reel { get; init; }
 
@@ -31,7 +22,6 @@ public sealed record FactionStory(PlayableFaction Faction, GameSide Side)
     public required string Economy { get; init; }
     public required string Base { get; init; }
     public required string BaseShot { get; init; }
-    public required FactionRank[] Ranks { get; init; }
     public required FactionScene Strike { get; init; }
 }
 

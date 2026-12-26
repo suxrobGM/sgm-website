@@ -20,25 +20,7 @@
 }
 
 .hp-status-text ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 24px;
   margin-top: 1rem;
-}
-
-.hp-status-text a {
-  display: flex;
-  align-items: center;
-  min-height: 44px;
-  color: var(--bright);
-  font: 600 1.0625rem/1.2 var(--head);
-  text-decoration: underline 1px var(--muted);
-  text-underline-offset: 0.35em;
-}
-
-.hp-status-text a:hover {
-  text-decoration-color: var(--bright);
-  text-decoration-thickness: 2px;
 }
 
 /* The left edge has the notch of the H. */

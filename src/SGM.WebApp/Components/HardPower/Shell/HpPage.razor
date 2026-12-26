@@ -1,8 +1,9 @@
 @* The frame around every page of the game: head tags, navigation, footer, player bar and the shared scripts. *@
 @inject StaticAssetVersion AssetVersion
 
-<PageHead Title="@Title" Description="@Description" Path="@Path" Image="@Image" ImageAlt="@ImageAlt"
-          Keywords="@GameSite.Keywords" Author="@GameSite.Studio" MetaImage="@Image">
+<PageHead Title="@Title" Description="@Description" Path="@Path" Image="@Image" ImageAlt="@ImageAlt">
+  <meta name="keywords" content="@GameSite.Keywords" />
+  <meta name="author" content="@GameSite.Studio" />
   <meta name="theme-color" content="#0a0c0e" />
   <link rel="icon" href="images/hardpower/favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" href="images/hardpower/favicon-32.png" sizes="32x32" />

@@ -1,5 +1,6 @@
 // The cross-section of the ground: a scout moves along it, only what it sees is lit, and mortars fire at what it finds.
 // See ScoutingGround.razor.
+import { isStill } from "./still.js";
 
 /** How far a car sees on flat ground, and how much farther per unit of height. */
 const CAR_SIGHT = 330;
@@ -15,6 +16,8 @@ const TOUR_END = 455;
 const FLAT = 430;
 /** Part of the world a phone shows. */
 const NARROW = 460;
+/** How long the text about a hit stays, in milliseconds. */
+const HIT_TEXT = 4000;
 
 const root = document.querySelector("[data-ground]");
 const svg = root.querySelector("svg");
@@ -51,8 +54,7 @@ let isJammed = false;
 let frame = 0;
 let last = 0;
 let round = 0;
-
-const isStill = () => document.documentElement.dataset.motion === "off";
+let lastHit = -HIT_TEXT;
 
 /** Height of the bare ground. */
 function groundAt(at) {
@@ -133,10 +135,13 @@ function slopeAt(at) {
 function idleText() {
   if (enemies.every((enemy) => enemy.isHit)) return status.dataset.done;
   const { idle, jammed } = choices.find((choice) => choice.dataset.choose === kind).dataset;
-  return isJammed ? jammed : idle;
+  if (isJammed) return jammed;
+  return performance.now() - lastHit < HIT_TEXT ? status.dataset.hit : idle;
 }
 
 function say(text) {
+  // The first drive runs by itself, so nobody asked to hear about it.
+  status.ariaLive = isTouring ? "off" : "polite";
   if (status.textContent !== text) status.textContent = text;
 }
 
@@ -170,22 +175,37 @@ function fireAt(enemy) {
   }
 }
 
+/** The fire goes out first, and the smoke hangs on for a moment. */
+function explode(blast) {
+  const timing = { duration: 1400 };
+  const [smoke, ...flames] = blast.children;
+  blast.animate([{ opacity: 1 }, { opacity: 0.9, offset: 0.4 }, { opacity: 0 }], timing);
+  smoke.animate([{ transform: "scale(.2)", easing: "ease-out" }, { transform: "scale(1.3)" }], timing);
+  for (const flame of flames) {
+    flame.animate(
+      [
+        { transform: "scale(.2)", opacity: 1, easing: "ease-out" },
+        { transform: "scale(1.2)", opacity: 1, offset: 0.15 },
+        { transform: "scale(1)", opacity: 1, offset: 0.25 },
+        { transform: "scale(.6)", opacity: 0, offset: 0.5 },
+        { transform: "scale(.6)", opacity: 0 },
+      ],
+      timing,
+    );
+  }
+}
+
 function hit(enemy) {
   enemy.isHit = true;
+  lastHit = performance.now();
+  setTimeout(show, HIT_TEXT + 50);
   enemy.element.classList.add("is-hit");
   if (enemy === jammer) {
     jam.classList.add("is-off");
     isJammed = false;
   }
   if (!isStill()) {
-    enemy.element.querySelector(".gp-ground-blast").animate(
-      [
-        { transform: "scale(.4)", opacity: 1, fill: "#fff6e6" },
-        { transform: "scale(5)", opacity: 0.9, fill: "#ff5a1f", offset: 0.35 },
-        { transform: "scale(7)", opacity: 0, fill: "#3a2018" },
-      ],
-      { duration: 900, easing: "ease-out" },
-    );
+    explode(enemy.element.querySelector(".gp-ground-blast"));
   }
   show();
 }
@@ -237,6 +257,7 @@ function choose(next) {
 
 function reset() {
   round++;
+  lastHit = -HIT_TEXT;
   shells.replaceChildren();
   for (const enemy of enemies) {
     enemy.isHit = enemy.isTarget = false;

@@ -13,7 +13,7 @@
   top: 0;
   z-index: 2;
   display: flex;
-  gap: clamp(16px, 2vw, 32px);
+  gap: clamp(12px, 1.7vw, 32px);
   padding: 0 var(--edge);
   overflow-x: auto;
   background: var(--black);
@@ -34,7 +34,8 @@
 .hp-shots-filter button {
   flex: none;
   height: 56px;
-  padding: 0;
+  margin-inline: -8px;
+  padding: 0 8px;
   border: 0;
   border-block: 3px solid transparent;
   background: none;
@@ -45,7 +46,7 @@
 .hp-shots-filter span {
   margin-left: 0.25em;
   color: var(--muted);
-  font: 500 0.875rem/1 var(--mono);
+  font: 500 0.9375rem/1 var(--mono);
 }
 
 .hp-shots-filter button:hover {
@@ -76,10 +77,6 @@
   overflow: hidden;
   background: var(--coal);
   transform-origin: 0 0;
-}
-
-.hp-shots-all li[hidden] {
-  display: none;
 }
 
 .hp-shots-all a {
@@ -151,6 +148,11 @@
   .hp-shots-all li:is(:nth-child(11n + 1 of :not([hidden])), :nth-child(11n + 4 of :not([hidden])), :nth-child(11n + 7 of :not([hidden])), :nth-child(11n + 10 of :not([hidden]))):nth-last-child(1 of :not([hidden])) {
     grid-area: auto / auto / auto / span 6;
     aspect-ratio: 21 / 9;
+  }
+
+  /* The sky is cut less than the ground. */
+  .hp-shots-all li:nth-last-child(1 of :not([hidden])) img {
+    object-position: 50% 35%;
   }
 }
 

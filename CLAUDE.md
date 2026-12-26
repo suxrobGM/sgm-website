@@ -35,7 +35,7 @@ phd-applications/   optional private submodule
 | `/` | Vice City theme (default) |
 | `/xp` | Windows XP theme, same content |
 | `/research` | Plain academic page for PhD applications |
-| `/hardpower` | Marketing page for the Hard Power game |
+| `/hardpower/*` | Marketing pages for the Hard Power game |
 | `/pay/*` | FreeKassa checkout for meat.gg |
 
 ## Conventions

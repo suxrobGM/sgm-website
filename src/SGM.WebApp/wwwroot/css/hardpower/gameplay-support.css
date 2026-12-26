@@ -1,5 +1,5 @@
 .gp-support {
-  padding: var(--gap) var(--edge);
+  padding: var(--start) var(--edge) var(--gap);
 }
 
 /* One line over the whole page. */
@@ -17,20 +17,10 @@
   margin-top: 28px;
 }
 
-.gp-support-head p {
-  color: var(--bright);
-  font: 600 clamp(1.125rem, 1.6vw, 1.5rem) / 1.45 var(--head);
-  text-wrap: pretty;
-}
-
 /* The five picked powers, as they stand in the corner of the screen during a match. */
 .gp-support-bar {
   display: flex;
   gap: 4px;
-}
-
-.gp-support-bar[hidden] {
-  display: none;
 }
 
 .gp-support-bar div {
@@ -44,10 +34,12 @@
 
 .gp-support-bar kbd {
   position: absolute;
-  right: 5px;
-  bottom: 3px;
+  right: 1px;
+  bottom: 1px;
+  padding: 0 3px;
+  background: var(--black);
   color: var(--bright);
-  font: 500 0.8125rem/1.3 var(--mono);
+  font: 500 0.9375rem/1.3 var(--mono);
 }
 
 .gp-support-nations {
@@ -99,14 +91,6 @@
 .gp-support:has([value="usa"]:checked) .gp-powers.is-russia,
 .gp-support:has([value="russia"]:checked) .gp-powers.is-usa {
   display: none;
-}
-
-.gp-powers.is-usa {
-  --nation: var(--usa);
-}
-
-.gp-powers.is-russia {
-  --nation: var(--russia);
 }
 
 .gp-powers fieldset {

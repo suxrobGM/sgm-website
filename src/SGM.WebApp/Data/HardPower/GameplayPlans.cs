@@ -21,9 +21,8 @@ public static class GameplayPlans
         "bots follow it.";
 
     public const string TryText =
-        "In the game a held key opens a ring of six marks around the pointer. On this map the mouse button does it. Letting go on " +
-        "a badge places it, and moving on through the arrow, the line or the circle draws one. The green and the violet units " +
-        "belong to two allied bots.";
+        "In the game a held key opens a ring of six marks, and here a held mouse button does. Letting go on a badge places it, " +
+        "and moving on through the arrow, the line or the circle draws one. Green and violet units belong to two allied bots.";
 
     public const string TouchText =
         "On this map a tap opens the ring, a second one picks a mark, and a third one sets the end of an arrow, a line or a " +
@@ -44,7 +43,7 @@ public static class GameplayPlans
             "The violet bot sends its squads to the flag.",
             (1068, 190), (0, 0)),
         new("dangerzone", "Danger zone", "circle",
-            "Air defense, artillery or mines. Bots go around it.",
+            "Enemy air defense or artillery. Bots go around it.",
             "Bots avoid the circle as long as another way is open.",
             (632, 420), (722, 445)),
         new("enemy", "Enemy", "point",

@@ -1,11 +1,3 @@
-.fc-chapter {
-  --nation: var(--usa);
-}
-
-.fc-chapter.is-russia {
-  --nation: color-mix(in srgb, var(--russia), white 20%);
-}
-
 /* The one large word of the chapter, on a screen of its own. */
 .fc-title {
   position: relative;

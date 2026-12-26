@@ -6,12 +6,6 @@
   padding-bottom: 56px;
 }
 
-.ar-rack[hidden],
-.ar-wall[hidden],
-.ar-item[hidden] {
-  display: none;
-}
-
 .ar-rack h3 {
   grid-column: 1 / -1;
   color: var(--text);
@@ -26,14 +20,6 @@
   align-content: start;
 }
 
-.ar-wall.is-usa {
-  --nation: var(--usa);
-}
-
-.ar-wall.is-russia {
-  --nation: var(--russia);
-}
-
 .ar-wall.is-both,
 .ar-racks[data-side] .ar-wall {
   grid-column: 1 / -1;
@@ -41,10 +27,11 @@
 }
 
 .ar-item {
-  scroll-margin: calc(var(--nav) + var(--strip) + 24px) 0 calc(var(--bar) + 24px);
+  scroll-margin: calc(var(--strip) + 62px) 0 24px;
 }
 
 .ar-item > a {
+  position: relative;
   display: block;
   text-decoration: none;
 }
@@ -84,8 +71,17 @@
   box-shadow: inset 0 1px var(--ember);
 }
 
+/* The pictures would cover an outline, so the ring lies over them. */
 .ar-item > a:focus-visible {
-  outline-offset: -3px;
+  outline: none;
+}
+
+.ar-item > a:focus-visible::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  z-index: 1;
+  border: 3px solid var(--bright);
 }
 
 .ar-item > .ar-sheet {

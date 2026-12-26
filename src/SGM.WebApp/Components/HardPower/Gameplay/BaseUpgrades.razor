@@ -6,8 +6,8 @@
     {
       <li>
         <div>
-          <img src="@Card(upgrade.Before)" alt="" width="384" height="384" loading="lazy" decoding="async" />
-          <img src="@Card(upgrade.After)" alt="" width="384" height="384" loading="lazy" decoding="async" />
+          <HpCard Name="@upgrade.Before" />
+          <HpCard Name="@upgrade.After" />
         </div>
         <h4>@upgrade.Name</h4>
         <p>@upgrade.Text</p>
@@ -15,9 +15,3 @@
     }
   </ul>
 </div>
-
-@code {
-
-  private static string Card(string name) => $"images/hardpower/cards/{name}.webp";
-
-}

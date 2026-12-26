@@ -1,38 +1,29 @@
-@* An old and a new picture of the same view. compare.js moves the edge between them with the slider. *@
+@* Two pictures of the same view. compare.js moves the edge between them with the slider. *@
 <figure class="hp-compare" data-compare>
-  <div class="hp-compare-old">
-    <img src="@Old" srcset="@($"{Old.Replace(".webp", "-960.webp")} 960w, {Old} 1920w")" sizes="@Sizes"
-         alt="@($"{Caption}, older picture")" width="1920" height="1080" loading="lazy" decoding="async" />
+  <div>
+    <HpShot Name="@Old.Name" Folder="@Old.Folder" Alt="@Old.Caption" />
     <HpLabel Text="@OldLabel" />
   </div>
   <div class="hp-compare-new">
-    <HpShot Name="@New" Alt="@($"{Caption}, picture from today")" Sizes="@Sizes" />
+    <HpShot Name="@New.Name" Folder="@New.Folder" Alt="@New.Caption" />
     <HpLabel Text="@NewLabel" />
   </div>
-  <input type="range" min="0" max="100" value="50" step="1" aria-label="@($"Edge between the old and the new picture: {Caption}")" />
+  <input type="range" min="0" max="100" value="50" aria-label="@($"Edge between {OldLabel.ToLowerInvariant()} and {NewLabel.ToLowerInvariant()}")" />
   <span class="hp-compare-edge" aria-hidden="true"></span>
 </figure>
 
 @code {
 
-  /// <summary>Path under wwwroot of the old picture. A smaller one with "-960" in its name lies next to it.</summary>
   [Parameter, EditorRequired]
-  public required string Old { get; set; }
-
-  /// <summary>Name of a picture in images/hardpower/shots.</summary>
-  [Parameter, EditorRequired]
-  public required string New { get; set; }
+  public required GameShot Old { get; set; }
 
   [Parameter, EditorRequired]
-  public required string Caption { get; set; }
+  public required GameShot New { get; set; }
 
-  [Parameter]
-  public string OldLabel { get; set; } = "Then";
+  [Parameter, EditorRequired]
+  public required string OldLabel { get; set; }
 
-  [Parameter]
-  public string NewLabel { get; set; } = "Now";
-
-  [Parameter]
-  public string Sizes { get; set; } = "100vw";
+  [Parameter, EditorRequired]
+  public required string NewLabel { get; set; }
 
 }

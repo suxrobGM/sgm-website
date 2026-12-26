@@ -79,6 +79,11 @@
   background: linear-gradient(to top, rgb(10 12 14 / 0.94), rgb(10 12 14 / 0.72) 38%, transparent 68%);
 }
 
+/* Its name takes two lines, and the tank behind them is bright. */
+.hp-side.is-usa::after {
+  background: linear-gradient(to top, rgb(10 12 14 / 0.94), rgb(10 12 14 / 0.75) 46%, transparent 86%);
+}
+
 .hp-side-text {
   position: absolute;
   bottom: clamp(24px, 5vh, 56px);
@@ -96,7 +101,7 @@
 
 .hp-side h3 {
   color: var(--text);
-  font: 900 clamp(3.5rem, 10.5vw, 11rem) / 0.82 var(--display);
+  font: 900 clamp(3.5rem, 10.5vw, 11rem) / 0.88 var(--display);
   text-transform: uppercase;
 }
 

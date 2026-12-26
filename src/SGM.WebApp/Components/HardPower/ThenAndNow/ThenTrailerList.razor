@@ -1,13 +1,14 @@
 @* Links to the old videos. then-trailers.js plays them in place, so nothing loads before a click. *@
 <div>
-  <h3>@Version</h3>
+  <h3 class="hp-hidden">@Version</h3>
   @foreach (var trailer in Trailers)
   {
     <figure class="hp-film">
       <a href="@($"video/hardpower/archive/{trailer.File}.mp4")" data-film="@($"{trailer.Title}, {Version}")">
-        <HpShot Name="@trailer.Picture.Name" Folder="@trailer.Picture.Folder" Alt="@trailer.Picture.Caption" Sizes="(max-width: 700px) 100vw, 45vw" />
+        <HpShot Name="@trailer.Picture.Name" Folder="@trailer.Picture.Folder" Alt="@trailer.Picture.Caption" Sizes="(max-width: 700px) 70vw, 45vw" />
         <span class="hp-film-play hp-cut"><HpIcon Name="play" /> <strong>@trailer.Title</strong> <span>@trailer.Length</span></span>
       </a>
+      <HpLabel Text="@Version" />
       <figcaption>@trailer.Text</figcaption>
     </figure>
   }

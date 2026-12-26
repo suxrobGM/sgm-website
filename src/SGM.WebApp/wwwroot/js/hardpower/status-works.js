@@ -21,6 +21,7 @@ const observer = new IntersectionObserver(
 
 for (const entry of entries) {
   observer.observe(entry);
-  entry.addEventListener("pointerenter", () => show(entry));
+  // Not "pointerenter", which also comes when the page scrolls under a resting pointer.
+  entry.addEventListener("pointermove", () => !entry.matches(".is-shown") && show(entry));
 }
 show(entries[0]);

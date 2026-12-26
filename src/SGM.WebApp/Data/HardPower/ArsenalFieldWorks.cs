@@ -12,7 +12,7 @@ public static class ArsenalFieldWorks
             Weakness = "Tanks drive over it, and explosives break it.",
         },
         New("sandbagnest", "Sandbag Nest", "Infantry cover",
-            "A horseshoe of sandbags that covers one squad in front and on both sides. A player can have six.") with
+            "A horseshoe of sandbags that covers one squad in front and on both sides.") with
         {
             Card = "mgnest",
             Use = "Machine guns and missile teams",

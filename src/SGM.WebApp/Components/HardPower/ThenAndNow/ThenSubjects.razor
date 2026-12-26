@@ -16,7 +16,7 @@
         <div class="hp-subject-old">
           @foreach (var shot in subject.Pictures[..^1])
           {
-            <ThenPicture Shot="shot" Sizes="(max-width: 900px) 100vw, 34vw" />
+            <ThenPicture Shot="shot" Sizes="(max-width: 900px) 70vw, 34vw" />
           }
         </div>
         <ThenPicture Shot="subject.Pictures[^1]" Class="is-today" />

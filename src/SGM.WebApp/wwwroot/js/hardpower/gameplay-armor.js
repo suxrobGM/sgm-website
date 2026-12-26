@@ -1,4 +1,5 @@
 // The attacker follows the pointer around the tank and marks the side its shot reaches. See ArmorSection.razor.
+import { isStill } from "./still.js";
 
 const figure = document.querySelector("[data-armor]");
 const field = figure.querySelector("[data-field]");
@@ -58,7 +59,7 @@ function follow(event) {
 /** The attacker circles slowly until somebody takes it over. */
 function updatePatrol() {
   cancelAnimationFrame(patrol);
-  if (!visible || document.documentElement.dataset.motion === "off") return;
+  if (!visible || isStill()) return;
   let angle = Number(input.value);
   let last = performance.now();
   const drive = (now) => {

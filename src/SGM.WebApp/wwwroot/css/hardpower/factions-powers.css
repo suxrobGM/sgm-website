@@ -45,9 +45,15 @@
   transition: background-color 0.12s;
 }
 
+/* As large as the card, so that the focus brings the whole card into view. */
 .fc-power input {
   position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
   opacity: 0;
+  cursor: pointer;
 }
 
 .fc-power img {
@@ -87,8 +93,12 @@
   background: var(--coal);
 }
 
-.fc-rank:has(input:checked) > .fc-power:not(:has(input:checked), :hover) :is(img, strong, span) {
+.fc-rank:has(input:checked) > .fc-power:not(:has(input:checked), :hover) img {
   opacity: 0.35;
+}
+
+.fc-rank:has(input:checked) > .fc-power:not(:has(input:checked), :hover) :is(strong, span) {
+  opacity: 0.62;
 }
 
 .fc-power:has(input:focus-visible) {

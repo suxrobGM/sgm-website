@@ -10,10 +10,6 @@
   view-transition-name: hp-player;
 }
 
-.hp-player[hidden] {
-  display: none;
-}
-
 .hp-player-motion {
   display: grid;
   place-items: center;
@@ -80,18 +76,117 @@
 }
 
 .hp-player-now {
-  min-width: 9.5em;
+  display: flex;
+  align-items: center;
+  justify-content: end;
+  gap: 0.6em;
+  flex: none;
+  min-width: 11.5em;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
   color: var(--text);
   font: 600 1rem/1 var(--head);
-  text-align: right;
+  white-space: nowrap;
+}
+
+.hp-player-now:hover {
+  color: var(--bright);
+}
+
+.hp-player button:focus-visible {
+  outline-offset: -3px;
 }
 
 .hp-player-now.is-alert {
   color: var(--ember);
 }
 
-@media (max-width: 700px) {
+.hp-player-now .hp-icon {
+  width: 0.7em;
+  height: 0.7em;
+  rotate: 90deg;
+}
+
+.hp-player:has(.hp-chapters:popover-open) .hp-player-now .hp-icon {
+  rotate: -90deg;
+}
+
+/* The chapters by name, above the button that shows the current one. */
+.hp-chapters {
+  inset: auto 0 var(--bar) auto;
+  min-width: 17rem;
+  max-height: calc(100svh - var(--bar) - var(--nav));
+  margin: 0;
+  padding: 12px var(--edge) 12px 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: solid var(--line-strong);
+  border-width: 1px 0 0 1px;
+  background: var(--coal);
+}
+
+.hp-chapters a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding-left: 24px;
+  color: var(--text);
+  font: 600 1.0625rem/1.2 var(--head);
+  text-decoration: none;
+}
+
+.hp-chapters a:hover {
+  background: var(--plate);
+  color: var(--bright);
+}
+
+.hp-chapters a[aria-current] {
+  box-shadow: inset 3px 0 var(--ember);
+  color: var(--bright);
+}
+
+.hp-chapters a:focus-visible {
+  outline-offset: -3px;
+}
+
+/* The parts of the line are too narrow for a finger, so there it only shows the progress. */
+@media (max-width: 700px), (hover: none) {
   .hp-player-chapters {
+    visibility: hidden;
     pointer-events: none;
+  }
+
+  .hp-player-chapters > *::before {
+    visibility: visible;
+  }
+}
+
+@media (max-width: 700px) {
+  .hp-chapters {
+    left: 0;
+    width: auto;
+    padding-inline: calc(var(--edge) - 12px);
+    border-left: 0;
+    columns: 2;
+    column-gap: 0;
+  }
+
+  .hp-chapters a {
+    padding-left: 12px;
+    break-inside: avoid;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hp-chapters:popover-open {
+    animation: hp-unfold 0.2s cubic-bezier(0.2, 0, 0, 1);
+  }
+}
+
+@keyframes hp-unfold {
+  from {
+    clip-path: inset(100% 0 0);
   }
 }

@@ -57,7 +57,7 @@ public static class GameMedia
             "Generals and Company of Heroes."),
         new("Base and supplies",
             "Supply trucks carry crates from the fields to the base, and those supplies pay for everything. Buildings need power " +
-            "to run at full speed. The first fields run dry, and then the fight moves to the ones further out."),
+            "to run at full speed. The first fields run dry, and then the fight moves to the ones farther out."),
         new("Combat", null,
             "Infantry takes cover, gets pinned down and holds houses and trenches",
             "Shells land where they were aimed, so a moving tank can get out of the way",

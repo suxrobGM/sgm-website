@@ -1,7 +1,7 @@
 @* One slider moves the edge on all studio pictures. then-models.js also lets the pointer do it. *@
 <section id="models" class="hp-models" data-models>
   <div class="hp-models-head">
-    <HpHeading Title="The models" Lead="The older vehicles were plain boxes with few parts. Today's have hatches, mirrors, racks, tools and wear in the paint." />
+    <HpHeading Title="The models" Lead="The older vehicles had plain, boxy hulls. Today's have more hatches, mirrors, racks and tools." />
     <div class="hp-models-slider">
       <span aria-hidden="true">@GameThenAndNow.LaterVersion</span>
       <input type="range" min="0" max="100" value="50" aria-label="Edge between the older and today's studio pictures" />
@@ -13,7 +13,7 @@
     {
       <li class="hp-model">
         <img src="@Old(model)" alt="@($"{model.Name}, older studio picture")" width="400" height="400" loading="lazy" decoding="async" />
-        <img src="@($"images/hardpower/cards/{model.New}.webp")" alt="@($"{model.Name}, today's studio picture")" width="384" height="384" loading="lazy" decoding="async" />
+        <HpCard Name="@model.New" Alt="@($"{model.Name}, today's studio picture")" />
         <h3>@model.Name</h3>
       </li>
     }

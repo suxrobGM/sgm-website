@@ -1,7 +1,5 @@
 namespace SGM.WebApp.Data.HardPower;
 
-public sealed record GameFact(string Name, string Text);
-
 /// <param name="Clip">Name of a loop in video/hardpower.</param>
 /// <param name="Poster">Name of a picture in images/hardpower/shots that shows the same scene.</param>
 /// <param name="Link">Route and anchor of the page that says more.</param>
@@ -19,6 +17,29 @@ public static class GameStart
     public const string Description =
         "Hard Power is a classic base-building RTS set in modern war, for Windows PC. Supplies pay for a base and an army " +
         "of infantry, armor, artillery, aircraft and drones. Matches run from 1v1 to 4v4. In development.";
+
+    /// <summary>What search engines read about the game.</summary>
+    public static readonly Dictionary<string, object> StructuredData = new()
+    {
+        ["@context"] = "https://schema.org",
+        ["@type"] = "VideoGame",
+        ["name"] = "Hard Power",
+        ["description"] = Description,
+        ["url"] = $"{SiteLinks.Root}/{GameSite.Home}",
+        ["image"] = $"{SiteLinks.Root}/images/og/hardpower-home.jpg",
+        ["genre"] = "Real-time strategy",
+        ["gamePlatform"] = "Windows PC",
+        ["operatingSystem"] = "Windows",
+        ["applicationCategory"] = "GameApplication",
+        ["playMode"] = new[] { "SinglePlayer", "MultiPlayer", "CoOp" },
+        ["inLanguage"] = new[] { "en", "ru" },
+        ["publisher"] = new Dictionary<string, object>
+        {
+            ["@type"] = "Organization",
+            ["name"] = GameSite.Studio,
+            ["sameAs"] = new[] { GameSite.YouTube },
+        },
+    };
 
     public static readonly GameChapter[] Chapters =
     [
@@ -38,17 +59,17 @@ public static class GameStart
     [
         new("Matches", "1v1 to 4v4, and free-for-all for up to 8"),
         new("Opponents", "Players online or on a local network, and bots with five levels of difficulty"),
-        new("Nations", "United States and Russia, with four more planned"),
+        new("Factions", "United States and Russia, with four more planned"),
         new("Weather", "Clear, overcast, haze, rain, snow and night"),
         new("Maps", "A hand-made map of Eastern European farmland, and random maps"),
-        new("Replays", "Every match can be watched again"),
+        new("Replays", "Matches are saved on the host's PC and can be watched again"),
     ];
 
     public static readonly GameScene[] Scenes =
     [
         new("The base",
-            "A dozer puts up every building, and each site rises from a fence and a crane to a finished hall. Power plants " +
-            "keep the base running. When power runs short, the factories slow down and the radar goes blind.",
+            "Dozers put up every building. A site starts with a fence and a crane, and an enemy scout can see how much is done. " +
+            "When power runs short, factories slow down and radar goes blind.",
             "base", "base-building",
             "hardpower/gameplay#base", "Building and supplies"),
         new("Infantry",
@@ -62,8 +83,8 @@ public static class GameStart
             "armor", "abrams-column",
             "hardpower/gameplay#armor", "Tanks and vehicles"),
         new("Artillery",
-            "Howitzers and rocket launchers reach far past their own sight. A scout or a drone has to find the target, and " +
-            "without one the guns go blind.",
+            "Howitzers and rocket launchers reach far past their own sight, so a scout or a drone has to find the targets. " +
+            "Rockets can also be fired blind into the fog of war.",
             "artillery", "howitzers",
             "hardpower/gameplay#artillery", "Artillery and scouting"),
         new("Aircraft",
@@ -73,7 +94,7 @@ public static class GameStart
             "hardpower/gameplay#air", "Aircraft and air defense"),
         new("Support",
             "Destroying enemy forces earns points for support powers. There are five ranks, and each one offers two powers to " +
-            "pick from. One of them is a C-130J that drops paratroopers.",
+            "pick from. One of the American powers is a C-130J that drops paratroopers.",
             "airborne", "airborne-drop",
             "hardpower/gameplay#support", "Support powers"),
     ];
@@ -81,9 +102,9 @@ public static class GameStart
     /// <summary>What the drone finds on the picture of the Russian base.</summary>
     public static readonly GameSighting[] Sightings =
     [
-        new("Power House", "Powers the base. Without it the factories slow down.", 22, 45),
-        new("Headquarters", "Trains the dozers that put up every other building.", 33, 58),
-        new("Rail Depot", "Fills up the supply depots from a train.", 58, 34),
+        new("Power House", "Makes the power. Without it the factories slow down.", 22, 45),
+        new("Headquarters", "Builds the dozers that put up every other building.", 33, 58),
+        new("Rail Depot", "Brings in supplies that don't come from a field.", 58, 34),
         new("Tank Repair Plant", "Builds the vehicles and repairs the ones parked next to it.", 75, 58),
         new("Krona Shelter", "Holds a Yars missile. Without the shelter there is no launch.", 58, 80),
         new("Command Post", "Opens the way to tanks, artillery and drones.", 11, 74),

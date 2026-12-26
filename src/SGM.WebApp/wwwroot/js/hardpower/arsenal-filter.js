@@ -69,12 +69,13 @@ function showClass() {
 }
 
 function change() {
+  const isBelowTop = racks.getBoundingClientRect().top < 0;
   apply();
   showClass();
   writeAddress();
   armory.dispatchEvent(new Event("hp:filter"));
   // A shorter list must not leave the visitor below its end.
-  if (armory.getBoundingClientRect().top < 0) armory.scrollIntoView({ behavior: "instant" });
+  if (isBelowTop) racks.scrollIntoView({ behavior: "instant" });
 }
 
 form.addEventListener("input", change);

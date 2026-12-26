@@ -6,7 +6,7 @@
     @foreach (var feature in GameStatus.Works)
     {
       <article>
-        <HpShot Name="@feature.Shot" Alt="" />
+        <HpShot Name="@feature.Shot" Alt="" Sizes="70vw" />
         <h3>@feature.Name</h3>
         <p>@feature.Text</p>
       </article>
@@ -15,7 +15,7 @@
   <div class="hp-works-screen" aria-hidden="true">
     @foreach (var feature in GameStatus.Works)
     {
-      <HpShot Name="@feature.Shot" Alt="" Sizes="100vw" Class="@(feature == GameStatus.Works[0] ? "is-shown" : null)" />
+      <HpShot Name="@feature.Shot" Alt="" Class="@(feature == GameStatus.Works[0] ? "is-shown" : null)" />
     }
   </div>
 </section>

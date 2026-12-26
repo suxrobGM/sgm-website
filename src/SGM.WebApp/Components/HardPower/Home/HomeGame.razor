@@ -2,19 +2,10 @@
   <HpHeading Title="The game" Class="is-large" />
   <div class="hp-game-text">
     <p>
-      Hard Power brings back the classic base-building RTS in a modern war setting. Supply trucks carry crates from the
-      fields to the base, and those supplies pay for everything. The first fields run dry, and then the fight moves to the
-      ones further out.
+      A match begins with a Headquarters, a dozer and supply trucks. The trucks carry crates from the fields to the base,
+      and those supplies pay for everything. The first fields run dry, and then the fight moves to the ones farther out.
     </p>
-    <dl>
-      @foreach (var fact in GameStart.Facts)
-      {
-        <div>
-          <dt>@fact.Name</dt>
-          <dd>@fact.Text</dd>
-        </div>
-      }
-    </dl>
+    <HpFacts Facts="GameStart.Facts" />
   </div>
 </section>
 

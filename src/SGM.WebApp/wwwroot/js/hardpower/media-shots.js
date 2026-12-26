@@ -1,4 +1,5 @@
 // Filters the screenshots. The ones that stay move to their new places. See MediaShots.razor.
+import { isStill } from "./still.js";
 
 const section = document.querySelector("[data-shots]");
 const list = section.querySelector(".hp-shots-all");
@@ -17,7 +18,7 @@ function show(kind) {
   }
   list.scrollIntoView({ block: "start", behavior: "instant" });
 
-  if (document.documentElement.dataset.motion === "off") return;
+  if (isStill()) return;
   for (const shot of shots) {
     if (!shot.hidden) move(shot, before.get(shot));
   }

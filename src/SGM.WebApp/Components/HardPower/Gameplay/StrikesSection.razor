@@ -2,7 +2,7 @@
 <section id="strikes" class="gp-strikes">
   <div class="gp-strikes-head">
     <HpHeading Title="Nuclear strikes" />
-    <p>@GameplayStrikes.Lead</p>
+    <p class="gp-lead">@GameplayStrikes.Lead</p>
     <fieldset class="gp-strikes-rule">
       <legend>Nuclear strikes in this match</legend>
       <label><input type="radio" name="strikes" value="on" checked /> On</label>
@@ -29,22 +29,14 @@
 
   <div class="gp-strikes-facts">
     <div>
-      <h3>What stops a strike</h3>
-      <dl>
-        @foreach (var answer in GameplayStrikes.Answers)
-        {
-          <div>
-            <dt>@answer.Name</dt>
-            <dd>@answer.Text</dd>
-          </div>
-        }
-      </dl>
+      <h3 class="gp-sub">Answers to a strike</h3>
+      <HpFacts Facts="GameplayStrikes.Answers" />
     </div>
     <ul>
       @foreach (var site in GameplayStrikes.Sites)
       {
-        <li class="@(site.Card.StartsWith("usa/") ? "is-usa" : "is-russia")">
-          <img src="@($"images/hardpower/cards/{site.Card}.webp")" alt="" width="384" height="384" loading="lazy" />
+        <li class="@HpCard.Nation(site.Card)">
+          <HpCard Name="@site.Card" />
           <h4>@site.Name</h4>
           <p>@site.Text</p>
         </li>

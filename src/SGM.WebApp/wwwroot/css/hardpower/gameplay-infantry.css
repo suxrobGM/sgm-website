@@ -1,11 +1,3 @@
-.gp-infantry {
-  margin-top: var(--gap);
-}
-
-.gp-infantry h4 {
-  margin: 0;
-}
-
 .gp-infantry :is(p, dd) {
   text-wrap: pretty;
 }
@@ -29,22 +21,16 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgb(10 12 14 / 0.95), rgb(10 12 14 / 0.7) 30%, transparent 62%);
+  background: linear-gradient(to top, rgb(10 12 14 / 0.95), rgb(10 12 14 / 0.72) 32%, transparent 66%);
 }
 
 .gp-infantry-view .hp-heading {
   position: absolute;
   inset: auto var(--edge) 48px;
   z-index: 1;
-  display: grid;
-  grid-template-columns: auto minmax(0, 32rem);
-  align-items: end;
-  justify-content: space-between;
-  gap: 16px clamp(32px, 5vw, 96px);
 }
 
 .gp-infantry-view .hp-heading p {
-  margin: 0;
   color: var(--bright);
 }
 
@@ -63,10 +49,6 @@
   grid-template-columns: subgrid;
   align-items: end;
   padding-inline: var(--edge);
-}
-
-.gp-infantry h3 {
-  font-size: clamp(1.75rem, 2.6vw, 2.5rem);
 }
 
 .gp-fire-text p {
@@ -117,16 +99,16 @@
 
 .gp-fire-gun {
   position: absolute;
-  right: calc(var(--h) * -0.34);
+  right: calc(var(--h) * -0.54);
   bottom: calc(var(--h) * -0.02);
   z-index: 3;
-  width: calc(var(--h) * 1.8);
+  width: calc(var(--h) * 2.15);
   max-width: none;
 }
 
 .gp-fire-rounds {
   position: absolute;
-  inset: 0 calc(var(--h) * 1.28) 0 0;
+  inset: 0 calc(var(--h) * 1.4) 0 0;
   z-index: 1;
   display: none;
 }
@@ -205,12 +187,6 @@
   --fill: var(--ember);
 }
 
-.gp-fire-levels h4,
-.gp-cover dt {
-  color: var(--bright);
-  font: 700 1.375rem/1.3 var(--head);
-}
-
 .gp-fire-levels p {
   max-width: 24rem;
   color: var(--muted);
@@ -283,10 +259,6 @@
   appearance: none;
   background: linear-gradient(var(--line-strong), var(--line-strong)) 50% / 100% 3px no-repeat;
   cursor: ew-resize;
-}
-
-.gp-house input[hidden] {
-  display: none;
 }
 
 .gp-house input::-webkit-slider-thumb {
@@ -364,10 +336,6 @@
 }
 
 @media (max-width: 900px) {
-  .gp-infantry-view .hp-heading {
-    grid-template-columns: 1fr;
-  }
-
   .gp-house,
   .gp-cover {
     grid-template-columns: 1fr;

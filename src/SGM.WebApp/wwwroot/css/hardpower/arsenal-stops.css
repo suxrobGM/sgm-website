@@ -18,14 +18,6 @@
   min-width: 0;
 }
 
-.ar-side.is-usa {
-  --nation: var(--usa);
-}
-
-.ar-side.is-russia {
-  --nation: color-mix(in srgb, var(--russia), white 12%);
-}
-
 .ar-side legend {
   padding: 0 0 6px;
   color: var(--nation);
@@ -157,14 +149,6 @@
   stroke: none;
 }
 
-.ar-lines.is-usa {
-  --nation: var(--usa);
-}
-
-.ar-lines.is-russia {
-  --nation: color-mix(in srgb, var(--russia), white 12%);
-}
-
 @media (prefers-reduced-motion: no-preference) {
   .ar-lines path:not(.is-head) {
     animation: ar-draw 0.4s cubic-bezier(0.4, 0, 0.2, 1) backwards;
@@ -200,6 +184,10 @@
 
   .ar-side.is-russia legend {
     margin-left: 0;
+  }
+
+  .ar-tile span {
+    color: var(--text);
   }
 
   .ar-field {

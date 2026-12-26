@@ -30,7 +30,7 @@ public static class GameShots
         new("wheat-fire", "Soldiers run through a burning wheat field", "infantry", "battle"),
         new("bridge-crossing", "A column crosses a bridge under Apache helicopters", "vehicles", "aircraft"),
         new("javelin", "A soldier fires a Javelin missile", "infantry", "battle"),
-        new("patriot-night", "An air defense missile hits a helicopter over a Russian base", "aircraft", "bases", "vehicles", "night"),
+        new("pantsir-night", "An air defense missile hits a helicopter over a Russian base", "aircraft", "bases", "vehicles", "night"),
         new("base-at-sunrise", "A US base at sunrise with a Chinook over the field", "bases", "aircraft"),
         new("garrisoned-house", "Soldiers hold a house while a fire burns next to it", "infantry", "battle"),
 
@@ -46,7 +46,7 @@ public static class GameShots
         new("paratroopers", "Paratroopers land by a river", "infantry", "aircraft"),
         new("tank-at-dawn", "A T-90M at dawn with the sun behind it", "vehicles"),
 
-        new("battle-plan-map", "The same plan on the command map", "interface"),
+        new("battle-plan-map", "A battle plan on the command map", "interface"),
         new("battle-plan-ring", "The ring with the six marks of a battle plan", "interface", "vehicles", "infantry"),
         new("base-ready", "A finished base with a row of Abrams tanks", "interface", "bases", "vehicles"),
         new("air-defence", "An M-SHORAD shoots down a helicopter", "aircraft", "vehicles", "battle"),
@@ -54,7 +54,7 @@ public static class GameShots
         new("house-blast", "A house blows apart", "battle", "night"),
         new("f35-runway", "An F-35A on the runway in morning haze", "aircraft", "bases"),
         new("airborne-drop", "Paratroopers jump from a C-130J", "aircraft", "infantry"),
-        new("gunship-overhead", "An Apache helicopter seen from right below", "aircraft"),
+        new("gunship-overhead", "A Ka-52 helicopter seen from right below", "aircraft"),
         new("crater-rim", "A soldier at the rim of a crater after a nuclear strike", "infantry", "strikes"),
         new("missile-launch", "Soldiers watch a missile leave its shelter at night", "strikes", "infantry", "night"),
 
@@ -79,14 +79,15 @@ public static class GameShots
         new("abrams-factory", "An Abrams tank leaves the Vehicle Factory", "vehicles", "bases"),
         new("usa-patriot", "Two Patriot launchers in a wheat field", "vehicles"),
         new("ru-tanks", "T-90M tanks in a green field by a river", "vehicles"),
+        new("apache-over-village", "An Apache helicopter and an F-35A fly over a village", "aircraft", "battle"),
     ];
 
     /// <summary>Pictures on the start page.</summary>
-    public static readonly GameShot[] Start =
+    public static readonly GameShot[] Start = Array.ConvertAll(
     [
-        Find("night-battle"), Find("silos-fall"), Find("ka52"), Find("base-building"), Find("wheat-fire"), Find("patriot-night"),
-        Find("tank-attack"), Find("drone-dive"), Find("javelin"), Find("strategic-strike"), Find("jets-over-roofs"), Find("bridge-crossing"),
-    ];
+        "night-battle", "silos-fall", "ka52", "base-building", "wheat-fire", "pantsir-night",
+        "tank-attack", "drone-dive", "javelin", "strategic-strike", "jets-over-roofs", "bridge-crossing",
+    ], Find);
 
     public static GameShot Find(string name) => All.First(shot => shot.Name == name);
 }

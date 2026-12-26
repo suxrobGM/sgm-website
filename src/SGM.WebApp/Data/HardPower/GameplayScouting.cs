@@ -15,20 +15,21 @@ public sealed record Sensor(string Name, string Text, params string[] Cards);
 /// <summary>Texts and cross-section of the section about scouting on the gameplay page.</summary>
 public static class GameplayScouting
 {
-    public const string Lead =
-        "Units and buildings stay hidden until somebody on the same side sees them.";
+    public const string Lead = "Fog of war hides every enemy that no unit or building of the team can see.";
 
     public const string GroundTitle = "What a scout sees";
 
     public const string GroundText =
-        "Hills, woods and houses block the view, and a scout on high ground sees farther. Mortars and howitzers reach far past " +
-        "their own sight, so somebody else has to find the target.";
+        "Hills, woods and houses block the view, and a scout on high ground sees farther. The two mortars fire at " +
+        "every target the scout finds.";
 
     public const string CarIdle = "Nothing in sight. The mortars wait for a target.";
-    public const string DroneIdle = "Nothing in sight. The drone looks down over hills and houses, but not far.";
+    public const string DroneIdle = "Nothing in sight. The drone looks down over hills and houses.";
 
     public const string DroneJammed =
         "The EW Station jams the drone and sends it home. Behind the dotted line only the scout car can look.";
+
+    public const string Hit = "The mortars have hit it. They wait for the next target.";
 
     public const string AllFound = "Every target is found and hit.";
 

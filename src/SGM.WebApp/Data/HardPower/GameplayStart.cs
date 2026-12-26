@@ -47,11 +47,11 @@ public static class GameplayStart
     public static readonly MatchStage[] Stages =
     [
         new("First trucks",
-            "Each side starts with a Headquarters, a dozer and supply trucks. The trucks drive to the nearest supply field, and " +
+            "Each player starts with a Headquarters, a dozer and supply trucks. The trucks drive to the nearest supply field, and " +
             "the dozer puts up a power plant and the barracks. Fog of war covers the rest of the map.",
             "usa-base-wide"),
         new("First fights",
-            "A vehicle factory follows, and more trucks go to a second field. Squads and scout cars meet over the next " +
+            "A vehicle factory follows, and more trucks go to a second field. Squads and scout cars fight over the next " +
             "fields and fuel depots.",
             "sandbag-firefight"),
         new("Captured points",
@@ -80,8 +80,8 @@ public static class GameplayStart
         new("Supplies",
         [
             new("First supply fields", 0, 19),
-            new("Fields further out, fuel depots", 6, 28),
-            new("US supply drops, Russian rail depot", 13, 28),
+            new("Fields farther out, fuel depots", 6, 28),
+            new("US supply drops, Russian Rail Depot", 13, 28),
         ]),
         new("Buildings",
         [

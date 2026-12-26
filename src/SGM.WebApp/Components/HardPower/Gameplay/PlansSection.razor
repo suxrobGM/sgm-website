@@ -10,14 +10,6 @@
          srcset="images/hardpower/gameplay/command-map-800.webp 800w, images/hardpower/gameplay/command-map.webp 1600w"
          sizes="(max-width: 1000px) 100vw, 50vw" width="1600" height="1600" loading="lazy" decoding="async"
          alt="The same plan on the command map, with the front line, the bases of eight players and the points to capture" />
-    <dl>
-      @foreach (var fact in GameplayPlans.Facts)
-      {
-        <div>
-          <dt>@fact.Name</dt>
-          <dd>@fact.Text</dd>
-        </div>
-      }
-    </dl>
+    <HpFacts Facts="GameplayPlans.Facts" />
   </div>
 </section>

@@ -14,6 +14,7 @@
 }
 
 .fc-roster a {
+  position: relative;
   display: block;
   text-decoration: none;
 }
@@ -28,6 +29,19 @@
 
 .fc-roster a:is(:hover, :focus-visible) img {
   filter: brightness(1.2);
+}
+
+/* The pictures would cover an outline, so the ring lies over them. */
+.fc-roster a:focus-visible {
+  outline: none;
+}
+
+.fc-roster a:focus-visible::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  z-index: 1;
+  border: 3px solid var(--bright);
 }
 
 .fc-roster strong {

@@ -1,14 +1,19 @@
 namespace SGM.WebApp.Data.HardPower;
 
 /// <param name="Slug">Name of the flag picture and of the anchor on the factions page.</param>
-public sealed record GameFaction(string Name, string Slug, string Text)
+public record GameFaction(string Name, string Slug, string Text)
 {
     public string Flag => $"images/hardpower/icons/flag-{Slug}.webp";
     public string Link => $"hardpower/factions#{Slug}";
 }
 
 /// <param name="Shot">Name of a picture in images/hardpower/shots.</param>
-public sealed record PlayableFaction(string Name, string Slug, string Text, string Shot, string Strong, string Weak);
+public sealed record PlayableFaction(string Name, string Slug, string Text, string Shot, string Strong, string Weak)
+    : GameFaction(Name, Slug, Text)
+{
+    /// <summary>The name in the middle of a sentence.</summary>
+    public string InText => Slug == "usa" ? "the United States" : Name;
+}
 
 public static class GameFactions
 {
@@ -16,7 +21,7 @@ public static class GameFactions
         "United States", "usa",
         "Sees far and hits from a distance, with a small and expensive army.",
         "abrams-column",
-        "Radar, stealth jets and precise rockets",
+        "Radar, stealth jets and long-range rockets",
         "Every loss is expensive, and the base needs a lot of power");
 
     public static readonly PlayableFaction Russia = new(

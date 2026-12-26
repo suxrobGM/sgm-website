@@ -6,12 +6,12 @@
       @foreach (var rule in GameplayFront.Rules)
       {
         <div>
-          <dt><img src="@($"images/hardpower/cards/neutral/{rule.Icon}.webp")" alt="" width="384" height="384" loading="lazy" />@rule.Name</dt>
+          <dt><HpCard Name="@($"neutral/{rule.Icon}")" />@rule.Name</dt>
           <dd>@rule.Text</dd>
         </div>
       }
     </dl>
-    <p class="gp-front-hint">The blue units can be moved with the mouse, a finger or the arrow keys.</p>
+    <p id="front-hint" class="gp-front-hint">The blue units can be moved with the mouse, a finger or the arrow keys.</p>
   </div>
   <FrontMap />
 
@@ -20,7 +20,7 @@
     @foreach (var point in GameplayFront.Strategic)
     {
       <li>
-        <img src="@($"images/hardpower/cards/neutral/{point.Badge}.webp")" alt="" width="384" height="384" loading="lazy" decoding="async" />
+        <HpCard Name="@($"neutral/{point.Badge}")" />
         <h4>@point.Name</h4>
         <p>@point.Text</p>
         <p>@point.WeakSpot</p>
@@ -28,7 +28,7 @@
     }
   </ul>
 
-  <div class="gp-village-text">
+  <div class="gp-row">
     <h3 class="gp-sub">Neutral buildings</h3>
     <p>@GameplayFront.BuildingsText</p>
   </div>
@@ -36,7 +36,7 @@
     @foreach (var building in GameplayFront.Buildings)
     {
       <li>
-        <img src="@($"images/hardpower/cards/neutral/{building.Card}.webp")" alt="" width="384" height="384" loading="lazy" decoding="async" />
+        <HpCard Name="@($"neutral/{building.Card}")" />
         <span>@building.Name</span>
       </li>
     }

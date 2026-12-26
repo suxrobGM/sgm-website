@@ -148,6 +148,22 @@
   }
 }
 
+/* Without the numbers all of them fit in one row. A mouse could not push it sideways. */
+@media (min-width: 900px) and (max-width: 1199px) {
+  .ar-classes {
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .ar-classes span {
+    font-size: 2.05vw;
+  }
+
+  .ar-classes small {
+    display: none;
+  }
+}
+
 @media (max-width: 899px) {
   .ar-find {
     margin-top: 8px;

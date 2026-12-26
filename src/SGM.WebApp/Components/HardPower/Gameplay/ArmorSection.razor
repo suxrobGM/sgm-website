@@ -1,8 +1,8 @@
 @* Texts: Data/HardPower/GameplayArmor.cs. gameplay-armor.js drives the attacker around the Abrams and lights up the side it hits. *@
 <section id="armor" class="gp-armor">
-  <HpHeading Title="Armor" Lead="@GameplayArmor.Lead" Class="is-large" />
+  <HpHeading Title="Armor" Lead="@GameplayArmor.Lead" Class="is-large gp-head" />
 
-  <div class="gp-armor-figure" data-armor data-side="side">
+  <div data-armor data-side="side">
     <div class="gp-armor-field" data-field>
       <div class="gp-armor-tank">
         <img src="@Tank" alt="An M1A2 Abrams from above" width="526" height="1400" loading="lazy" />
@@ -16,6 +16,7 @@
       <input type="range" min="-180" max="180" value="-52" step="4" hidden
              aria-label="Direction the shot comes from, in degrees from the front" />
     </div>
+    <p class="gp-armor-hint">@GameplayArmor.Hint</p>
     <dl class="gp-armor-sides">
       @foreach (var side in GameplayArmor.Sides)
       {
@@ -29,15 +30,7 @@
 
   <div class="gp-armor-facts">
     <HpShot Name="tank-explosion" />
-    <dl>
-      @foreach (var fact in GameplayArmor.Facts)
-      {
-        <div>
-          <dt>@fact.Name</dt>
-          <dd>@fact.Text</dd>
-        </div>
-      }
-    </dl>
+    <HpFacts Facts="GameplayArmor.Facts" />
   </div>
 </section>
 

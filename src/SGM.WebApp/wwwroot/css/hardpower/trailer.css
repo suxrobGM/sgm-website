@@ -16,8 +16,16 @@
   object-fit: cover;
 }
 
+/* The ring lies on the picture, which is drawn over an outline while it moves. */
 .hp-trailer > a:focus-visible {
-  outline-offset: -8px;
+  outline: none;
+}
+
+.hp-trailer > a:focus-visible::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 4px solid var(--bright);
 }
 
 /* Stands below the logo in the picture and is as wide as it. */
@@ -75,13 +83,13 @@
     .hp-trailer.is-opening {
       animation: hp-open linear both;
       animation-timeline: view();
-      animation-range: entry 10% cover 50%;
+      animation-range: entry 10% entry 80%;
     }
 
     .hp-trailer.is-opening img {
       animation: hp-pull-back linear both;
       animation-timeline: view();
-      animation-range: entry 10% cover 50%;
+      animation-range: entry 10% entry 80%;
     }
   }
 }

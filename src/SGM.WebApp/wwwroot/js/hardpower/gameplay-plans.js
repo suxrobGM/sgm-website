@@ -2,6 +2,7 @@
 // A finger taps instead. See PlansMap.razor.
 import { createBots } from "./gameplay-plans-bots.js";
 import { drawShape } from "./gameplay-plans-shapes.js";
+import { isStill } from "./still.js";
 
 const RING_EDGE = 126;
 const DEAD_ZONE = 26;
@@ -27,8 +28,7 @@ const types = [...root.querySelectorAll("button[data-mark]")].map((button) => ({
   to: toPoint(button.dataset.to),
 }));
 
-const isStill = () => document.documentElement.dataset.motion === "off";
-const bots = createBots(svg, isStill);
+const bots = createBots(svg);
 
 /** Marks on the map, oldest first. */
 let marks = [];
@@ -285,7 +285,9 @@ new IntersectionObserver(
   },
 ).observe(svg);
 
-// The first example runs without a click, so that the map shows what it is for.
+// The first example runs without a click, so that the map shows what it is for. It is not read out.
+answer.ariaLive = "off";
+root.addEventListener("click", () => (answer.ariaLive = "polite"), { once: true, capture: true });
 new IntersectionObserver(
   ([entry], observer) => {
     if (!entry.isIntersecting) return;

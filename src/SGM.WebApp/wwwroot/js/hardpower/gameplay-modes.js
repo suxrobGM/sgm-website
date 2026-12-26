@@ -1,4 +1,5 @@
 // Goes through the weathers until somebody picks one. See ModesSection.razor.
+import { isStill } from "./still.js";
 
 const view = document.querySelector("[data-weather]");
 const inputs = [...view.querySelectorAll("input")];
@@ -19,7 +20,7 @@ async function next() {
 function update() {
   clearInterval(timer);
   timer = 0;
-  if (visible && document.documentElement.dataset.motion !== "off") timer = setInterval(next, 3000);
+  if (visible && !isStill()) timer = setInterval(next, 3000);
 }
 
 function stop() {

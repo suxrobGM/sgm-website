@@ -1,6 +1,7 @@
 // The front line map. Infantry and captured points take the ground around them, a tank only keeps the enemy from taking the
 // ground it stands on, and a truck does nothing. See FrontMap.razor.
 import { createGround } from "./gameplay-front-ground.js";
+import { isStill } from "./still.js";
 
 const REACH = { infantry: 13, tank: 8, truck: 0, point: 7 };
 /** Height of the map, when its width is 100. */
@@ -35,14 +36,13 @@ let tour = [...TOUR];
 let inView = false;
 let frame = 0;
 let last = 0;
+let speech = 0;
 
 function placeOf(element) {
   const x = Number(element.style.getPropertyValue("--x"));
   const y = (Number(element.style.getPropertyValue("--y")) * HEIGHT) / 100;
   return { x, y };
 }
-
-const isStill = () => document.documentElement.dataset.motion === "off";
 
 function holders() {
   const held = points.filter((point) => point.side !== "").map((point) => ({ ...point, blue: point.side === "usa", reach: REACH.point }));
@@ -144,6 +144,9 @@ function makeMovable(unit) {
     if (!way) return;
     event.preventDefault();
     move(unit, unit.x + way[0] * KEY_STEP, unit.y + way[1] * KEY_STEP);
+    // Who moves a unit with the keys may not see the map.
+    clearTimeout(speech);
+    speech = setTimeout(() => (map.querySelector("[data-said]").textContent = `United States ${ground.draw()}%`), 900);
   });
 }
 

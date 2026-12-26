@@ -38,27 +38,6 @@
   padding: 20px var(--edge);
 }
 
-.hp-media-head ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 clamp(20px, 2.6vw, 44px);
-}
-
-.hp-media-head a {
-  display: flex;
-  align-items: center;
-  min-height: 44px;
-  color: var(--bright);
-  font: 600 1.0625rem/1.2 var(--head);
-  text-decoration: underline 1px var(--muted);
-  text-underline-offset: 0.35em;
-}
-
-.hp-media-head a:hover {
-  text-decoration-color: var(--bright);
-  text-decoration-thickness: 2px;
-}
-
 @media (max-width: 900px) {
   .hp-media-top .hp-trailer,
   .hp-media-top .hp-trailer:has(iframe) {
@@ -73,7 +52,6 @@
   }
 
   .hp-media-head ul {
-    gap: 0 28px;
     margin-top: 12px;
   }
 }

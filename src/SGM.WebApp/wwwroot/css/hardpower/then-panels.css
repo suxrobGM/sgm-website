@@ -92,6 +92,13 @@
   z-index: 0;
 }
 
+/* The narrow panels are as wide as a short label here. */
+@media (min-width: 701px) and (max-width: 900px) {
+  .hp-panels .hp-label {
+    font: 600 0.9375rem/1.5 var(--head);
+  }
+}
+
 @media (max-width: 700px) {
   .hp-then-opening .hp-heading p {
     max-width: none;

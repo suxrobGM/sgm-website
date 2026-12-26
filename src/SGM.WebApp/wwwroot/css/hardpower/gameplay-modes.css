@@ -1,19 +1,9 @@
-.gp-modes h3 {
-  font-size: clamp(1.75rem, 2.6vw, 2.5rem);
-}
-
 .gp-modes :is(p, dd) {
   text-wrap: pretty;
 }
 
-.gp-modes h4 {
-  margin: 0;
-  color: var(--bright);
-  font: 700 1.1875rem/1.3 var(--head);
-}
-
 .gp-modes-head {
-  padding: 0 var(--edge) calc(var(--gap) * 0.5);
+  padding: var(--start) var(--edge) 64px;
 }
 
 .gp-modes-head dl {
@@ -125,20 +115,6 @@
   padding: var(--gap) var(--edge) 0;
 }
 
-.gp-map-list > div,
-.gp-bots-text {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-  align-items: baseline;
-  gap: 12px clamp(32px, 4vw, 72px);
-}
-
-.gp-map-list > div p,
-.gp-bots-text p {
-  max-width: 46rem;
-  font-size: 1.1875rem;
-}
-
 .gp-map-list ul {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -151,11 +127,11 @@
 }
 
 .gp-map-list h4 {
-  margin: 0.9rem 0 0 1.25rem;
+  margin: 0.9rem 1.25rem 0.4rem;
 }
 
 .gp-map-list li p {
-  margin-left: 1.25rem;
+  margin-inline: 1.25rem;
   font-size: 1rem;
   line-height: 1.45;
 }
@@ -171,7 +147,7 @@
   padding: var(--gap) var(--edge);
 }
 
-.gp-bots-text,
+.gp-bots > .gp-row,
 .gp-levels {
   grid-column: 1 / -1;
 }
@@ -220,6 +196,7 @@
 }
 
 .gp-levels h4 {
+  margin: 0;
   font: 900 clamp(1.75rem, 3.6vw, 3.75rem) / 0.9 var(--display);
   text-transform: uppercase;
 }
@@ -232,21 +209,10 @@
   line-height: 1.45;
 }
 
-.gp-levels li:not(:has(p)) {
-  padding-bottom: 4.4rem;
-}
-
 .gp-plans-of h4 {
+  margin: 0;
   padding-bottom: 10px;
   border-bottom: 3px solid var(--nation);
-}
-
-.gp-plans-of.is-usa {
-  --nation: var(--usa);
-}
-
-.gp-plans-of.is-russia {
-  --nation: var(--russia);
 }
 
 .gp-plans-of li {
@@ -290,12 +256,6 @@
   gap: 36px clamp(24px, 4vw, 72px);
 }
 
-.gp-modes-facts dt {
-  margin-bottom: 0.3rem;
-  color: var(--bright);
-  font: 700 1.375rem/1.3 var(--head);
-}
-
 @media (max-width: 1200px) {
   .gp-modes-facts::after {
     background: linear-gradient(to bottom, var(--black), rgb(10 12 14 / 0.88) 52%, transparent 84%);
@@ -308,8 +268,6 @@
     align-content: center;
   }
 
-  .gp-map-list > div,
-  .gp-bots-text,
   .gp-bots {
     grid-template-columns: 1fr;
   }
@@ -380,13 +338,16 @@
     margin-left: var(--edge);
   }
 
+  .gp-map-list h4 {
+    font-size: 1.125rem;
+  }
+
   .gp-levels {
     grid-template-columns: 1fr;
     gap: 14px;
   }
 
-  .gp-levels li,
-  .gp-levels li:not(:has(p)) {
+  .gp-levels li {
     padding: 0 0 0 18px;
     border-left: calc(4px + var(--step, 0) * 7px) solid var(--line-strong);
   }

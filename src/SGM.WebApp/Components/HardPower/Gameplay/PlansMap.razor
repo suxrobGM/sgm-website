@@ -1,14 +1,16 @@
 @* A map to draw a battle plan on. gameplay-plans.js opens the ring and draws, gameplay-plans-bots.js lets the bots answer. *@
-@inject StaticAssetVersion AssetVersion
 
 <div class="gp-planner" data-planner>
-  <div class="gp-planner-text">
+  <div class="gp-planner-text gp-row">
     <h3 class="gp-sub">Draw a plan</h3>
     <p class="is-mouse">@GameplayPlans.TryText</p>
     <p class="is-touch">@GameplayPlans.TouchText</p>
   </div>
 
   <div class="gp-planner-map">
+    <img src="images/hardpower/gameplay/plan-map.webp"
+         srcset="images/hardpower/gameplay/plan-map-800.webp 800w, images/hardpower/gameplay/plan-map.webp 1600w" sizes="100vw"
+         alt="" width="1600" height="800" loading="lazy" decoding="async" />
     <svg viewBox="0 0 1600 800" preserveAspectRatio="xMidYMid slice" role="img"
          aria-label="A map with a river, two allied bots south of it and the enemy north of it">
       <defs>
@@ -20,14 +22,13 @@
           <path d="M0 4.5H9" />
         </pattern>
       </defs>
-      <image href="@AssetVersion.Url("images/hardpower/gameplay/plan-map.webp")" y="-100" width="1600" height="1000" />
       <g data-marks></g>
       @foreach (var unit in GameplayPlans.Units)
       {
         <g class="gp-plan-unit is-@unit.Side" data-side="@unit.Side" data-kind="@unit.Kind" transform="translate(@unit.X @unit.Y)">
           <g>
             <path d="@(unit.Side == "enemy" ? Octagon : Plate)" />
-            <image href="@Picture(unit.Icon)" x="-14" y="-14" width="28" height="28" />
+            <image href="@HpCard.Path($"neutral/{unit.Icon}")" x="-14" y="-14" width="28" height="28" />
           </g>
         </g>
       }
@@ -62,7 +63,7 @@
       <li>
         <button type="button" data-mark="@mark.Id" data-shape="@mark.Shape" data-answer="@mark.Answer"
                 data-from="@mark.From.X @mark.From.Y" data-to="@mark.To.X @mark.To.Y">
-          <img src="@Badge(mark.Id)" alt="" width="384" height="384" loading="lazy" decoding="async" />
+          <HpCard Name="@($"neutral/plan_{mark.Id}")" />
           <strong>@mark.Name</strong>
           <span>@mark.Text</span>
         </button>
@@ -77,9 +78,7 @@
   private const string Octagon = "M-8-20H8L20-8V8L8 20H-8L-20 8V-8Z";
   private const int RingRadius = 92;
 
-  private static string Picture(string name) => $"images/hardpower/cards/neutral/{name}.webp";
-
-  private static string Badge(string name) => Picture($"plan_{name}");
+  private static string Badge(string name) => HpCard.Path($"neutral/plan_{name}");
 
   /// <summary>Clockwise from the top, as in the game.</summary>
   private static string Around(int i)

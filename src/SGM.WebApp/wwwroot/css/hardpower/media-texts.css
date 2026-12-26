@@ -63,7 +63,7 @@
 .hp-texts th {
   width: 9rem;
   color: var(--muted);
-  font: 500 0.875rem/1.95 var(--mono);
+  font: 500 0.9375rem/1.95 var(--mono);
 }
 
 .hp-texts-long h4 {

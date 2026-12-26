@@ -64,10 +64,6 @@
   padding: 20px var(--edge) 0;
 }
 
-.hp-gallery-steps[hidden] {
-  display: none;
-}
-
 .hp-viewer {
   width: 100%;
   max-width: none;
@@ -96,6 +92,7 @@
 
 .hp-viewer-reel li {
   flex: 0 0 100%;
+  min-width: 0;
   scroll-snap-align: center;
   scroll-snap-stop: always;
 }
@@ -130,7 +127,7 @@
 .hp-viewer-count {
   margin-right: 12px;
   color: var(--muted);
-  font: 500 0.875rem/1 var(--mono);
+  font: 500 0.9375rem/1 var(--mono);
   white-space: nowrap;
 }
 

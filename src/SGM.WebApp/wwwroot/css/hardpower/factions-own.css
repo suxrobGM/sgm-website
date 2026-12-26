@@ -14,6 +14,7 @@
 }
 
 .fc-own a {
+  position: relative;
   display: block;
   text-decoration: none;
 }
@@ -27,6 +28,19 @@
 
 .fc-own a:is(:hover, :focus-visible) img {
   filter: brightness(1.2);
+}
+
+/* The pictures would cover an outline, so the ring lies over them. */
+.fc-own a:focus-visible {
+  outline: none;
+}
+
+.fc-own a:focus-visible::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  z-index: 1;
+  border: 3px solid var(--bright);
 }
 
 .fc-own strong {

@@ -3,17 +3,8 @@
   <div class="hp-side-text">
     <h3>@Faction.Name</h3>
     <p>@Faction.Text</p>
-    <dl>
-      <div>
-        <dt>Strong</dt>
-        <dd>@Faction.Strong</dd>
-      </div>
-      <div>
-        <dt>Weak</dt>
-        <dd>@Faction.Weak</dd>
-      </div>
-    </dl>
-    <HpLink Href="@($"hardpower/factions#{Faction.Slug}")" Text="@($"More about {(Faction.Slug == "usa" ? "the United States" : Faction.Name)}")" />
+    <HpFacts Facts="@([new("Strong", Faction.Strong), new("Weak", Faction.Weak)])" />
+    <HpLink Href="@Faction.Link" Text="@($"More about {Faction.InText}")" />
   </div>
 </article>
 

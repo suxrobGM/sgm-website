@@ -6,6 +6,10 @@
   background: var(--black);
 }
 
+.hp-footer-logo {
+  place-self: start;
+}
+
 .hp-footer-logo img {
   width: 220px;
 }

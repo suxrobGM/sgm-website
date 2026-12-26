@@ -17,14 +17,6 @@
   border-top: 3px solid var(--nation);
 }
 
-.hp-unit.is-usa {
-  --nation: var(--usa);
-}
-
-.hp-unit.is-russia {
-  --nation: var(--russia);
-}
-
 .hp-unit .hp-label {
   margin-left: -0.6em;
   background: none;

@@ -1,15 +1,15 @@
 <div class="fc-own">
-  <h3>Only @Story.InText has</h3>
+  <h3>Only @Story.Faction.InText has</h3>
   <ul>
     @foreach (var own in Story.Own)
     {
       var entry = GameArsenal.Find(own.Entry);
       <li>
         <a href="@entry.Link">
-          <img src="@entry.Picture" alt="@entry.Name" width="512" height="512" loading="lazy" decoding="async" />
+          <HpEntryPicture Entry="entry" Alt="@entry.Name" />
           <strong>@own.Name</strong>
         </a>
-        <p>@own.Text</p>
+        <p>@GameText.KeepNames(own.Text)</p>
       </li>
     }
   </ul>

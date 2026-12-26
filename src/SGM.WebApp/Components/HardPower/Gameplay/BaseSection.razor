@@ -1,22 +1,7 @@
 <section id="base" class="gp-base">
-  <div class="gp-base-top">
-    <HpHeading Title="Base and supplies" />
-    <p>@GameplayBase.Lead</p>
-  </div>
+  <HpHeading Title="Base and supplies" Lead="@GameplayBase.Lead" Class="gp-head" />
 
-  @* compare.js moves the edge between the two pictures. *@
-  <figure class="hp-compare" data-compare>
-    <div class="hp-compare-old">
-      <HpShot Name="base-building" />
-      <HpLabel Text="Under construction" />
-    </div>
-    <div class="hp-compare-new">
-      <HpShot Name="base-ready" />
-      <HpLabel Text="Finished" />
-    </div>
-    <input type="range" min="0" max="100" value="50" aria-label="Edge between the base under construction and the finished one" />
-    <span class="hp-compare-edge" aria-hidden="true"></span>
-  </figure>
+  <HpCompare Old="@GameShots.Find("base-building")" OldLabel="Under construction" New="@GameShots.Find("base-ready")" NewLabel="Finished" />
   <p class="gp-base-note">@GameplayBase.SliderText</p>
 
   <h3 class="gp-sub">Where supplies come from</h3>
@@ -32,7 +17,7 @@
       @foreach (var source in GameplayBase.Sources)
       {
         <tr>
-          <td><img src="@($"images/hardpower/cards/{source.Card}.webp")" alt="" width="384" height="384" loading="lazy" decoding="async" /></td>
+          <td><HpCard Name="@source.Card" /></td>
           <th scope="row">@source.Name</th>
           <td>@source.Text</td>
           <td>@source.WeakSpot</td>

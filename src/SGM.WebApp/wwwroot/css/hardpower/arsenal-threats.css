@@ -9,7 +9,7 @@
 
 .ar-threats dl > div {
   display: grid;
-  grid-template-columns: minmax(12rem, 1fr) 3.4fr;
+  grid-template-columns: minmax(10rem, 1fr) minmax(0, 3.4fr);
   gap: 4px clamp(20px, 3vw, 48px);
   align-items: center;
   padding: 10px 0 14px;
@@ -23,7 +23,7 @@
 
 .ar-threats dd {
   display: grid;
-  grid-template-columns: minmax(12rem, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   gap: 8px 32px;
 }
@@ -34,13 +34,14 @@
 }
 
 .ar-threats li {
-  width: clamp(72px, 6vw, 104px);
+  width: clamp(72px, 6vw, 6.5rem);
 }
 
 .ar-threats li a {
+  position: relative;
   display: block;
   color: var(--muted);
-  font: 600 0.8125rem/1.2 var(--head);
+  font: 600 0.9375rem/1.2 var(--head);
   text-decoration: none;
 }
 
@@ -54,7 +55,8 @@
 
 .ar-threats li span {
   display: block;
-  padding: 0 4px;
+  padding: 0 2px;
+  text-wrap: balance;
 }
 
 .ar-threats li a:is(:hover, :focus-visible) {
@@ -65,7 +67,20 @@
   filter: brightness(1.2);
 }
 
-@media (max-width: 1100px) {
+/* The pictures would cover an outline, so the ring lies over them. */
+.ar-threats li a:focus-visible {
+  outline: none;
+}
+
+.ar-threats li a:focus-visible::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  z-index: 1;
+  border: 3px solid var(--bright);
+}
+
+@media (max-width: 1200px) {
   .ar-threats dl > div {
     grid-template-columns: 1fr;
     padding: 16px 0 12px;

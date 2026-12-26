@@ -46,7 +46,6 @@
 }
 
 .fc-answer {
-  --nation: var(--usa);
   display: none;
   align-content: start;
   min-height: 430px;
@@ -57,7 +56,6 @@
 }
 
 .fc-answer.is-russia {
-  --nation: color-mix(in srgb, var(--russia), white 20%);
   grid-area: 1 / 3 / -1 / 3;
 }
 
@@ -108,11 +106,24 @@
   aspect-ratio: 3 / 2;
 }
 
+/* Keeps the name readable where it lies on a bright wing. */
+.fc-answer a::after {
+  content: "";
+  position: absolute;
+  inset: 55% 0 0;
+  background: linear-gradient(to top, rgb(10 12 14 / 0.8) 25%, transparent);
+}
+
 .fc-answer li strong {
   position: absolute;
   inset: auto 0 6px 6px;
+  z-index: 1;
   color: var(--bright);
   font: 600 1rem/1.2 var(--head);
+}
+
+.fc-answer a:focus-visible {
+  z-index: 1;
 }
 
 .fc-answer a:hover strong {
