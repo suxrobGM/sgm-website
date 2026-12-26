@@ -81,32 +81,6 @@
   font-size: 1.75rem;
 }
 
-.hp-models-same {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px 40px;
-  margin-top: 20px;
-}
-
-.hp-models-same ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px 32px;
-}
-
-.hp-models-same li {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  color: var(--bright);
-  font: 600 1rem/1.2 var(--head);
-}
-
-.hp-models-same img {
-  width: 64px;
-}
-
 @media (max-width: 1000px) {
   .hp-models-all {
     grid-template-columns: repeat(4, 1fr);

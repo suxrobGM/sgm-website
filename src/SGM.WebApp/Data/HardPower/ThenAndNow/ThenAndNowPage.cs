@@ -24,8 +24,8 @@ public static class ThenAndNowPage
     {
         Title = "Then and now | Hard Power",
         Description =
-            "Old and new pictures and trailers of Hard Power side by side: the same places, the same units, the interface, " +
-            "the trailers and the logos.",
+            "Old and new pictures and trailers of Hard Power side by side: the same places, the same units, the interface " +
+            "and the trailers.",
         ImageAlt = "An old and a new picture of the Bradley side by side",
         Shot = "usa-ifv",
         Chapters =
@@ -36,49 +36,39 @@ public static class ThenAndNowPage
             new("subjects", "Side by side"),
             new("interface", "Interface"),
             new("trailers", "Trailers"),
-            new("logos", "Logos"),
-            new("older", "All older pictures"),
         ],
     };
 
     public const string FirstVersion = "First pictures";
     public const string LaterVersion = "Later pictures";
     public const string TodayVersion = "Today";
+    public const string TeaserVersion = "Previous version teasers";
 
-    /// <summary>Every older picture. The lists below take theirs from here.</summary>
-    public static readonly GameShot[] Older =
+    /// <summary>The older pictures that the lists below show.</summary>
+    private static readonly GameShot[] Older =
     [
         .. Archive("archive/first", FirstVersion,
         [
             new("usa-abrams", "Abrams tanks on a village road"),
             new("usa-ifv", "Two Bradley fighting vehicles by a river"),
             new("usa-infantry", "Rifle squads in front of the US Headquarters"),
-            new("usa-base-wide", "A US base seen from the air"),
-            new("usa-base-play", "A US base from above"),
-            new("ru-base-wide", "A Russian base seen from the air"),
             new("ru-hq", "The Tank Repair Plant with three T-90M tanks"),
-            new("ru-krona", "The Krona Shelter behind a chimney"),
             new("ru-tanks", "T-90M tanks and a wreck on plowed soil"),
             new("ru-iskander", "Two Iskander-M launchers in front of a sunflower field"),
             new("poster-firepower", "HIMARS launchers raise their rockets in a mown field"),
             new("poster-strike", "A brown cloud over a base"),
-            new("hero", "The first title picture, an illustration of tanks on a wet road"),
         ]),
         .. Archive("archive/second", LaterVersion,
         [
             new("himars-battery", "Three HIMARS launchers fire in daylight"),
-            new("rocket-impact", "Rockets hit a position next to a tank"),
-            new("abrams-platoon", "Two Abrams tanks in the morning mist"),
             new("abrams-dawn", "An Abrams fires in the morning mist"),
             new("poster-firepower-trailer", "A tank blows up in a field"),
             new("apaches", "Two Apache helicopters over a misty river"),
             new("burning-armor", "Dark smoke over burning tanks"),
             new("road-firefight", "A squad fires across a road in the mist"),
             new("tank-battle", "A tank battle by a river with the interface on"),
-            new("base-building", "A US base from above with the interface on"),
             new("us-base", "A US base seen from the air"),
             new("russian-base", "A Russian base seen from the air"),
-            new("tank-repair-plant", "The Tank Repair Plant with three T-90M tanks"),
             new("t90-platoon", "Three T-90M tanks in front of a misty river"),
             new("poster-strategic-strike", "A red blast below the trail of a missile"),
             new("strike-aftermath", "A mushroom cloud over the ruins of a base"),
@@ -139,14 +129,6 @@ public static class ThenAndNowPage
         new("jltv", "jltv"),
         new("dugintank", "dug-in-tank"),
         new("m903", "patriot"),
-    ];
-
-    /// <summary>Studio pictures that are the same today.</summary>
-    public static readonly GameModel[] SameModels =
-    [
-        new("riflesquad", "rifle-squad"),
-        new("motorriflesquad", "motor-rifle-squad"),
-        new("kornetteam", "kornet"),
     ];
 
     public static readonly GameSubject[] Subjects =
@@ -231,19 +213,11 @@ public static class ThenAndNowPage
             "supplies", 500, 62, 560, 122),
     ];
 
-    public static readonly GameOldTrailer[] FirstTrailers =
+    public static readonly GameOldTrailer[] Teasers =
     [
-        new("Firepower", "Rocket launchers, a tank fight and a falling building.", "first-firepower", "0:32",
-            First("poster-firepower")),
-        new("Strategic strike", "A missile leaves its silo and hits a Russian base.", "first-strategic-strike", "0:37",
-            First("poster-strike")),
-    ];
-
-    public static readonly GameOldTrailer[] LaterTrailers =
-    [
-        new("Firepower", "The same launchers, then tanks, helicopters and infantry in the mist.", "second-firepower", "0:29",
+        new("Firepower", "Rocket launchers fire, then tanks, helicopters and infantry fight in the mist.", "second-firepower", "0:29",
             Later("poster-firepower-trailer")),
-        new("Strategic strike", "The same strike, with the launch seen from close up.", "second-strategic-strike", "0:23",
+        new("Strategic strike", "A missile leaves its silo, seen from close up, and hits a Russian base.", "second-strategic-strike", "0:23",
             Later("poster-strategic-strike")),
     ];
 
