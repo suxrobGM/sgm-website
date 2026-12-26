@@ -10,14 +10,18 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@500;600;700&family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Mr+Dafoe&family=Permanent+Marker&display=swap"
     rel="stylesheet" />
+  <IconFont />
   <ThemeStyles Folder="vice-city" Files="Styles" />
 </PageHead>
 
-@* Content: Data/PortfolioData.cs. Behavior: js/vice-city.js. *@
-<div class="vc" data-vc>
+@* Content: Data/PortfolioData.cs. Behavior: js/vice-city/. *@
+<div class="vc">
   <div class="vc-grain" aria-hidden="true"></div>
-  <Hud />
-  <PauseMenu />
+  @* data-permanent keeps what the scripts have changed when the contact form is posted. *@
+  <div data-permanent>
+    <Hud />
+    <PauseMenu />
+  </div>
 
   <main>
     <Hero />
@@ -32,8 +36,10 @@
   </main>
 
   <Footer />
-  <CassettePlayer />
+  <div data-permanent><CassettePlayer /></div>
 </div>
+
+<PageScripts Folder="vice-city/" Files="Scripts" />
 
 @code {
 
@@ -42,5 +48,8 @@
     "variables", "base", "effects", "sections", "hud", "pause-menu", "theme-switcher", "hero", "stats", "wanted", "loadout",
     "missions", "tapes", "properties", "saves", "payphone", "contact-form", "footer", "cassette", "animations",
   ];
+
+  // reveals goes first: it hides what fades in later, which would flash if that came late.
+  private static readonly string[] Scripts = ["reveals", "hud", "hero", "pause-menu", "cassette"];
 
 }

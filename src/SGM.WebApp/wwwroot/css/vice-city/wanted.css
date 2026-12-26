@@ -26,8 +26,8 @@
   bottom: 0;
 }
 
-.wanted-section.alarm::before,
-.wanted-section.alarm::after {
+.wanted-section:has(i.on)::before,
+.wanted-section:has(i.on)::after {
   animation: sirens 0.6s steps(2, jump-none) infinite;
 }
 

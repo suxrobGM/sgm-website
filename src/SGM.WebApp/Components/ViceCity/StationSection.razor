@@ -1,5 +1,5 @@
-@* data-station and data-station-name feed the station banner in vice-city.js. *@
-<section class="section @Class" id="@Id" data-station="@Station.Freq" data-station-name="@Station.Label">
+@* data-station and data-station-name feed the station banner in hud.js. Only the contact section changes with a form post. *@
+<section class="section @Class" id="@Id" data-station="@Station.Freq" data-station-name="@Station.Label" data-permanent="@(Id != "contact")">
   <div class="container">
     @if (Title is not null)
     {

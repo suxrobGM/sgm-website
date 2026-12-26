@@ -78,7 +78,6 @@ body {
 }
 
 .game-over-btn {
-  display: inline-block;
   padding: 12px 26px;
   font-family: 'Anton', 'Impact', sans-serif;
   font-size: 1.2rem;

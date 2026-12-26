@@ -57,11 +57,8 @@
 }
 
 .payphone h3 {
-  font-family: var(--font-game);
-  font-weight: 400;
   font-size: 1.35rem;
   letter-spacing: 1px;
-  text-transform: uppercase;
   margin: 4px 70px 16px 0;
   line-height: 1.2;
 }

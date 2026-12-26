@@ -91,12 +91,9 @@
 }
 
 .mission-title {
-  font-family: var(--font-game);
-  font-weight: 400;
   font-size: clamp(1.5rem, 3vw, 2rem);
   line-height: 1.15;
   letter-spacing: 0.5px;
-  text-transform: uppercase;
   text-shadow: var(--outline-ink-thin);
 }
 

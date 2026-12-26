@@ -10,7 +10,7 @@
     radial-gradient(ellipse at center, transparent 60%, rgba(7, 10, 36, 0.35) 100%);
 }
 
-/* Content stays visible without JS; vice-city.js adds .vc-js before observing. */
+/* Content stays visible without JS; reveals.js adds .vc-js before observing. */
 .vc-js .reveal {
   opacity: 0;
   transform: translateY(28px);

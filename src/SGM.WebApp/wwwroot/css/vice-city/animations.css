@@ -103,12 +103,6 @@
   }
 }
 
-@keyframes reelSpin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
 @keyframes spin {
   to {
     transform: rotate(360deg);
@@ -126,9 +120,5 @@
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
-  }
-
-  .hero-art img {
-    animation: none;
   }
 }

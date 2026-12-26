@@ -5,6 +5,8 @@
 
 <HeadContent>
   <meta name="description" content="@Description" />
+  <meta name="keywords" content="@Keywords" />
+  <meta name="author" content="@Author" />
   <link rel="canonical" href="@Url" />
   <meta property="og:url" content="@Url" />
   <meta property="og:title" content="@Title" />
@@ -34,6 +36,12 @@
 
   [Parameter, EditorRequired]
   public required string ImageAlt { get; set; }
+
+  [Parameter]
+  public string Keywords { get; set; } = PortfolioData.Keywords;
+
+  [Parameter]
+  public string Author { get; set; } = PortfolioData.FullName;
 
   [Parameter]
   public RenderFragment? ChildContent { get; set; }

@@ -1,8 +1,7 @@
 <StationSection Id="education" Class="saves-section" Title="Education">
   <ol class="save-list menu-panel">
-    @for (var i = 0; i < PortfolioData.Education.Count; i++)
+    @foreach (var (i, degree) in PortfolioData.Education.Index())
     {
-      var degree = PortfolioData.Education[i];
       <li class="save reveal">
         <span class="save-slot"><i class="fa-solid fa-floppy-disk"></i> Save @(i + 1)</span>
         <div class="save-main">

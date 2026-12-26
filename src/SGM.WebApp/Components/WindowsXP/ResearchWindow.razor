@@ -1,34 +1,29 @@
-<XpWindow Id="research" Title="Research & Projects - Scientific Tools">
-  <ChildContent>
-    <div class="xp-window-body xp-window-body-flush">
-      <div class="xp-infobar">
-        <i class="fas fa-flask"></i>
-        Papers and projects in computer vision and medical imaging.
-        <a href="/research">Open the full research page</a>
-      </div>
-      <ul class="xp-research-list">
-        @foreach (var item in PortfolioData.Research)
-        {
-          <li class="xp-research-item">
-            <div class="xp-research-icon"><i class="@item.Icon"></i></div>
-            <div class="xp-research-content">
-              <div class="xp-research-title">@item.Title</div>
-              <div class="xp-research-desc">@item.Summary</div>
-              <TagList Items="item.Tags" Class="xp-tags" />
-              <div class="xp-links">
-                <IconLink Href="@item.RepoUrl" Icon="fab fa-github" Label="View Repository" />
-                <IconLink Href="@item.PaperUrl" Icon="fas fa-file-alt" Label="arXiv Paper" />
-              </div>
-            </div>
-          </li>
-        }
-      </ul>
+<XpWindow Id="research" Title="Research & Projects - Scientific Tools"
+          Status="@([($"{PaperCount} publications, {PortfolioData.Research.Count - PaperCount} projects", null), ("Active Research", "fas fa-microscope")])">
+  <div class="xp-window-body xp-window-body-flush">
+    <div class="xp-infobar">
+      <i class="fas fa-flask"></i>
+      Papers and projects in computer vision and medical imaging.
+      <a href="/research">Open the full research page</a>
     </div>
-  </ChildContent>
-  <Status>
-    <span class="xp-statusbar-section">@PaperCount publications, @(PortfolioData.Research.Count - PaperCount) projects</span>
-    <span class="xp-statusbar-section"><i class="fas fa-microscope"></i> Active Research</span>
-  </Status>
+    <ul class="xp-research-list">
+      @foreach (var item in PortfolioData.Research)
+      {
+        <li class="xp-research-item">
+          <div class="xp-research-icon"><i class="@item.Icon"></i></div>
+          <div class="xp-research-content">
+            <div class="xp-research-title">@item.Title</div>
+            <div class="xp-research-desc">@item.Summary</div>
+            <TagList Items="item.Tags" Class="xp-tags" />
+            <div class="xp-links">
+              <IconLink Href="@item.RepoUrl" Icon="fab fa-github" Label="View Repository" />
+              <IconLink Href="@item.PaperUrl" Icon="fas fa-file-alt" Label="arXiv Paper" />
+            </div>
+          </div>
+        </li>
+      }
+    </ul>
+  </div>
 </XpWindow>
 
 @code {

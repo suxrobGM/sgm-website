@@ -7,17 +7,11 @@ using SGM.WebApp.Services;
 
 namespace SGM.WebApp.Components.Shared;
 
-public partial class ContactForm
+public partial class ContactForm(
+    IEmailSender emailSender,
+    ICaptchaService captchaService,
+    IOptions<GoogleRecaptchaOptions> recaptchaOptions)
 {
-    [Inject]
-    private IEmailSender EmailSender { get; set; } = null!;
-
-    [Inject]
-    private ICaptchaService CaptchaService { get; set; } = null!;
-
-    [Inject]
-    private IOptions<GoogleRecaptchaOptions> RecaptchaOptions { get; set; } = null!;
-
     [SupplyParameterFromForm(FormName = "contact")]
     private EmailInputModel EmailInput { get; set; } = null!;
 
@@ -28,7 +22,7 @@ public partial class ContactForm
 
     private async Task HandleSubmit()
     {
-        if (!await CaptchaService.VerifyCaptchaAsync(EmailInput.RecaptchaToken))
+        if (!await captchaService.VerifyCaptchaAsync(EmailInput.RecaptchaToken))
         {
             SetStatus("Error: failed reCAPTCHA check. Please try again.", isError: true);
             return;
@@ -40,7 +34,7 @@ public partial class ContactForm
                        <p>{WebUtility.HtmlEncode(EmailInput.Message)}</p>
                        """;
 
-        var sent = await EmailSender.SendMailAsync("suxrobgm@gmail.com", EmailInput.Subject!, message);
+        var sent = await emailSender.SendMailAsync("suxrobgm@gmail.com", EmailInput.Subject!, message);
 
         if (!sent)
         {

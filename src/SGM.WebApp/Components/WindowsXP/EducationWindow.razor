@@ -1,24 +1,19 @@
-<XpWindow Id="education" Title="Education - Academic Records">
-  <ChildContent>
-    <div class="xp-window-body">
-      <div class="xp-education-grid">
-        @foreach (var degree in PortfolioData.Education)
-        {
-          <div class="xp-education-card">
-            <div class="xp-education-degree"><i class="fas fa-university"></i>@degree.Title</div>
-            <div class="xp-education-school">@degree.School</div>
-            <div class="xp-education-date">@degree.Period</div>
-            @if (degree.Note is not null)
-            {
-              <span class="xp-education-gpa">@degree.Note</span>
-            }
-          </div>
-        }
-      </div>
+<XpWindow Id="education" Title="Education - Academic Records"
+          Status="@([($"{PortfolioData.Education.Count} records", null), ("Academic Records", "fas fa-graduation-cap")])">
+  <div class="xp-window-body">
+    <div class="xp-education-grid">
+      @foreach (var degree in PortfolioData.Education)
+      {
+        <div class="xp-education-card">
+          <div class="xp-education-degree"><i class="fas fa-university"></i>@degree.Title</div>
+          <div class="xp-education-school">@degree.School</div>
+          <div class="xp-education-date">@degree.Period</div>
+          @if (degree.Note is not null)
+          {
+            <span class="xp-education-gpa">@degree.Note</span>
+          }
+        </div>
+      }
     </div>
-  </ChildContent>
-  <Status>
-    <span class="xp-statusbar-section">@PortfolioData.Education.Count records</span>
-    <span class="xp-statusbar-section"><i class="fas fa-graduation-cap"></i> Academic Records</span>
-  </Status>
+  </div>
 </XpWindow>

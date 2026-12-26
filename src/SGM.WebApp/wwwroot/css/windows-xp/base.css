@@ -22,7 +22,6 @@ body {
 
 a {
   color: var(--xp-link);
-  text-decoration: underline;
 }
 
 a:hover {

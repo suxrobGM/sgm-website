@@ -5,10 +5,11 @@
           Path="xp"
           Image="images/og/xp.jpg"
           ImageAlt="A Windows XP window with Sukhrob Ilyosbekov's portrait over the green-hill wallpaper">
+  <IconFont />
   <ThemeStyles Folder="windows-xp" Files="Styles" />
 </PageHead>
 
-@* Content: Data/PortfolioData.cs. *@
+@* Content: Data/PortfolioData.cs. Behavior: js/windows-xp.js. *@
 <div class="xp-bliss-bg"></div>
 <XpDesktop />
 
@@ -27,12 +28,14 @@
 <ThemeSwitcher CurrentTheme="xp" />
 <XpTaskbar />
 
+<PageScripts Files="@(["windows-xp"])" />
+
 @code {
 
   private static readonly string[] Styles =
   [
     "variables", "base", "window", "desktop", "about", "hire", "skills", "experience", "research", "projects", "education", "contact",
-    "footer", "theme-switcher", "taskbar",
+    "contact-form", "footer", "theme-switcher", "taskbar",
   ];
 
 }

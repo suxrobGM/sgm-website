@@ -1,7 +1,7 @@
-@* Static form with an enhanced POST. site.js fills in the reCAPTCHA token. *@
+@* Static form with an enhanced POST. contact-form.js fills in the reCAPTCHA token. *@
 <div>
   <EditForm Model="EmailInput" OnValidSubmit="HandleSubmit" FormName="contact" method="post" Enhance
-            data-recaptcha-key="@RecaptchaOptions.Value.SiteKey">
+            data-recaptcha-key="@recaptchaOptions.Value.SiteKey">
     <DataAnnotationsValidator/>
 
     @if (!string.IsNullOrEmpty(StatusMessage))
@@ -54,4 +54,9 @@
 
   @* data-permanent keeps the widget when Blazor merges a form post into the page. *@
   <div id="recaptchaWidget" data-permanent></div>
+  @* Hidden so that the badge can't cover fixed elements; the note above is what Google asks for instead. *@
+  <style>.grecaptcha-badge { visibility: hidden; }</style>
 </div>
+
+<script src="_framework/blazor.web.js" defer></script>
+<PageScripts Files="@(["contact-form"])" />

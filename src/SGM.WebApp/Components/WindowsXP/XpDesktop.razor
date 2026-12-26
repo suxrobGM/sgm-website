@@ -1,43 +1,28 @@
-@inject StaticAssetVersion AssetVersion
-
 <div class="xp-desktop" id="home">
   <div class="xp-desktop-icon">
     <img src="images/about.jpg" class="xp-icon-img" alt="Profile">
     <span class="xp-icon-label">@PortfolioData.FullName</span>
   </div>
-  @foreach (var icon in Icons)
+  @WindowIcon(XpSections.All[0])
+  <ResumeLink File="@SiteLinks.IndustryResume" class="xp-desktop-icon">@Face("Industry Resume", "fas fa-file-pdf", "xp-icon-red")</ResumeLink>
+  <ResumeLink File="@SiteLinks.ResearchCv" class="xp-desktop-icon">@Face("Research CV", "fas fa-file-pdf", "xp-icon-red")</ResumeLink>
+  @foreach (var section in XpSections.All.Skip(1))
   {
-    if (icon.External)
-    {
-      <ExternalLink Href="@icon.Href" class="xp-desktop-icon">@Face(icon)</ExternalLink>
-    }
-    else
-    {
-      <a href="@icon.Href" class="xp-desktop-icon">@Face(icon)</a>
-    }
+    @WindowIcon(section)
   }
+  <ExternalLink Href="@SiteLinks.GitHub" class="xp-desktop-icon">@Face("GitHub", "fab fa-github")</ExternalLink>
+  <ExternalLink Href="@SiteLinks.LinkedIn" class="xp-desktop-icon">@Face("LinkedIn", "fab fa-linkedin", "xp-icon-linkedin")</ExternalLink>
 </div>
 
 @code {
 
-  private sealed record DesktopIcon(string Label, string Href, string Icon, string? IconClass = null, bool External = true);
+  private static RenderFragment WindowIcon(XpSection section) =>
+    @<a href="@section.Href" class="xp-desktop-icon">@Face(section.Label, section.Icon, section.IconClass)</a>;
 
-  private DesktopIcon[] Icons =>
-  [
-    FromSection(XpSections.All[0]),
-    new("Industry Resume", AssetVersion.Url(SiteLinks.IndustryResume), "fas fa-file-pdf", "xp-icon-red"),
-    new("Research CV", AssetVersion.Url(SiteLinks.ResearchCv), "fas fa-file-pdf", "xp-icon-red"),
-    .. XpSections.All.Skip(1).Select(FromSection),
-    new("GitHub", SiteLinks.GitHub, "fab fa-github"),
-    new("LinkedIn", SiteLinks.LinkedIn, "fab fa-linkedin", "xp-icon-linkedin"),
-  ];
-
-  private static DesktopIcon FromSection(XpSection s) => new(s.Label, s.Href, s.Icon, s.IconClass, External: false);
-
-  private static RenderFragment Face(DesktopIcon icon) =>
+  private static RenderFragment Face(string label, string icon, string? color = null) =>
     @<text>
-      <i class="@icon.Icon xp-icon-graphic @icon.IconClass"></i>
-      <span class="xp-icon-label">@icon.Label</span>
+      <i class="@icon xp-icon-graphic @color"></i>
+      <span class="xp-icon-label">@label</span>
     </text>;
 
 }

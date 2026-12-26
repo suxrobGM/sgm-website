@@ -22,7 +22,12 @@
   @ChildContent
   @if (Status is not null)
   {
-    <div class="xp-statusbar">@Status</div>
+    <div class="xp-statusbar">
+      @foreach (var (text, icon) in Status)
+      {
+        <span class="xp-statusbar-section">@if (icon is not null) { <i class="@icon"></i> } @text</span>
+      }
+    </div>
   }
 </section>
 
@@ -41,8 +46,9 @@
   [Parameter]
   public string[]? Menu { get; set; }
 
+  /// <summary>The sections of the status bar.</summary>
   [Parameter]
-  public RenderFragment? Status { get; set; }
+  public (string Text, string? Icon)[]? Status { get; set; }
 
   [Parameter]
   public RenderFragment? ChildContent { get; set; }

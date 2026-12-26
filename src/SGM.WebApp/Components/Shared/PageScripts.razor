@@ -1,0 +1,19 @@
+@* One versioned module script per file. *@
+@inject StaticAssetVersion AssetVersion
+
+@foreach (var file in Files)
+{
+  <script type="module" src="@AssetVersion.Url($"js/{Folder}{file}.js")"></script>
+}
+
+@code {
+
+  /// <summary>Folder under wwwroot/js with a slash at its end; empty for js itself.</summary>
+  [Parameter]
+  public string Folder { get; set; } = "";
+
+  /// <summary>File names without the extension.</summary>
+  [Parameter, EditorRequired]
+  public required string[] Files { get; set; }
+
+}

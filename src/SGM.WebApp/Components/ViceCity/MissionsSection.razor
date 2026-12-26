@@ -1,10 +1,9 @@
-@* vice-city.js stamps each mission as passed when revealed and pays out data-reward. *@
+@* reveals.js stamps each mission as passed when revealed and pays out data-reward. *@
 <StationSection Id="experience" Class="missions-section" Title="Work Experience">
   <ol class="mission-list">
-    @for (var i = 0; i < Jobs.Count; i++)
+    @foreach (var (i, job) in PortfolioData.Jobs.Index())
     {
-      var job = Jobs[i];
-      var number = Jobs.Count - i;
+      var number = PortfolioData.Jobs.Count - i;
       <li class="mission reveal @(job.Current ? "mission-current" : null)" data-reward="@(job.Current ? 0 : number * 750_000)">
         <div class="mission-art">
           <img src="images/vc/mission-@(job.Slug).webp" alt="" loading="lazy" width="1024" height="1024" />
@@ -34,9 +33,3 @@
     }
   </ol>
 </StationSection>
-
-@code {
-
-  private static IReadOnlyList<Job> Jobs => PortfolioData.Jobs;
-
-}

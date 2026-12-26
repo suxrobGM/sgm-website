@@ -1,68 +1,63 @@
-<XpWindow Id="experience" Title="Work Experience - Windows Explorer" Menu="XpWindow.ExplorerMenu">
-  <ChildContent>
-    <XpExplorerBar Address="C:\Career\Work Experience" Icon="fas fa-briefcase">
-      <span class="xp-toolbar-btn"><i class="fas fa-arrow-up"></i></span>
-      <span class="xp-toolbar-separator"></span>
-      <span class="xp-toolbar-btn"><i class="fas fa-search"></i> Search</span>
-      <span class="xp-toolbar-btn"><i class="fas fa-folder"></i> Folders</span>
-    </XpExplorerBar>
-    <div class="xp-explorer-layout">
-      <div class="xp-explorer-sidebar">
-        <ul class="xp-tree">
-          <li>
-            <div class="xp-tree-item">
-              <span class="xp-tree-toggle">-</span>
-              <i class="fas fa-desktop xp-tree-icon xp-tree-computer"></i>
-              <span>My Computer</span>
-            </div>
-            <ul>
-              <li>
-                <div class="xp-tree-item">
-                  <span class="xp-tree-toggle">-</span>
-                  <i class="fas fa-hdd xp-tree-icon xp-tree-drive"></i>
-                  <span>C:\Career</span>
-                </div>
-                <ul>
-                  <li>
-                    <div class="xp-tree-item selected">
-                      <span class="xp-tree-toggle">-</span>
-                      <i class="fas fa-folder-open xp-tree-icon"></i>
-                      <span>Work Experience</span>
-                    </div>
-                    <ul>
-                      @foreach (var job in PortfolioData.Jobs)
-                      {
-                        <li>
-                          <div class="xp-tree-item"><i class="fas fa-folder xp-tree-icon"></i> <span>@job.Company</span></div>
-                        </li>
-                      }
-                    </ul>
-                  </li>
-                </ul>
-              </li>
-            </ul>
-          </li>
-        </ul>
-      </div>
-      <div class="xp-explorer-main">
-        @foreach (var job in PortfolioData.Jobs)
-        {
-          <div class="xp-job">
-            <div class="xp-job-header">
-              <div>
-                <div class="xp-job-title">@job.Title</div>
-                <div class="xp-job-company">@job.Company | @job.Location</div>
-              </div>
-              <span class="xp-job-date">@job.Period</span>
-            </div>
-            <div class="xp-job-description">@job.Summary</div>
+<XpWindow Id="experience" Title="Work Experience - Windows Explorer" Menu="XpWindow.ExplorerMenu"
+          Status="@([($"{PortfolioData.Jobs.Count} objects", null), ("Work Experience", "fas fa-briefcase")])">
+  <XpExplorerBar Address="C:\Career\Work Experience" Icon="fas fa-briefcase">
+    <span class="xp-toolbar-btn"><i class="fas fa-arrow-up"></i></span>
+    <span class="xp-toolbar-separator"></span>
+    <span class="xp-toolbar-btn"><i class="fas fa-search"></i> Search</span>
+    <span class="xp-toolbar-btn"><i class="fas fa-folder"></i> Folders</span>
+  </XpExplorerBar>
+  <div class="xp-explorer-layout">
+    <div class="xp-explorer-sidebar">
+      <ul class="xp-tree">
+        <li>
+          <div class="xp-tree-item">
+            <span class="xp-tree-toggle">-</span>
+            <i class="fas fa-desktop xp-tree-icon xp-tree-computer"></i>
+            <span>My Computer</span>
           </div>
-        }
-      </div>
+          <ul>
+            <li>
+              <div class="xp-tree-item">
+                <span class="xp-tree-toggle">-</span>
+                <i class="fas fa-hdd xp-tree-icon xp-tree-drive"></i>
+                <span>C:\Career</span>
+              </div>
+              <ul>
+                <li>
+                  <div class="xp-tree-item selected">
+                    <span class="xp-tree-toggle">-</span>
+                    <i class="fas fa-folder-open xp-tree-icon"></i>
+                    <span>Work Experience</span>
+                  </div>
+                  <ul>
+                    @foreach (var job in PortfolioData.Jobs)
+                    {
+                      <li>
+                        <div class="xp-tree-item"><i class="fas fa-folder xp-tree-icon"></i> <span>@job.Company</span></div>
+                      </li>
+                    }
+                  </ul>
+                </li>
+              </ul>
+            </li>
+          </ul>
+        </li>
+      </ul>
     </div>
-  </ChildContent>
-  <Status>
-    <span class="xp-statusbar-section">@PortfolioData.Jobs.Count objects</span>
-    <span class="xp-statusbar-section"><i class="fas fa-briefcase"></i> Work Experience</span>
-  </Status>
+    <div class="xp-explorer-main">
+      @foreach (var job in PortfolioData.Jobs)
+      {
+        <div class="xp-job">
+          <div class="xp-job-header">
+            <div>
+              <div class="xp-job-title">@job.Title</div>
+              <div class="xp-job-company">@job.Company | @job.Location</div>
+            </div>
+            <span class="xp-job-date">@job.Period</span>
+          </div>
+          <div class="xp-job-description">@job.Summary</div>
+        </div>
+      }
+    </div>
+  </div>
 </XpWindow>

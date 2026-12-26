@@ -1,3 +1,4 @@
+@* hud.js runs the clock, the banner and the radar. reveals.js adds the money and the stars. *@
 <header class="vc-topbar">
   <a href="#home" class="vc-logo" aria-label="Back to top">Sukhrob</a>
   <button type="button" class="menu-btn" id="pauseBtn" aria-controls="pauseMenu" aria-expanded="false">
@@ -27,7 +28,7 @@
 </div>
 
 <nav class="radar" aria-label="Minimap">
-  <div class="radar-map" id="radarMap" style="--map-height: @MapHeight" data-blip-start="@BlipStart" data-blip-step="@BlipStep">
+  <div class="radar-map" id="radarMap" style="--map-height: @MapHeight; --blip-start: @BlipStart; --blip-step: @BlipStep">
     <svg class="radar-land" viewBox="0 0 200 @MapHeight" preserveAspectRatio="none" aria-hidden="true">
       <rect width="200" height="@MapHeight" fill="var(--radar-sea)" />
       <path d="M30 0 L170 0 L178 90 L150 160 L168 240 L120 300 L60 280 L22 200 L40 120 Z" fill="var(--radar-land)" />
@@ -39,9 +40,8 @@
       <path d="M100 0 L100 1100 M30 140 L170 140 M60 450 L180 450 M20 680 L130 680 M40 900 L185 900 M150 300 L130 330 M110 560 L90 600 M100 790 L110 815"
             stroke="var(--radar-road)" stroke-width="4" fill="none" />
     </svg>
-    @for (var i = 0; i < ViceCityStations.All.Count; i++)
+    @foreach (var (i, station) in ViceCityStations.All.Index())
     {
-      var station = ViceCityStations.All[i];
       <a class="radar-blip @station.BlipClass" href="#@station.Id" style="--y: @(BlipStart + i * BlipStep)" aria-label="@station.Label">
         <i class="@station.Icon"></i>
       </a>
@@ -53,7 +53,7 @@
 
 @code {
 
-  // Map units; vice-city.js and hud.css read them from #radarMap.
+  // Map units; hud.css places the map with them.
   private const int MapHeight = 1100;
   private const int BlipStart = 60;
   private const int BlipStep = 100;

@@ -1,0 +1,12 @@
+@using System.Text.Json
+
+@* Raw markup, because Razor would encode the "+" of the type. JsonSerializer escapes < and >, so the data can't end the tag. *@
+@((MarkupString)$"""<script type="application/ld+json">{JsonSerializer.Serialize(Data)}</script>""")
+
+@code {
+
+  /// <summary>The schema.org object.</summary>
+  [Parameter, EditorRequired]
+  public required object Data { get; set; }
+
+}

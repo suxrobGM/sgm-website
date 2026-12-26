@@ -113,11 +113,8 @@
 }
 
 .footer-col h3 {
-  font-family: var(--font-game);
-  font-weight: 400;
   font-size: 1.05rem;
   letter-spacing: 4px;
-  text-transform: uppercase;
   color: var(--aqua);
   margin-bottom: 14px;
 }

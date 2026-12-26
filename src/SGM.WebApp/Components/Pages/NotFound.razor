@@ -1,6 +1,6 @@
 @page "/not-found"
 
-@if (GameSite.Holds(Context))
+@if (Context.IsHardPower())
 {
   <HpNotFound />
 }

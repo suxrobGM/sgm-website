@@ -1,12 +1,22 @@
 .pause-menu {
   position: fixed;
   inset: 0;
-  z-index: 2000;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  overflow: hidden;
+  border: 0;
+  background: none;
+  color: inherit;
+}
+
+.pause-menu[open] {
   display: flex;
 }
 
-.pause-menu[hidden] {
-  display: none;
+body:has(.pause-menu[open]) {
+  overflow: hidden;
 }
 
 .pause-backdrop {

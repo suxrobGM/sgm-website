@@ -36,6 +36,12 @@ a:hover {
   color: var(--pink-soft);
 }
 
+h3 {
+  font-family: var(--font-game);
+  font-weight: 400;
+  text-transform: uppercase;
+}
+
 button {
   font: inherit;
   color: inherit;
@@ -60,7 +66,6 @@ ul {
 }
 
 .container {
-  width: 100%;
   max-width: var(--container-max);
   margin: 0 auto;
   padding: 0 24px;

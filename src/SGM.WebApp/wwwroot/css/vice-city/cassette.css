@@ -76,7 +76,6 @@
   background: linear-gradient(180deg, #f5e6c8 0%, #e8d4a8 45%, var(--pink) 45%, var(--sunset) 100%);
   border-radius: 4px;
   padding: 6px 10px 8px;
-  text-align: center;
   position: relative;
   margin-bottom: 6px;
   border: 1px solid rgba(0, 0, 0, 0.15);
@@ -94,7 +93,6 @@
 .cassette-title {
   font-family: var(--font-marker);
   font-size: 0.72rem;
-  font-weight: 400;
   color: #1a0a2e;
   letter-spacing: 2px;
   position: relative;
@@ -181,11 +179,10 @@
 }
 
 .cassette-player.playing .cassette-reel {
-  animation: reelSpin 2s linear infinite;
+  animation: spin 2s linear infinite;
 }
 
 .cassette-controls {
-  text-align: center;
   margin-top: 4px;
   color: var(--aqua);
   font-size: 0.6rem;

@@ -1,8 +1,7 @@
 <StationSection Id="research" Class="tapes-section" Title="Research & Projects">
-  <div class="tape-grid">
-    @for (var i = 0; i < PortfolioData.Research.Count; i++)
+  <div class="card-grid">
+    @foreach (var (i, item) in PortfolioData.Research.Index())
     {
-      var item = PortfolioData.Research[i];
       <article class="tape reveal" style="--label: var(@LabelColors[i % LabelColors.Length])">
         <div class="tape-shell" aria-hidden="true">
           <div class="tape-label">

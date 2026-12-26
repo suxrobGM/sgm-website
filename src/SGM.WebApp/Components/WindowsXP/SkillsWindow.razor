@@ -1,35 +1,30 @@
 <XpWindow Id="skills" Title="Tech Stack - Add or Remove Programs"
-          Menu="@(["Change or Remove Programs", "Add New Programs", "Add/Remove Windows Components"])">
-  <ChildContent>
-    <div class="xp-window-body xp-window-body-flush">
-      <div class="xp-infobar">
-        <i class="fas fa-info-circle"></i>
-        Currently installed programs. To change or remove a program, click its entry.
-      </div>
-      <div class="xp-list-header">
-        <div class="xp-list-header-item">Name</div>
-        <div class="xp-list-header-item">Technologies</div>
-        <div class="xp-list-header-item">Proficiency</div>
-      </div>
-      <div class="xp-program-list">
-        @foreach (var group in PortfolioData.Skills)
-        {
-          <div class="xp-program-item">
-            <div class="xp-program-icon"><i class="@group.Icon"></i></div>
-            <div class="xp-program-info">
-              <div class="xp-program-name">@group.Name</div>
-              <TagList Items="group.Skills" Class="xp-tags" />
-            </div>
-            <div class="xp-progress-bar">
-              <div class="xp-progress-fill" style="width: @(group.Proficiency)%;"></div>
-            </div>
-          </div>
-        }
-      </div>
+          Menu="@(["Change or Remove Programs", "Add New Programs", "Add/Remove Windows Components"])"
+          Status="@([($"{PortfolioData.Skills.Count} programs installed", null), ("Total: All systems operational", null)])">
+  <div class="xp-window-body xp-window-body-flush">
+    <div class="xp-infobar">
+      <i class="fas fa-info-circle"></i>
+      Currently installed programs. To change or remove a program, click its entry.
     </div>
-  </ChildContent>
-  <Status>
-    <span class="xp-statusbar-section">@PortfolioData.Skills.Count programs installed</span>
-    <span class="xp-statusbar-section">Total: All systems operational</span>
-  </Status>
+    <div class="xp-list-header">
+      <div class="xp-list-header-item">Name</div>
+      <div class="xp-list-header-item">Technologies</div>
+      <div class="xp-list-header-item">Proficiency</div>
+    </div>
+    <div class="xp-program-list">
+      @foreach (var group in PortfolioData.Skills)
+      {
+        <div class="xp-program-item">
+          <div class="xp-program-icon"><i class="@group.Icon"></i></div>
+          <div class="xp-program-info">
+            <div class="xp-program-name">@group.Name</div>
+            <TagList Items="group.Skills" Class="xp-tags" />
+          </div>
+          <div class="xp-progress-bar">
+            <div class="xp-progress-fill" style="width: @(group.Proficiency)%;"></div>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
 </XpWindow>

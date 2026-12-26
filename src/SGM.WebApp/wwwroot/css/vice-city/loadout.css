@@ -4,9 +4,7 @@
     linear-gradient(180deg, var(--plum-900) 0%, var(--plum-800) 50%, var(--navy-900) 100%);
 }
 
-.loadout-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
+.loadout-section .card-grid {
   gap: 24px;
 }
 
@@ -56,27 +54,12 @@
 }
 
 .loadout-card h3 {
-  font-family: var(--font-game);
-  font-weight: 400;
   font-size: 1.35rem;
   letter-spacing: 1px;
-  text-transform: uppercase;
   text-align: center;
   margin-bottom: 16px;
 }
 
 .loadout-card .chips {
   justify-content: center;
-}
-
-@media (max-width: 1100px) {
-  .loadout-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (max-width: 680px) {
-  .loadout-grid {
-    grid-template-columns: 1fr;
-  }
 }

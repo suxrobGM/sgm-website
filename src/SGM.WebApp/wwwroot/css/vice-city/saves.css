@@ -42,11 +42,8 @@
 }
 
 .save-main h3 {
-  font-family: var(--font-game);
-  font-weight: 400;
   font-size: 1.4rem;
   letter-spacing: 0.5px;
-  text-transform: uppercase;
   line-height: 1.2;
 }
 

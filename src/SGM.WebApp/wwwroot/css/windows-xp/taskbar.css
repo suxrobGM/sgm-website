@@ -158,7 +158,6 @@
   text-decoration: none;
   max-width: 160px;
   overflow: hidden;
-  text-overflow: ellipsis;
   flex-shrink: 0;
 }
 

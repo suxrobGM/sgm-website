@@ -1,5 +1,4 @@
 @page "/research"
-@using System.Text.Json
 @inject StaticAssetVersion AssetVersion
 
 <PageHead Title="Sukhrob Ilyosbekov | Computer Vision Research"
@@ -7,6 +6,7 @@
           Path="research"
           Image="images/og/research.jpg"
           ImageAlt="Ink portrait of Sukhrob Ilyosbekov beside a chest X-ray and brain MRI with saliency heatmaps">
+  <IconFont />
   <link rel="stylesheet" href="@AssetVersion.Url("css/research.css")" />
 </PageHead>
 
@@ -18,18 +18,10 @@
       <p class="rp-sub">Computer Vision &middot; Deep Learning &middot; Explainable AI</p>
       <p class="rp-affil">M.S. Computer Science, Northeastern University &middot; Boston, MA</p>
       <nav class="rp-links" aria-label="Profiles">
-        <a href="mailto:@ResearchData.Email">
-          <i class="fas fa-envelope" aria-hidden="true"></i> Email
-        </a>
-        <ExternalLink Href="@SiteLinks.Scholar">
-          <i class="fas fa-graduation-cap" aria-hidden="true"></i> Google Scholar
-        </ExternalLink>
-        <ExternalLink Href="@SiteLinks.GitHub">
-          <i class="fab fa-github" aria-hidden="true"></i> GitHub
-        </ExternalLink>
-        <ExternalLink Href="@SiteLinks.LinkedIn">
-          <i class="fab fa-linkedin" aria-hidden="true"></i> LinkedIn
-        </ExternalLink>
+        <IconLink Href="@($"mailto:{ResearchData.Email}")" Icon="fas fa-envelope" Label="Email" />
+        <IconLink Href="@SiteLinks.Scholar" Icon="fas fa-graduation-cap" Label="Google Scholar" />
+        <IconLink Href="@SiteLinks.GitHub" Icon="fab fa-github" Label="GitHub" />
+        <IconLink Href="@SiteLinks.LinkedIn" Icon="fab fa-linkedin" Label="LinkedIn" />
       </nav>
       <div class="rp-cvs">
         <ResumeLink File="@SiteLinks.ResearchCv" class="rp-btn rp-btn-primary">
@@ -61,9 +53,7 @@
           <TagList Items="pub.Tags" Class="rp-tags" />
 
           <p class="rp-actions">
-            <ExternalLink Href="@pub.PdfUrl">
-              <i class="fas fa-file-lines" aria-hidden="true"></i> Paper
-            </ExternalLink>
+            <IconLink Href="@pub.PdfUrl" Icon="fas fa-file-lines" Label="Paper" />
             <IconLink Href="@pub.RepoUrl" Icon="fab fa-github" Label="Code" />
           </p>
 
@@ -113,51 +103,12 @@
   </div>
 </div>
 
-@* Emitted as raw markup because Razor encodes the "+" in the type attribute to &#x2B;. *@
-@JsonLdScript
+<JsonLd Data="ResearchData.StructuredData" />
 
 @code {
 
   // Safe as raw markup: author lists are static, never user data.
   private static MarkupString BoldSelf(string authors) =>
       (MarkupString)authors.Replace("S. Ilyosbekov", "<strong>S. Ilyosbekov</strong>");
-
-  // JsonSerializer escapes < and >, so the payload cannot break out of the script tag.
-  private static MarkupString JsonLdScript { get; } = (MarkupString)(
-      """<script type="application/ld+json">""" + BuildJsonLd() + "</script>");
-
-  private static string BuildJsonLd()
-  {
-    var person = new Dictionary<string, object?>
-    {
-      ["@context"] = "https://schema.org",
-      ["@type"] = "Person",
-      ["name"] = "Sukhrob Ilyosbekov",
-      ["url"] = $"{SiteLinks.Root}/research",
-      ["email"] = ResearchData.Email,
-      ["jobTitle"] = "Machine Learning Engineer",
-      ["alumniOf"] = new Dictionary<string, object?>
-      {
-        ["@type"] = "CollegeOrUniversity",
-        ["name"] = "Northeastern University",
-      },
-      ["sameAs"] = new[] { SiteLinks.Scholar, SiteLinks.GitHub, SiteLinks.LinkedIn },
-      ["knowsAbout"] = new[]
-      {
-        "Computer Vision", "Deep Learning", "Explainable AI",
-        "Medical Image Analysis", "Representation Learning",
-      },
-      ["subjectOf"] = ResearchData.Publications.Select(p => new Dictionary<string, object?>
-      {
-        ["@type"] = "ScholarlyArticle",
-        ["headline"] = p.Title,
-        ["author"] = "Sukhrob Ilyosbekov",
-        ["url"] = p.ArxivUrl,
-        ["identifier"] = $"arXiv:{p.ArxivId}",
-      }).ToArray(),
-    };
-
-    return JsonSerializer.Serialize(person);
-  }
 
 }

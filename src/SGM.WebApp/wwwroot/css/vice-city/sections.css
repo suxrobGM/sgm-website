@@ -59,7 +59,6 @@
   transform: none;
 }
 
-.btn-pink,
 .btn-primary {
   background: linear-gradient(180deg, #ff6db2, var(--pink-hot));
   text-shadow: var(--outline-ink-thin);
@@ -121,7 +120,6 @@
   font-size: 1.02rem;
   letter-spacing: 0.5px;
   text-decoration: none;
-  color: var(--aqua);
 }
 
 .links a i {
@@ -129,7 +127,6 @@
 }
 
 .links a:hover {
-  color: var(--pink-soft);
   text-decoration: underline;
 }
 
@@ -147,4 +144,22 @@
   border: 3px solid var(--ink);
   border-radius: var(--radius);
   box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.18), 10px 10px 0 rgba(255, 79, 160, 0.55);
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+@media (max-width: 1100px) {
+  .card-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 680px) {
+  .card-grid {
+    grid-template-columns: 1fr;
+  }
 }

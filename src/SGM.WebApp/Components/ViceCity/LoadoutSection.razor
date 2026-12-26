@@ -1,8 +1,7 @@
 <StationSection Id="skills" Class="loadout-section" Title="Tech Stack">
-  <div class="loadout-grid">
-    @for (var i = 0; i < PortfolioData.Skills.Count; i++)
+  <div class="card-grid">
+    @foreach (var (i, group) in PortfolioData.Skills.Index())
     {
-      var group = PortfolioData.Skills[i];
       <div class="loadout-card reveal">
         <span class="loadout-slot">@(i + 1)</span>
         <div class="loadout-icon"><i class="@group.Icon"></i></div>

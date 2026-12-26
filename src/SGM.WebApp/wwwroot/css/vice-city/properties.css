@@ -10,9 +10,7 @@
   text-shadow: none;
 }
 
-.property-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
+.property-section .card-grid {
   gap: 30px;
 }
 
@@ -82,12 +80,9 @@
 }
 
 .property-title {
-  font-family: var(--font-game);
-  font-weight: 400;
   font-size: 2rem;
   line-height: 1.05;
   letter-spacing: 1px;
-  text-transform: uppercase;
   color: var(--pink);
   text-shadow: var(--outline-ink-thin), 3px 3px 0 var(--ink);
 }
@@ -125,16 +120,4 @@
 
 .property .links a:hover {
   color: var(--navy-700);
-}
-
-@media (max-width: 1100px) {
-  .property-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (max-width: 680px) {
-  .property-grid {
-    grid-template-columns: 1fr;
-  }
 }

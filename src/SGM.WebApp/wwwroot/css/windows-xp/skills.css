@@ -91,7 +91,6 @@
   color: var(--xp-white);
 }
 
-.xp-program-item:hover .xp-program-name,
 .xp-program-item:hover .xp-program-icon,
 .xp-program-item:hover .xp-tags li {
   color: var(--xp-white);
@@ -116,7 +115,6 @@
 .xp-program-name {
   font-size: 13px;
   font-weight: bold;
-  color: var(--xp-text);
 }
 
 .xp-program-info .xp-tags {

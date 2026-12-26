@@ -210,4 +210,34 @@ public static class ResearchData
             Tags = ["Multi-Provider LLMs", "MCP", "Tool-Use Agents", ".NET 10", "Angular", "Kotlin Multiplatform"],
         },
     ];
+
+    /// <summary>The schema.org description of the page.</summary>
+    public static readonly Dictionary<string, object> StructuredData = new()
+    {
+        ["@context"] = "https://schema.org",
+        ["@type"] = "Person",
+        ["name"] = "Sukhrob Ilyosbekov",
+        ["url"] = $"{SiteLinks.Root}/research",
+        ["email"] = Email,
+        ["jobTitle"] = "Machine Learning Engineer",
+        ["alumniOf"] = new Dictionary<string, object>
+        {
+            ["@type"] = "CollegeOrUniversity",
+            ["name"] = "Northeastern University",
+        },
+        ["sameAs"] = new[] { SiteLinks.Scholar, SiteLinks.GitHub, SiteLinks.LinkedIn },
+        ["knowsAbout"] = new[]
+        {
+            "Computer Vision", "Deep Learning", "Explainable AI",
+            "Medical Image Analysis", "Representation Learning",
+        },
+        ["subjectOf"] = Publications.Select(p => new Dictionary<string, object>
+        {
+            ["@type"] = "ScholarlyArticle",
+            ["headline"] = p.Title,
+            ["author"] = "Sukhrob Ilyosbekov",
+            ["url"] = p.ArxivUrl,
+            ["identifier"] = $"arXiv:{p.ArxivId}",
+        }).ToArray(),
+    };
 }
