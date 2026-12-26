@@ -89,9 +89,5 @@ public static class StatusPage
             "A setting in the lobby turns them off."),
         new("Chat",
             "Text chat in the lobby and in the match. There is no voice chat."),
-        new("Interface",
-            "It can be enlarged to 150%. There are three settings for color blindness, and one that reduces motion."),
-        new("Keys",
-            "The keys for the camera, for selecting and for orders can be changed."),
     ];
 }
