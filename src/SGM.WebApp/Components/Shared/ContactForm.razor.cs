@@ -13,12 +13,10 @@ public partial class ContactForm(
     IOptions<GoogleRecaptchaOptions> recaptchaOptions)
 {
     [SupplyParameterFromForm(FormName = "contact")]
-    private EmailInputModel EmailInput { get; set; } = null!;
+    private EmailInputModel EmailInput { get => field ??= new(); set; }
 
     private string? StatusMessage { get; set; }
     private bool IsError { get; set; }
-
-    protected override void OnInitialized() => EmailInput ??= new();
 
     private async Task HandleSubmit()
     {

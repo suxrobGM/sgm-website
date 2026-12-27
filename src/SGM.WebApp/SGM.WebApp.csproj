@@ -1,15 +1,18 @@
 <Project Sdk="Microsoft.NET.Sdk.Web">
 
   <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
+    <TargetFramework>net11.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
+    <Features>runtime-async=on</Features>
+    <!-- The analyzer of BL0014 (event handlers in for loops) crashes in SDK 11.0.100. -->
+    <NoWarn>$(NoWarn);BL0014</NoWarn>
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Google.Cloud.RecaptchaEnterprise.V1" Version="2.19.0" />
-    <PackageReference Include="Resend" Version="0.2.2" />
-    <PackageReference Include="Serilog.AspNetCore" Version="10.0.0" />
+    <PackageReference Include="Google.Cloud.RecaptchaEnterprise.V1" Version="2.21.0" />
+    <PackageReference Include="Resend" Version="0.34.0" />
+    <PackageReference Include="Serilog.AspNetCore" Version="11.0.1" />
   </ItemGroup>
 
 </Project>

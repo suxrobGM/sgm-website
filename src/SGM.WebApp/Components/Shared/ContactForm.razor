@@ -37,7 +37,7 @@
       <ValidationMessage For="@(() => EmailInput.Message)" id="contact-message-error" class="validation-error"/>
     </div>
 
-    <InputText type="hidden" @bind-Value="EmailInput.RecaptchaToken" data-recaptcha-token/>
+    <InputHidden @bind-Value="EmailInput.RecaptchaToken" data-recaptcha-token/>
 
     <button type="submit" class="btn btn-primary">
       <span class="btn-loading" aria-hidden="true" hidden></span>
@@ -60,4 +60,4 @@
 
 @* contact-form.js has to come first, to hear about the Back button before Blazor does. *@
 <PageScripts Files="@(["contact-form"])" />
-<script src="_framework/blazor.web.js" defer></script>
+<script src="@Assets["_framework/blazor.web.js"]" defer></script>

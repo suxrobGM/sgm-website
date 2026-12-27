@@ -1,11 +1,12 @@
 using System.Globalization;
+using System.Security.Cryptography;
 using Microsoft.AspNetCore.Components;
 using Microsoft.JSInterop;
 using SGM.WebApp.Services;
 
 namespace SGM.WebApp.Components.Pages.Payment;
 
-public partial class PayNew(IFreeKassaService freeKassa, NavigationManager nav, IJSRuntime js)
+public partial class PayLinkForm(IFreeKassaService freeKassa, NavigationManager nav, IJSRuntime js)
 {
     private static readonly string[] Currencies = ["RUB", "USD", "EUR", "KZT"];
 
@@ -48,7 +49,7 @@ public partial class PayNew(IFreeKassaService freeKassa, NavigationManager nav, 
 
         // The signed amount string must match exactly what /pay/freekassa receives back (decoded).
         var normalizedAmount = value.ToString("0.##", CultureInfo.InvariantCulture);
-        var order = "gen-" + Guid.NewGuid().ToString("N")[..12];
+        var order = $"gen-{RandomNumberGenerator.GetHexString(12, lowercase: true)}";
         var ret = nav.BaseUri; // suxrobgm.net root → status page shows a neutral thank-you
         var sign = freeKassa.SignProxyRedirect(order, normalizedAmount, currency, ret);
 
@@ -72,7 +73,15 @@ public partial class PayNew(IFreeKassaService freeKassa, NavigationManager nav, 
             return;
         }
 
-        await js.InvokeVoidAsync("navigator.clipboard.writeText", generatedLink);
-        copyLabel = "Copied!";
+        try
+        {
+            await js.InvokeVoidAsync("navigator.clipboard.writeText", generatedLink);
+            copyLabel = "Copied!";
+        }
+        catch (JSException)
+        {
+            // The browser can refuse the clipboard; the link stays selectable in its field.
+            copyLabel = "Could not copy, select the link";
+        }
     }
 }

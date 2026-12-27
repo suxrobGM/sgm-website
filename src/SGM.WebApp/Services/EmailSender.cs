@@ -5,6 +5,7 @@ using SGM.WebApp.Options;
 namespace SGM.WebApp.Services;
 
 public sealed class EmailSender(
+    IResend resend,
     IOptions<EmailSenderOptions> options,
     ILogger<EmailSender> logger)
     : IEmailSender
@@ -19,7 +20,6 @@ public sealed class EmailSender(
 
         try
         {
-            var client = ResendClient.Create(_options.ApiKey);
             var message = new EmailMessage
             {
                 From = $"{_options.SenderName} <{_options.SenderMail}>",
@@ -28,7 +28,7 @@ public sealed class EmailSender(
                 HtmlBody = htmlBody
             };
 
-            await client.EmailSendAsync(message);
+            await resend.EmailSendAsync(message);
             logger.LogInformation("Email has been sent to {Mail}, subject: '{Subject}'", receiverMail, subject);
             return true;
         }

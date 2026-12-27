@@ -1,7 +1,7 @@
 # CLAUDE.md
 
-Sukhrob Ilyosbekov's portfolio, live at <https://suxrobgm.net>. ASP.NET Core Blazor on .NET 10,
-rendered as static SSR; only the admin page `/pay/new` is interactive.
+Sukhrob Ilyosbekov's portfolio, live at <https://suxrobgm.net>. ASP.NET Core Blazor on .NET 11,
+rendered as static SSR; only the form of the admin page `/pay/new` is interactive.
 
 Details for each area are in `.claude/rules/` and load when you open matching files.
 
@@ -25,7 +25,8 @@ There are no tests. Check UI changes in the browser.
 src/SGM.WebApp/
   Data/             site content as C# records; HardPower/ has a folder per page
   Components/       Pages/ has the routes; ViceCity/, WindowsXP/, HardPower/, Research/ their parts; Shared/
-  Services/         email (Resend), reCAPTCHA, FreeKassa payments, asset versioning
+  Endpoints/        the FreeKassa webhook
+  Services/         email (Resend), reCAPTCHA, FreeKassa payments
   wwwroot/          css/<theme>/, js/, images/, resume PDFs; css/hardpower/ and js/hardpower/ have a folder per page
 resume/             LaTeX resumes
 gh-profile/         source of the suxrobGM/suxrobGM profile repo

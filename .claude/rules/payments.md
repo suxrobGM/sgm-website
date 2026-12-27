@@ -1,7 +1,6 @@
 ---
 paths:
   - "src/SGM.WebApp/Components/Pages/Payment/**"
-  - "src/SGM.WebApp/Controllers/FreeKassaController.cs"
   - "src/SGM.WebApp/**/*FreeKassa*.cs"
 ---
 
@@ -16,7 +15,8 @@ This site is the registered merchant and proxies payments for meat.gg:
 
 - Amounts are signed as strings, so `500` and `500.00` have different signatures. Pass them through
   unchanged.
-- Verify the signature before anything else in the webhook.
+- Verify the signature before anything else in the webhook. It is the only protection there: `DisableAntiforgery` turns
+  off the check of where a request comes from.
 - Answer `YES` only after the relay succeeds. FreeKassa resends the notification until it gets `YES`,
   so meat.gg can receive the same order twice.
 - Order ids starting with `gen-` come from `/pay/new` and are not relayed.

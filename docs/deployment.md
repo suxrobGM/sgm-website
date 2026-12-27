@@ -12,7 +12,7 @@ Push to `prod` → [`deploy-ssh.yml`](../.github/workflows/deploy-ssh.yml) build
 [`deploy/docker-compose.yml`](../deploy/docker-compose.yml) — single `sgm-web` service:
 
 - Image: `ghcr.io/${GITHUB_REPOSITORY}/web:${IMAGE_TAG}` (vars appended to `.env` by the deploy step; defaults work for local runs).
-- Mounts `./keys:ro`, `./logs` and `./data-protection`. The last one keeps the form keys, so a form that was open during a deploy still works.
+- Mounts `./keys:ro`, `./logs` and `./data-protection`. The last one keeps the keys that protect the state of `/pay/new`. The contact form needs none, so it still works when it was open during a deploy.
 - Binds `127.0.0.1:8000 → 8080`. Nginx on the host proxies `suxrobgm.net` to `127.0.0.1:8000`.
 
 ## Secrets

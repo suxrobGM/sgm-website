@@ -8,10 +8,11 @@
   <link rel="apple-touch-icon" href="images/hardpower/apple-touch-icon.png" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders:opsz,wght@72,900&family=Exo+2:wght@600;700&family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" />
   <ThemeStyles Folder="hardpower" Files="@([.. SharedStyles, .. Styles])" />
+  <ImportMap ImportMapDefinition="modules ??= MapModules(Assets)" />
 </PageHead>
 
 <div class="hp">
-  <a class="hp-skip hp-button" href="@(Context.RequestedPath())#content">Skip to the content</a>
+  <a class="hp-skip hp-button" href="@($"{Context.RequestedPath}#content")">Skip to the content</a>
   <HpNav Page="Page" />
   <main id="content">@ChildContent</main>
   <HpNext Page="Page" />
@@ -34,6 +35,9 @@
     "shared/motion", "shared/loops", "shared/nav", "shared/player-bar", "shared/trailer", "shared/compare", "shared/gallery",
   ];
 
+  /// <summary>Leads the imports in js/hardpower to the versioned files.</summary>
+  private static ImportMapDefinition? modules;
+
   [CascadingParameter]
   public required HttpContext Context { get; set; }
 
@@ -50,5 +54,15 @@
 
   [Parameter, EditorRequired]
   public required RenderFragment ChildContent { get; set; }
+
+  private static ImportMapDefinition MapModules(ResourceAssetCollection assets) =>
+    new(
+      assets
+        .Select(asset => (asset.Url, Name: asset.Properties?.FirstOrDefault(property => property.Name == "label")?.Value))
+        .Where(asset => asset.Name is { } name && name.StartsWith("js/hardpower/", StringComparison.Ordinal)
+          && name.EndsWith(".js", StringComparison.Ordinal))
+        .ToDictionary(asset => $"./{asset.Name}", asset => $"./{asset.Url}"),
+      scopes: null,
+      integrity: null);
 
 }

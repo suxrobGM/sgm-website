@@ -17,15 +17,10 @@ public partial class Pay(IFreeKassaService freeKassa)
 
     protected override void OnInitialized()
     {
-        var missingParam = new[] { Order, Amount, Currency, Ret, Sign }.Any(string.IsNullOrEmpty);
-        if (missingParam)
+        if (Order is { Length: > 0 } && Amount is { Length: > 0 } && Currency is { Length: > 0 } && Ret is { Length: > 0 }
+            && Sign is { Length: > 0 } && freeKassa.VerifyProxyRedirect(Order, Amount, Currency, Ret, Sign))
         {
-            return;
-        }
-
-        if (freeKassa.VerifyProxyRedirect(Order!, Amount!, Currency!, Ret!, Sign!))
-        {
-            checkoutUrl = freeKassa.BuildCheckoutUrl(Order!, Amount!, Currency!, Ret!);
+            checkoutUrl = freeKassa.BuildCheckoutUrl(Order, Amount, Currency, Ret);
         }
     }
 }

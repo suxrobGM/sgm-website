@@ -12,5 +12,5 @@ services:
     volumes:
       - ./keys:/app/keys:ro
       - ./logs:/app/logs
-      # Keeps forms that are open during a deploy valid.
+      # Keeps the keys that protect the state of /pay/new.
       - ./data-protection:/root/.aspnet/DataProtection-Keys

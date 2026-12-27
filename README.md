@@ -1,13 +1,13 @@
 # SGM Website
 
 [![Build and Deploy](https://github.com/suxrobGM/sgm-website/actions/workflows/deploy-ssh.yml/badge.svg)](https://github.com/suxrobGM/sgm-website/actions/workflows/deploy-ssh.yml)
-[![.NET 10](https://img.shields.io/badge/.NET-10-512BD4?logo=dotnet&logoColor=white)](https://dotnet.microsoft.com/)
+[![.NET 11](https://img.shields.io/badge/.NET-11-512BD4?logo=dotnet&logoColor=white)](https://dotnet.microsoft.com/)
 [![Blazor](https://img.shields.io/badge/Blazor-SSR-512BD4?logo=blazor&logoColor=white)](https://learn.microsoft.com/aspnet/core/blazor/)
 [![Docker](https://img.shields.io/badge/Docker-GHCR-2496ED?logo=docker&logoColor=white)](https://github.com/suxrobGM/sgm-website/pkgs/container/sgm-website%2Fweb)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Live site](https://img.shields.io/website?url=https%3A%2F%2Fsuxrobgm.net&label=suxrobgm.net)](https://suxrobgm.net)
 
-My personal site, live at [suxrobgm.net](https://suxrobgm.net). It's a Blazor app on .NET 10 with
+My personal site, live at [suxrobgm.net](https://suxrobgm.net). It's a Blazor app on .NET 11 with
 two themes that render the same content, a research page, and a contact form.
 
 | Route                     | What it is                                                                   |

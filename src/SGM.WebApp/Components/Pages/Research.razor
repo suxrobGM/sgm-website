@@ -1,5 +1,4 @@
 @page "/research"
-@inject StaticAssetVersion AssetVersion
 
 <PageHead Title="Sukhrob Ilyosbekov | Computer Vision Research"
           Description="@ResearchData.PageDescription"
@@ -7,7 +6,7 @@
           Image="images/og/research.jpg"
           ImageAlt="Ink portrait of Sukhrob Ilyosbekov beside a chest X-ray and brain MRI with saliency heatmaps">
   <IconFont />
-  <link rel="stylesheet" href="@AssetVersion.Url("css/research.css")" />
+  <link rel="stylesheet" href="@Assets["css/research.css"]" />
 </PageHead>
 
 <div class="rp">
@@ -24,12 +23,12 @@
         <IconLink Href="@SiteLinks.LinkedIn" Icon="fab fa-linkedin" Label="LinkedIn" />
       </nav>
       <div class="rp-cvs">
-        <ResumeLink File="@SiteLinks.ResearchCv" class="rp-btn rp-btn-primary">
+        <ExternalLink Href="@SiteLinks.ResearchCv" class="rp-btn rp-btn-primary">
           <i class="fas fa-file-pdf" aria-hidden="true"></i> Research CV
-        </ResumeLink>
-        <ResumeLink File="@SiteLinks.IndustryResume" class="rp-btn">
+        </ExternalLink>
+        <ExternalLink Href="@SiteLinks.IndustryResume" class="rp-btn">
           <i class="fas fa-file-pdf" aria-hidden="true"></i> ML Engineering Résumé
-        </ResumeLink>
+        </ExternalLink>
       </div>
     </header>
 

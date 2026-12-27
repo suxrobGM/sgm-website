@@ -1,11 +1,10 @@
 @* The frame of the payment pages: head tags, full-bleed background, centered card, optional FreeKassa brand. *@
-@inject StaticAssetVersion AssetVersion
 
 <PageTitle>@Title | suxrobgm.net</PageTitle>
 
 <HeadContent>
   @Head
-  <link rel="stylesheet" href="@AssetVersion.Url("css/payment.css")" />
+  <link rel="stylesheet" href="@Assets["css/payment.css"]" />
 </HeadContent>
 
 <div class="pay-wrap">

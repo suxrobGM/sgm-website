@@ -1,9 +1,8 @@
 @* One versioned link per stylesheet, in cascade order. *@
-@inject StaticAssetVersion AssetVersion
 
 @foreach (var file in Files)
 {
-  <link rel="stylesheet" href="@AssetVersion.Url($"css/{Folder}/{file}.css")" />
+  <link rel="stylesheet" href="@Assets[$"css/{Folder}/{file}.css"]" />
 }
 
 @code {
